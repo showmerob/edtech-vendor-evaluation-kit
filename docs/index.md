@@ -1,0 +1,32 @@
+# Documentation Hub
+
+Welcome to the **Edtech Vendor Evaluation Kit**, an open-source, district-neutral set of tools for evaluating K-12 software, instructional platforms, communication tools, and operational systems on verified evidence.
+
+This kit sits alongside the **District AI Guidelines Kit** and the **District Technology Guidelines Kit**, providing practical procurement, privacy, and pilot governance that any school district can adapt locally.
+
+> **Not legal advice:** Legal summaries and state alignment pages in this kit are provided for informational and operational planning purposes. Always confirm privacy agreements, procurement rules, and statutory interpretations with your district's legal counsel.
+
+## Three Core Tools
+
+| Core Tool | What It Provides | Companion Templates & Printables |
+| :--- | :--- | :--- |
+| **[Scored Vendor Evaluation Rubric](vendor-evaluation-rubric.md)** | Step 0 intake, Step 1 deal-breaker gate, Step 2 weighted criteria (summing to 100, Kit default set locally), 0 to 5 evidence scale ("score the evidence, not the promise"), shared capability matrix method, unproven risk list, proof gate option, and 4-vendor scoring worksheet. | [Scoring Sheet CSV](../templates/vendor-rubric-scoring-sheet.csv) \| [Capability Matrix CSV](../templates/capability-matrix.csv) \| [Printable One-Pager HTML](../printables/rubric-score-sheet.html) \| [PDF](../printables/rubric-score-sheet.pdf) |
+| **[Data Privacy Checklist](data-privacy-checklist.md)** | Complete K-12 vendor privacy, security, AI, accessibility, archiving, and exit checklist aligned to federal FERPA, COPPA (including the amended COPPA Rule), PPRA, and all 50 states plus DC, with Required vs. Recommended labels, vendor questions, and evidence to request. | [Vendor Questionnaire](../templates/vendor-privacy-questionnaire.md) \| [DPA Term Checklist CSV](../templates/dpa-term-checklist.csv) \| [Printable One-Pager HTML](../printables/privacy-checklist-one-pager.html) \| [PDF](../printables/privacy-checklist-one-pager.pdf) |
+| **[Pilot Plan Template](pilot-plan-template.md)** | Fill-in template with entry criteria (signed DPA first), pre-pilot baseline and metrics, scripted acceptance tests from unverified capability rows, role sign-offs, calendar alignment for board and renewal dates, handling free trials and sales deadlines, certified deletion, and Go / No-Go table. | [Printable One-Pager HTML](../printables/pilot-plan-one-pager.html) \| [PDF](../printables/pilot-plan-one-pager.pdf) |
+
+## Supporting Guides and State Reference
+
+| Resource | Purpose |
+| :--- | :--- |
+| **[Step-by-Step Evaluation Process](evaluation-process.md)** | Seven-stage walkthrough connecting intake, software approval and privacy gate, locked rubric, structured demos, pilot, team pricing negotiation, board approval, and annual review. |
+| **[State Student Data Privacy Alignment (50 States + DC)](states/index.md)** | Interactive tile grid map, summary counts, sortable table, and 51 individual jurisdiction pages covering state student data privacy laws for vendors and operators, contract requirements, and checklist additions. |
+| **[State Verification Log](states/VERIFICATION.md)** | Full audit ledger listing every jurisdiction's classification, official or secondary sources, date checked, and any unverified items. |
+| **[Sources and Attribution](sources.md)** | Verified directory of every federal statute, federal regulation, agency guidance page, accessibility rule, security standard, and privacy consortium cited in the kit. |
+| **[Customize This Kit](../CUSTOMIZE.md)** | Step-by-step guide to swapping placeholders, setting local criteria weights, and adapting templates to your district's approval calendar. |
+
+## Quick Start by Role
+
+- **Instructional or Operational Lead:** Start with [Evaluation Process](evaluation-process.md), complete [Rubric Step 0 Intake](vendor-evaluation-rubric.md#step-0-intake-and-problem-of-practice), and draft your shared [Capability Matrix CSV](../templates/capability-matrix.csv).
+- **Data Privacy Officer or Counsel:** Review [Data Privacy Checklist](data-privacy-checklist.md), check your jurisdiction in [State Privacy Alignment](states/index.md), and send the [Short Vendor Privacy Questionnaire](../templates/vendor-privacy-questionnaire.md).
+- **IT, Systems Integration, and Security Lead:** Review Step 1 Security Gate, test SIS/SSO/rostering edge cases, and build scripted acceptance tests in the [Pilot Plan Template](pilot-plan-template.md).
+- **Finance and Procurement Lead:** Verify full-term TCO, SKU consistency across term lengths, renewal caps, and board approval thresholds before responding to vendor quotes.

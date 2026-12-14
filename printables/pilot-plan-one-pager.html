@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilot Plan One-Pager | Edtech Vendor Evaluation Kit</title>
+  <style>
+    :root { --accent: #6D28D9; --accent-bg: #F5F3FF; --accent-border: #DDD6FE; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+    }
+    .card-header {
+      background: var(--accent, #1E3A5F);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #1E3A5F);
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.2pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.45in;
+      flex-shrink: 0;
+      font-size: 8.6pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--accent-border, #BDD3E8); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .panel {
+      border: 1.4px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E3A5F));
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: var(--accent-bg, #F0F5FA); border-color: var(--accent-border, #BDD3E8); }
+    .panel--amber { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #9A3412; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel--plum { background: #F5F3FF; border-color: #DDD6FE; --panel-accent: #6D28D9; }
+    .panel-head {
+      font-size: 9.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E3A5F));
+      margin-bottom: 5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3.5px; font-size: 8.9pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.5px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F1F5F9; font-weight: 700; color: #0F172A; }
+    table.mini td.num, table.mini th.num { text-align: center; }
+    .strip {
+      border-radius: 7px;
+      padding: 7px 10px;
+      border: 1.4px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 8.6pt;
+      line-height: 1.28;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1.4px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.8pt;
+      color: #475569;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page Pilot Brief</span>
+        <h1>Edtech Pilot Plan Summary</h1>
+        <div class="meta">District: _____________________ | Product: _____________________ | Pilot Dates: _________ to _________</div>
+      </div>
+      <div class="tagline-box"><strong>Pilot Principle:</strong> Free trials are evidence, not commitments. Set metrics before day one and control the calendar.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <div class="grid-2">
+        <section class="panel panel--green">
+          <h2 class="panel-head">1. Mandatory Entry Criteria (Before Launch)</h2>
+          <ul class="list">
+            <li>[ ] Signed DPA in place before any student data moves</li>
+            <li>[ ] Privacy checklist &amp; state law check cleared</li>
+            <li>[ ] Software approval &amp; AI policy defaults verified</li>
+            <li>[ ] Written no-obligation pilot &amp; deletion terms</li>
+            <li>[ ] Pre-pilot baseline &amp; success metrics locked</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--tint">
+          <h2 class="panel-head">2. Scope, Cadence &amp; Calendar Rules</h2>
+          <ul class="list">
+            <li><strong>Pilot Owner Role:</strong> ______________________________</li>
+            <li><strong>Sites / Users:</strong> _________________________________</li>
+            <li><strong>Cadence:</strong> Wk 1 IT smoke test; weekly internal huddle; midpoint vendor check; tech debrief before leadership</li>
+            <li><strong>Calendar:</strong> Align to board cutoff &amp; renewal notices; ask for written trial extension rather than rushing</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2 class="panel-head">3. Pre-Pilot Baseline, Success Metrics &amp; Scripted Acceptance Tests</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:28%">Metric or Unverified Risk Test</th><th style="width:24%">Baseline (Today)</th><th style="width:28%">Target Pass Condition</th><th class="num" style="width:20%">Result / Owner</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Core workflow outcome</strong></td><td></td><td></td><td class="num">Pass / Cond / Fail</td></tr>
+            <tr><td><strong>Roster / SSO edge cases</strong> (transfers, dual-enroll, guardians)</td><td></td><td>Zero orphaned accounts; 24h sync</td><td class="num">Pass / Cond / Fail</td></tr>
+            <tr><td><strong>Privacy, AI defaults &amp; archiving</strong></td><td></td><td>AI off by default; clean export</td><td class="num">Pass / Cond / Fail</td></tr>
+            <tr><td><strong>Accessibility &amp; language access</strong></td><td></td><td>WCAG 2.1 AA check + home langs</td><td class="num">Pass / Cond / Fail</td></tr>
+            <tr><td><strong>Staff / family usability &amp; support</strong></td><td></td><td>Target survey score &amp; SLA met</td><td class="num">Pass / Cond / Fail</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--amber">
+        <h2 class="panel-head">4. Go / No-Go Decision Table &amp; Post-Pilot Exit</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:45%">Decision Gate</th><th class="num" style="width:17%">Status</th><th style="width:38%">Evidence / Sign-Off Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Privacy, DPA, state law &amp; security verified</td><td class="num">Met / Not Met</td><td>Privacy / Legal Lead:</td></tr>
+            <tr><td>Pre-pilot metrics &amp; acceptance tests passed</td><td class="num">Met / Cond / No</td><td>Pilot &amp; IT Leads:</td></tr>
+            <tr><td>Full-term TCO, SKU parity &amp; written renewal cap verified</td><td class="num">Met / Not Met</td><td>Finance / Procurement:</td></tr>
+            <tr><td>Editable vendor results deck received &amp; board date aligned</td><td class="num">Met / Not Met</td><td>Executive Sponsor:</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:8.4pt;margin-top:5px"><strong>Decision:</strong> [ ] GO (Contract &amp; Board) &nbsp; [ ] CONDITIONAL GO &nbsp; [ ] NO-GO (Export findings, revoke SSO/API tokens, obtain written Certificate of Data Deletion within 30 days).</p>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full fill-in template: docs/pilot-plan-template.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>

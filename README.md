@@ -1,0 +1,67 @@
+# Edtech Vendor Evaluation Kit
+
+An open-source, district-neutral K-12 edtech vendor evaluation kit built for school districts. It brings together three practical tools grounded in real district procurement and review lessons: a **scored vendor evaluation rubric**, a **data privacy checklist aligned to federal law (FERPA, COPPA, and PPRA) and all 50 states plus DC**, and a **fill-in pilot plan template**.
+
+This kit sits alongside the **District AI Guidelines Kit** and the **District Technology Guidelines Kit** as an open, locally adaptable governance resource.
+
+> **Not legal advice:** Legal summaries and state alignment pages are provided for district planning and vendor screening. Always confirm contracts, Data Privacy Agreements (DPAs), and statutory compliance with your district's legal counsel.
+
+## The Evaluation Flow
+
+<img src="assets/evaluation-flow.svg" alt="Seven-stage edtech vendor evaluation flow: Phase A covers 1 Need and Intake, 2 Privacy and Policy Gate, 3 Rubric and Matrix, and 4 Live Demos. Phase B covers 5 Structured Pilot with DPA signed first, 6 Decision, Pricing and Board Approval, and 7 Ongoing Annual Review. Core rules beneath state: Gate Before Negotiation, Score the Evidence 0 to 5 Not the Promise, and FERPA, COPPA, PPRA and 50 States plus DC.">
+
+1. **Need and intake ([docs/vendor-evaluation-rubric.md](docs/vendor-evaluation-rubric.md)):** Define the problem of practice, review current tools and renewal dates, check full-term purchasing thresholds, and name sign-off owners by role.
+2. **Software approval and privacy gate ([docs/data-privacy-checklist.md](docs/data-privacy-checklist.md)):** Run privacy, security, AI policy, and state student data privacy checks **before** pricing talks or moving any student data. Check your jurisdiction in [docs/states/index.md](docs/states/index.md).
+3. **Locked rubric and shared capability matrix ([docs/vendor-evaluation-rubric.md](docs/vendor-evaluation-rubric.md)):** Approve weights summing to 100 before demos and evaluate every candidate on the same prioritized Must / Important / Nice capability list.
+4. **Structured demos and unproven risk list:** Flag uneven evidence (live demo vs. documentation only) and capture every capability not proven by any vendor as a scripted demo question or pilot test.
+5. **Time-boxed pilot ([docs/pilot-plan-template.md](docs/pilot-plan-template.md)):** Sign the DPA first, set baseline and success metrics before launch, test real roster and accessibility edge cases, and keep control of the calendar.
+6. **Team decision, full-term pricing, and board approval:** Hold technical debrief before leadership review, compare all-in multi-year costs and written renewal caps, and execute certified data deletion for No-Go vendors.
+7. **Ongoing annual review ([docs/evaluation-process.md](docs/evaluation-process.md)):** Track adoption, audit report renewals, AI feature changes, and contract renewal notice deadlines.
+
+## What Is Inside
+
+### Core Documents
+
+| File | What It Provides |
+| :--- | :--- |
+| [docs/index.md](docs/index.md) | Documentation hub with quick-start paths by district role. |
+| [docs/evaluation-process.md](docs/evaluation-process.md) | Seven-stage walkthrough tying the rubric, privacy checklist, state law check, and pilot plan together (with Mermaid diagram). |
+| [docs/vendor-evaluation-rubric.md](docs/vendor-evaluation-rubric.md) | Scored rubric with Step 0 intake, Step 1 deal-breaker gate, Step 2 weighted criteria (Kit default set locally, summing to 100), 0 to 5 evidence scale, shared capability matrix method, unproven risk list, proof gate option, and 4-vendor worksheet (with Mermaid diagram). |
+| [docs/data-privacy-checklist.md](docs/data-privacy-checklist.md) | Required vs. Recommended screening checklist covering data minimization, FERPA, COPPA (including school consent and amended COPPA Rule), PPRA, state laws, DPA terms, security (SOC 2 Type II / ISO 27001), AI controls, accessibility (WCAG 2.1 Level AA), parent rights, archiving, and exit. |
+| [docs/pilot-plan-template.md](docs/pilot-plan-template.md) | Fill-in pilot template covering entry criteria (DPA signed first), pre-pilot metrics, scripted acceptance tests, role sign-offs, calendar alignment, handling free trials and sales pressure, certified post-pilot deletion, and Go / No-Go decision table (with Mermaid diagram). |
+| [docs/states/index.md](docs/states/index.md) | **50 states plus DC student data privacy alignment:** Interactive tile grid map, summary counts, sortable directory, and 51 individual jurisdiction pages generated from `data/states-privacy.json`. |
+| [docs/states/VERIFICATION.md](docs/states/VERIFICATION.md) | Audit log listing every jurisdiction's status, official or secondary sources, date checked, and any open verification items. |
+| [docs/sources.md](docs/sources.md) | Complete directory of every verified federal statute, regulation, official guidance page, accessibility standard, and privacy consortium link used in this kit. |
+
+### Downloadable Worksheets and Print-Ready One-Pagers
+
+| Resource | Format(s) |
+| :--- | :--- |
+| Rubric Scoring Sheet | [CSV](templates/vendor-rubric-scoring-sheet.csv) \| [Printable HTML](printables/rubric-score-sheet.html) \| [PDF](printables/rubric-score-sheet.pdf) |
+| Shared Capability Matrix | [CSV](templates/capability-matrix.csv) |
+| Short Vendor Privacy Questionnaire | [Markdown / Web](templates/vendor-privacy-questionnaire.md) |
+| DPA Term Checklist | [CSV](templates/dpa-term-checklist.csv) |
+| Data Privacy Checklist One-Pager | [Printable HTML](printables/privacy-checklist-one-pager.html) \| [PDF](printables/privacy-checklist-one-pager.pdf) |
+| Pilot Plan One-Pager | [Printable HTML](printables/pilot-plan-one-pager.html) \| [PDF](printables/pilot-plan-one-pager.pdf) |
+
+## How to Customize and Rebuild
+
+See [CUSTOMIZE.md](CUSTOMIZE.md) to replace placeholders, adjust local rubric weights, add your state's checklist items, and align milestones to your board and renewal calendar. To rebuild HTML pages and printables locally:
+
+```bash
+cd tools && npm install && cd ..
+node tools/build-site.mjs
+node tools/render-printables.mjs
+node tools/check-site.mjs
+```
+
+## Sources and Verification
+
+Every federal law summary and state privacy page links directly to official government sources wherever verified. Where a state has no specific student data privacy law for edtech vendors, the kit says so plainly without stretching general breach or consumer laws. See [docs/sources.md](docs/sources.md) and [docs/states/VERIFICATION.md](docs/states/VERIFICATION.md).
+
+## License Summary
+
+This repository uses two open licenses:
+
+- **Code, static site generator, stylesheets, and HTML (`index.html`, `404.html`, `assets/`, `tools/`):** MIT License. See [LICENSE](LICENSE).
+- **Written documentation, rubric, checklists, state summaries, CSV templates, and printables:** Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).

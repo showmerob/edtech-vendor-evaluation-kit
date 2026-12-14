@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 270" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">Edtech Vendor Evaluation Kit Seven-Stage Flow</title>
+  <desc id="flow-desc">Seven-stage evaluation lifecycle across two rows: Row 1 Preparation and Screening (1 Need and Intake, 2 Software Approval and Privacy Gate, 3 Capability Matrix and Locked Rubric, 4 Structured Demos) and Row 2 Evidence and Governance (5 Time-Boxed Pilot, 6 Team Decision and Board Approval, 7 Ongoing Annual Review), resting on a foundation bar showing DPA First, Evidence Scale 0 to 5, and 50 States plus DC Privacy Alignment.</desc>
+  <rect x="0" y="0" width="980" height="270" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Row 1 -->
+  <text x="28" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#1E3A5F" letter-spacing="0.06em">PHASE A: INTAKE, PRIVACY GATE, AND RUBRIC</text>
+
+  <rect x="28" y="42" width="210" height="68" rx="9" fill="#1E3A5F"/>
+  <text x="42" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">1. Need &amp; Intake</text>
+  <text x="42" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#DBEAFE">Problem of practice, current</text>
+  <text x="42" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#DBEAFE">gaps, named owners by role</text>
+
+  <path d="M 244 76 L 262 76" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="262,71 271,76 262,81" fill="#64748B"/>
+
+  <rect x="276" y="42" width="210" height="68" rx="9" fill="#166534"/>
+  <text x="290" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">2. Privacy &amp; Policy Gate</text>
+  <text x="290" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#DCFCE7">Software approval, DPA,</text>
+  <text x="290" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#DCFCE7">federal/state law, AI &amp; security</text>
+
+  <path d="M 492 76 L 510 76" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="510,71 519,76 510,81" fill="#64748B"/>
+
+  <rect x="524" y="42" width="210" height="68" rx="9" fill="#0F766E"/>
+  <text x="538" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">3. Rubric &amp; Matrix</text>
+  <text x="538" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#CCFBF1">Lock weights (100) before</text>
+  <text x="538" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#CCFBF1">demos; shared Must-have list</text>
+
+  <path d="M 740 76 L 758 76" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="758,71 767,76 758,81" fill="#64748B"/>
+
+  <rect x="772" y="42" width="180" height="68" rx="9" fill="#1E3A5F"/>
+  <text x="786" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">4. Live Demos</text>
+  <text x="786" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#DBEAFE">Flag uneven evidence</text>
+  <text x="786" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#DBEAFE">&amp; unproven risk list</text>
+
+  <!-- Row 2 -->
+  <text x="28" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#6D28D9" letter-spacing="0.06em">PHASE B: PILOT EVIDENCE, DECISION, AND GOVERNANCE</text>
+
+  <rect x="28" y="150" width="284" height="68" rx="9" fill="#6D28D9"/>
+  <text x="42" y="174" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">5. Structured Pilot (DPA Signed First)</text>
+  <text x="42" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#EDE9FE">Baseline &amp; metrics set before launch; scripted</text>
+  <text x="42" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#EDE9FE">acceptance tests on real district edge cases</text>
+
+  <path d="M 318 184 L 338 184" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="338,179 347,184 338,189" fill="#64748B"/>
+
+  <rect x="352" y="150" width="294" height="68" rx="9" fill="#9A3412"/>
+  <text x="366" y="174" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">6. Decision, Pricing &amp; Board Approval</text>
+  <text x="366" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#FFEDD5">Tech debrief then leadership; full-term TCO,</text>
+  <text x="366" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#FFEDD5">written renewal caps, or No-Go certified deletion</text>
+
+  <path d="M 652 184 L 672 184" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="672,179 681,184 672,189" fill="#64748B"/>
+
+  <rect x="686" y="150" width="266" height="68" rx="9" fill="#334155"/>
+  <text x="700" y="174" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">7. Ongoing Annual Review</text>
+  <text x="700" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">Track adoption, audit renewals, AI changes,</text>
+  <text x="700" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">and contract renewal notice deadlines</text>
+
+  <!-- Foundation bar -->
+  <rect x="28" y="232" width="924" height="26" rx="6" fill="#E2E8F0"/>
+  <text x="490" y="249" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">CORE RULES: Gate Before Negotiation  |  Score the Evidence (0 to 5), Not the Promise  |  FERPA, COPPA, PPRA &amp; 50 States + DC</text>
+</svg>

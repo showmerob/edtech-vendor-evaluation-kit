@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Rubric Score Sheet One-Pager | Edtech Vendor Evaluation Kit</title>
+  <style>
+    :root { --accent: #1E3A5F; --accent-bg: #F0F5FA; --accent-border: #BDD3E8; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+    }
+    .card-header {
+      background: var(--accent, #1E3A5F);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #1E3A5F);
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.2pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.45in;
+      flex-shrink: 0;
+      font-size: 8.6pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--accent-border, #BDD3E8); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .panel {
+      border: 1.4px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E3A5F));
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: var(--accent-bg, #F0F5FA); border-color: var(--accent-border, #BDD3E8); }
+    .panel--amber { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #9A3412; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel--plum { background: #F5F3FF; border-color: #DDD6FE; --panel-accent: #6D28D9; }
+    .panel-head {
+      font-size: 9.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E3A5F));
+      margin-bottom: 5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3.5px; font-size: 8.9pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.5px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F1F5F9; font-weight: 700; color: #0F172A; }
+    table.mini td.num, table.mini th.num { text-align: center; }
+    .strip {
+      border-radius: 7px;
+      padding: 7px 10px;
+      border: 1.4px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 8.6pt;
+      line-height: 1.28;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1.4px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.8pt;
+      color: #475569;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page Evaluation Worksheet</span>
+        <h1>Vendor Evaluation Rubric Score Sheet</h1>
+        <div class="meta">District: ________________________ | Category: ________________________ | Date: ____________</div>
+      </div>
+      <div class="tagline-box"><strong>Core Rule:</strong> Lock local weights (sum = 100) BEFORE demos. Score the evidence, not the promise.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel panel--amber">
+        <h2 class="panel-head">Step 1: Deal-Breaker Gate (Pass / Fail Before Pricing or Student Data Transfer)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:42%">Non-Negotiable Requirement</th><th style="width:18%">Owner Role</th><th class="num">Vendor A</th><th class="num">Vendor B</th><th class="num">Vendor C</th><th class="num">Vendor D</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>G1.</strong> Signed district DPA / state NDPA before any student data moves</td><td>Privacy / Legal</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td></tr>
+            <tr><td><strong>G2.</strong> Federal (FERPA, COPPA, PPRA) &amp; state student privacy law compliance</td><td>Privacy / Legal</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td></tr>
+            <tr><td><strong>G3.</strong> Core security (SOC 2 Type II or ISO 27001, encryption, admin MFA)</td><td>InfoSec Lead</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td></tr>
+            <tr><td><strong>G4.</strong> Accessibility commitment &amp; current ACR / VPAT (WCAG 2.1 Level AA)</td><td>Accessibility</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td></tr>
+            <tr><td><strong>G5.</strong> District software approval, AI policy guardrails &amp; purchasing rules</td><td>Tech / Proc.</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td><td class="num">P / F</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--tint">
+        <h2 class="panel-head">Evidence Scale (0 to 5) | Weighted Score = Weight x (Score / 5)</h2>
+        <div class="grid-2" style="gap:6px">
+          <ul class="list">
+            <li><strong>5:</strong> Passed district acceptance test signed off by owner</li>
+            <li><strong>4:</strong> Shown live with district data (not yet signed off)</li>
+            <li><strong>3:</strong> Shown live with vendor sample data</li>
+          </ul>
+          <ul class="list">
+            <li><strong>2:</strong> Written vendor claim or public docs only</li>
+            <li><strong>1:</strong> Needs integration, custom work, or future release</li>
+            <li><strong>0:</strong> Vendor confirms not available or cannot show</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-head">Step 2: Weighted Scoring Matrix (Kit Defaults Shown; Set Locally and Lock Before Demos)</h2>
+        <table class="mini">
+          <thead>
+            <tr>
+              <th style="width:40%">Criterion</th>
+              <th class="num" style="width:9%">Kit Def.</th>
+              <th class="num" style="width:9%">Local Wt</th>
+              <th class="num">V-A (S / W)</th>
+              <th class="num">V-B (S / W)</th>
+              <th class="num">V-C (S / W)</th>
+              <th class="num">V-D (S / W)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>C1.</strong> Instructional / operational fit vs. shared capability list</td><td class="num">25</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>C2.</strong> Data privacy &amp; security beyond Step 1 floor</td><td class="num">20</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>C3.</strong> Integration with district systems (SIS, SSO, rostering, LMS)</td><td class="num">15</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>C4.</strong> Full-term total cost of ownership &amp; renewal cap risk</td><td class="num">15</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>C5.</strong> Evidence &amp; demonstrated results (pilot + peer refs)</td><td class="num">10</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>C6.</strong> Accessibility (WCAG 2.1 AA) &amp; language access</td><td class="num">5</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>C7.</strong> Implementation, support &amp; vendor viability</td><td class="num">5</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>C8.</strong> Exit, data return &amp; open-format portability</td><td class="num">5</td><td class="num"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>TOTAL WEIGHTED SCORE (Max 100)</strong></td><td class="num"><strong>100</strong></td><td class="num"><strong>100</strong></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--green">
+        <h2 class="panel-head">Step 3: Capability Matrix Check &amp; Team Decision Summary</h2>
+        <div class="grid-2">
+          <ul class="list">
+            <li><strong>Uneven comparison flagged?</strong> Yes / No (label demo vs. doc-only)</li>
+            <li><strong>Unproven risk rows captured?</strong> Yes / No (move to pilot tests)</li>
+            <li><strong>Recommended vendor / action:</strong> ___________________________</li>
+          </ul>
+          <ul class="list">
+            <li><strong>Full-term TCO &amp; renewal cap checked?</strong> Yes / No</li>
+            <li><strong>Board approval required (full-term value)?</strong> Yes / No</li>
+            <li><strong>Sign-off (Lead / Privacy / IT / Finance):</strong> __________________</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full rubric &amp; CSV worksheets: docs/vendor-evaluation-rubric.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>

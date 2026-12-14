@@ -1,0 +1,11 @@
+{
+  "name": "edtech-vendor-evaluation-kit-tools",
+  "private": true,
+  "description": "Static site generator, state privacy builder, printable renderer, and verification tools for the Edtech Vendor Evaluation Kit.",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "marked": "^12.0.2",
+    "mermaid": "^11.17.2"
+  }
+}
