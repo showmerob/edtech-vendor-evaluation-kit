@@ -32,6 +32,7 @@ This kit sits alongside the **District AI Guidelines Kit** and the **District Te
 | [docs/states/index.md](docs/states/index.md) | **50 states plus DC student data privacy alignment:** Interactive tile grid map, summary counts, sortable directory, and 51 individual jurisdiction pages generated from `data/states-privacy.json`. |
 | [docs/states/VERIFICATION.md](docs/states/VERIFICATION.md) | Audit log listing every jurisdiction's status, official or secondary sources, date checked, and any open verification items. |
 | [docs/sources.md](docs/sources.md) | Complete directory of every verified federal statute, regulation, official guidance page, accessibility standard, and privacy consortium link used in this kit. |
+| [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) | Step-by-step guide for using this kit with district-approved AI assistants (such as Gemini, NotebookLM, ChatGPT, Claude, and Microsoft Copilot), including data privacy cautions, file-loading steps, and six ready-to-paste starter prompts. |
 
 ### Downloadable Worksheets and Print-Ready One-Pagers
 
@@ -46,7 +47,13 @@ This kit sits alongside the **District AI Guidelines Kit** and the **District Te
 
 ## How to Customize and Rebuild
 
-See [CUSTOMIZE.md](CUSTOMIZE.md) to replace placeholders, adjust local rubric weights, add your state's checklist items, and align milestones to your board and renewal calendar. To rebuild HTML pages and printables locally:
+See [CUSTOMIZE.md](CUSTOMIZE.md) to replace placeholders, adjust local rubric weights, add your state's checklist items, and align milestones to your board and renewal calendar.
+
+### Using This Kit with AI Assistants
+
+District teams can also load kit files into a district-approved AI assistant (for example Google Gemini, NotebookLM, ChatGPT, Claude, or Microsoft Copilot) to help screen public vendor documentation, list privacy checklist gaps, compare capability rows, and draft pilot plans. See [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) for privacy rules, general setup steps, and ready-to-paste starter prompts. Never upload student PII or confidential vendor contracts, proposals, pricing, or signed DPAs to consumer AI tools, and have district staff review all output.
+
+To rebuild HTML pages and printables locally:
 
 ```bash
 cd tools && npm install && cd ..

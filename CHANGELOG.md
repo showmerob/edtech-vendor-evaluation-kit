@@ -4,6 +4,12 @@ All notable changes to the Edtech Vendor Evaluation Kit are documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-16
+
+### Added
+- **Using This Kit with AI Assistants (`docs/using-with-ai-tools.md`):** Step-by-step guide for district teams using district-approved AI assistants (including Google Gemini, NotebookLM, ChatGPT, Claude, and Microsoft Copilot) with this kit, covering data privacy and confidentiality cautions, mandatory human review, which kit files to load, general setup instructions, six ready-to-paste starter prompts grounded in the kit, and practical tips.
+- Added navigation, landing page, documentation hub, and README links to the new AI assistants guide (`tools/build-site.mjs`, `index.html`, `docs/index.md`, `README.md`).
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

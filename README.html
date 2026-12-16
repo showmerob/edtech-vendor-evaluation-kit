@@ -40,6 +40,7 @@
 <li><a class="nav-link" href="docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="docs/evaluation-process.html">Evaluation process</a></li>
 <li><a class="nav-link" href="CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="docs/using-with-ai-tools.html">Use with AI assistants</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--guidelines">
@@ -88,6 +89,7 @@
 <li><a class="nav-link" href="docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="docs/evaluation-process.html">Evaluation process</a></li>
 <li><a class="nav-link" href="CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="docs/using-with-ai-tools.html">Use with AI assistants</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--guidelines">
@@ -208,6 +210,10 @@
 <td style="text-align:left"><a href="docs/sources.html">docs/sources.md</a></td>
 <td style="text-align:left">Complete directory of every verified federal statute, regulation, official guidance page, accessibility standard, and privacy consortium link used in this kit.</td>
 </tr>
+<tr>
+<td style="text-align:left"><a href="docs/using-with-ai-tools.html">docs/using-with-ai-tools.md</a></td>
+<td style="text-align:left">Step-by-step guide for using this kit with district-approved AI assistants (such as Gemini, NotebookLM, ChatGPT, Claude, and Microsoft Copilot), including data privacy cautions, file-loading steps, and six ready-to-paste starter prompts.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -249,7 +255,10 @@
 </table>
 </div>
 <h2 id="how-to-customize-and-rebuild">How to Customize and Rebuild<a class="heading-anchor" href="#how-to-customize-and-rebuild" aria-label="Link to section: How to Customize and Rebuild">#</a></h2>
-<p>See <a href="CUSTOMIZE.html">CUSTOMIZE.md</a> to replace placeholders, adjust local rubric weights, add your state&#39;s checklist items, and align milestones to your board and renewal calendar. To rebuild HTML pages and printables locally:</p>
+<p>See <a href="CUSTOMIZE.html">CUSTOMIZE.md</a> to replace placeholders, adjust local rubric weights, add your state&#39;s checklist items, and align milestones to your board and renewal calendar.</p>
+<h3 id="using-this-kit-with-ai-assistants">Using This Kit with AI Assistants<a class="heading-anchor" href="#using-this-kit-with-ai-assistants" aria-label="Link to section: Using This Kit with AI Assistants">#</a></h3>
+<p>District teams can also load kit files into a district-approved AI assistant (for example Google Gemini, NotebookLM, ChatGPT, Claude, or Microsoft Copilot) to help screen public vendor documentation, list privacy checklist gaps, compare capability rows, and draft pilot plans. See <a href="docs/using-with-ai-tools.html">docs/using-with-ai-tools.md</a> for privacy rules, general setup steps, and ready-to-paste starter prompts. Never upload student PII or confidential vendor contracts, proposals, pricing, or signed DPAs to consumer AI tools, and have district staff review all output.</p>
+<p>To rebuild HTML pages and printables locally:</p>
 <pre><code class="language-bash">cd tools &amp;&amp; npm install &amp;&amp; cd ..
 node tools/build-site.mjs
 node tools/render-printables.mjs

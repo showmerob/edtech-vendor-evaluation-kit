@@ -568,7 +568,8 @@ function buildNavGroups() {
         { label: "About this kit", href: "README.html" },
         { label: "Documentation hub", href: "docs/index.html" },
         { label: "Evaluation process", href: "docs/evaluation-process.html" },
-        { label: "Customize this kit", href: "CUSTOMIZE.html" }
+        { label: "Customize this kit", href: "CUSTOMIZE.html" },
+        { label: "Use with AI assistants", href: "docs/using-with-ai-tools.html" }
       ]
     },
     {
@@ -621,6 +622,7 @@ function buildPagerOrder() {
     { href: "templates/vendor-privacy-questionnaire.html", label: "Short vendor privacy questionnaire" },
     { href: "docs/sources.html", label: "Sources and attribution" },
     { href: "CUSTOMIZE.html", label: "Customize this kit" },
+    { href: "docs/using-with-ai-tools.html", label: "Use with AI assistants" },
     { href: "CONTRIBUTING.html", label: "Contributing" },
     { href: "CHANGELOG.html", label: "Changelog" },
     { href: "LICENSE-CONTENT.html", label: "Content license" }

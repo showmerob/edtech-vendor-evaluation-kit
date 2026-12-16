@@ -23,6 +23,7 @@ This kit sits alongside the **District AI Guidelines Kit** and the **District Te
 | **[State Verification Log](states/VERIFICATION.md)** | Full audit ledger listing every jurisdiction's classification, official or secondary sources, date checked, and any unverified items. |
 | **[Sources and Attribution](sources.md)** | Verified directory of every federal statute, federal regulation, agency guidance page, accessibility rule, security standard, and privacy consortium cited in the kit. |
 | **[Customize This Kit](../CUSTOMIZE.md)** | Step-by-step guide to swapping placeholders, setting local criteria weights, and adapting templates to your district's approval calendar. |
+| **[Using This Kit with AI Assistants](using-with-ai-tools.md)** | Data privacy cautions, file-loading instructions, general setup steps for district-approved AI assistants (Gemini, NotebookLM, ChatGPT, Claude, and Copilot), and starter prompts grounded in this kit. |
 
 ## Quick Start by Role
 
