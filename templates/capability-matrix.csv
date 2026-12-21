@@ -6,7 +6,7 @@ CAP-04,Language Access and Accessibility,[Example: Keyboard navigation and scree
 CAP-05,Integrations and Rostering,[Example: Automated SIS and OneRoster / ClassLink sync with dual-enrollment and transfer edge cases],Must,[Gap / Partial / Met],,,,,,,,,,[Run with real anonymized roster edge cases]
 CAP-06,Integrations and Rostering,[Example: District SSO (SAML / OIDC) and role-based access control],Must,[Gap / Partial / Met],,,,,,,,,,[Verify admin, teacher, student, guardian roles]
 CAP-07,Privacy, Safety, and Records,[Example: Message or activity archiving and export for public records requests],Important,[Gap / Partial / Met],,,,,,,,,,[Export sample record and verify retention controls]
-CAP-08,Privacy, Safety, and Records,[Example: AI features off by default and no model training on district data],Must,[Gap / Partial / Met],,,,,,,,,,[Inspect live admin console settings and DPA clause]
+CAP-08,Privacy, Safety, and Records,[Example: AI features off by default without breaking core non-AI features; no silent AI rollouts; no model training on district data],Must,[Gap / Partial / Met],,,,,,,,,,[Inspect live admin console toggles and DPA clause]
 CAP-09,Reliability and Edge Cases,[Example: Emergency delivery override and fallback channel during carrier outage],Important,[Gap / Partial / Met],,,,,,,,,,[Walk through outage runbook and delivery logs]
 CAP-10,Reporting and Analytics,[Example: Usage, adoption, and outcomes reporting exportable to CSV],Nice,[Gap / Partial / Met],,,,,,,,,,[Export live report during demo]
 CAP-11,Exit and Data Portability,[Example: Full district data export in open format at contract end],Must,[Gap / Partial / Met],,,,,,,,,,[Verify sample export file and deletion certification]

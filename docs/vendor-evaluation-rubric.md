@@ -39,7 +39,7 @@ Run the deal-breaker gate **before** pricing negotiation and **before** any stud
 | **G2** | **Federal and state student privacy compliance:** Vendor meets FERPA school official requirements, COPPA (where applicable), PPRA, and applicable [state student data privacy law](states/index.md), with no sale of student data or targeted advertising. | `[Privacy / Legal]` | Completed [Data Privacy Checklist](data-privacy-checklist.md) | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` |
 | **G3** | **Core security controls:** Current independent security audit covering the exact product (such as SOC 2 Type II or ISO 27001), encryption in transit and at rest, MFA for administrative accounts, and documented breach notification. | `[InfoSec Lead]` | Current audit report / bridge letter and security documentation | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` |
 | **G4** | **Accessibility commitment:** Vendor provides a current Accessibility Conformance Report (ACR / VPAT) aligned to WCAG 2.1 Level AA and a documented roadmap for any gaps. | `[Accessibility Lead]` | Current ACR / VPAT and accessibility testing notes | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` |
-| **G5** | **Software approval, AI policy, and procurement gate:** Product clears the district's software approval workflow, AI policy guardrails (including default AI settings and no training on district data), and public purchasing rules. | `[Tech / Procurement]` | Software approval record and procurement sign-off | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` |
+| **G5** | **Software approval, AI policy, and procurement gate:** Product clears the district's software approval workflow, AI policy guardrails (including default AI settings, unbundled AI toggles, no silent AI rollouts, and no training on district data), and public purchasing rules. | `[Tech / Procurement]` | Software approval record and procurement sign-off | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` | `[Pass / Fail]` |
 
 **Gate rule:** Any vendor with a **Fail** on G1 through G5 is paused or eliminated until the gap is resolved in writing. Do not average a failed gate into Step 2.
 
@@ -156,7 +156,7 @@ For high-stakes or district-wide purchases, require finalists to pass a scripted
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **P1** | `[e.g., Roster sync with transfers and guardian edits]` | `[Zero orphaned accounts; changes sync within 24 hours]` | `[Systems Integration Lead]` | `[Pass / Conditional pass / Fail]` | `[Approved in writing by role]` |
 | **P2** | `[e.g., Core classroom or staff task end to end]` | `[Completed in under 5 minutes without IT intervention]` | `[Instructional Owner]` | `[Pass / Conditional pass / Fail]` | `[Approved in writing by role]` |
-| **P3** | `[e.g., Admin console privacy and AI default check]` | `[AI features off by default; role permissions enforced]` | `[Privacy / InfoSec Lead]` | `[Pass / Conditional pass / Fail]` | `[Approved in writing by role]` |
+| **P3** | `[e.g., Admin console privacy and AI default check]` | `[AI features off by default without breaking core non-AI features; role permissions enforced]` | `[Privacy / InfoSec Lead]` | `[Pass / Conditional pass / Fail]` | `[Approved in writing by role]` |
 
 - **Pass:** Met the pass condition live without workarounds.
 - **Conditional pass:** Workaround exists and is approved **in writing** by the named sign-off role.

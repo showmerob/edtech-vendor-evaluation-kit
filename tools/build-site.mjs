@@ -396,7 +396,7 @@ ${PRINTABLE_BASE_CSS}
           <tbody>
             <tr><td><strong>Security Audits</strong></td><td>Required</td><td>Current SOC 2 Type II report or ISO/IEC 27001 certificate confirming exact product scope</td><td class="num">P / Par / F</td></tr>
             <tr><td><strong>Technical Controls</strong></td><td>Required</td><td>Encryption in transit (TLS 1.2+) &amp; at rest (AES-256), admin MFA, role-based access, hosting location, pen test summary</td><td class="num">P / Par / F</td></tr>
-            <tr><td><strong>AI Feature Defaults</strong></td><td>Required</td><td>Inventory of AI tools; off by default or admin-toggleable; no training on district data, inputs, or outputs; clear ownership &amp; human review</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>AI Feature Defaults</strong></td><td>Required</td><td>Inventory of AI tools; unbundled toggles (non-AI features keep working with AI off); no silent mid-contract default-on AI rollouts without advance notice &amp; admin opt-in; no model training on district data; clear ownership &amp; human review</td><td class="num">P / Par / F</td></tr>
             <tr><td><strong>Accessibility</strong></td><td>Required</td><td>Current WCAG 2.1 Level AA ACR / VPAT for web and mobile apps + documented remediation plan</td><td class="num">P / Par / F</td></tr>
             <tr><td><strong>Parent / Student Rights</strong></td><td>Required</td><td>Workflow to inspect, amend, or delete student data promptly; public privacy notice matches DPA</td><td class="num">P / Par / F</td></tr>
             <tr><td><strong>Records &amp; Archiving</strong></td><td>Rec.</td><td>Export and retention tools supporting public records requests, FERPA access, and legal holds</td><td class="num">P / Par / F</td></tr>
@@ -484,7 +484,7 @@ ${PRINTABLE_BASE_CSS}
           <tbody>
             <tr><td><strong>Core workflow outcome</strong></td><td></td><td></td><td class="num">Pass / Cond / Fail</td></tr>
             <tr><td><strong>Roster / SSO edge cases</strong> (transfers, dual-enroll, guardians)</td><td></td><td>Zero orphaned accounts; 24h sync</td><td class="num">Pass / Cond / Fail</td></tr>
-            <tr><td><strong>Privacy, AI defaults &amp; archiving</strong></td><td></td><td>AI off by default; clean export</td><td class="num">Pass / Cond / Fail</td></tr>
+            <tr><td><strong>Privacy, AI defaults &amp; archiving</strong></td><td></td><td>AI off by default (core tools work); clean export</td><td class="num">Pass / Cond / Fail</td></tr>
             <tr><td><strong>Accessibility &amp; language access</strong></td><td></td><td>WCAG 2.1 AA check + home langs</td><td class="num">Pass / Cond / Fail</td></tr>
             <tr><td><strong>Staff / family usability &amp; support</strong></td><td></td><td>Target survey score &amp; SLA met</td><td class="num">Pass / Cond / Fail</td></tr>
           </tbody>

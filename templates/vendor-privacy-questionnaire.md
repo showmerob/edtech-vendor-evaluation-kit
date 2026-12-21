@@ -24,7 +24,7 @@ Send this short questionnaire to every candidate vendor during **Step 1 (Deal-Br
 
 ## Part 3: Artificial Intelligence (AI) Features
 
-11. **AI Feature Inventory and Defaults:** Does this product include generative AI, machine learning, or automated decision features? List each AI feature and state whether it is **off by default** or **on by default**, and whether district administrators can disable AI features globally or by grade level.
+11. **AI Feature Inventory and Defaults:** Does this product include generative AI, machine learning, or automated decision features? List each AI feature, state whether it is **off by default** or **on by default**, and confirm whether: (a) district administrators can disable AI features globally or by school/grade level **without breaking core non-AI features** (unbundled AI, for example Search still works with AI turned off), and (b) you contractually commit to **no silent AI rollouts** (never turning on new AI features by default for K-12 or under-13 accounts mid-contract without advance written notice and district administrator opt-in). *(Attach or cite the relevant contract/DPA clause.)*
 12. **Model Training and Ownership:** Are district data, student or staff prompts/inputs, or AI outputs ever used to train, fine-tune, or improve general or third-party AI models? Who owns the inputs and outputs?
 13. **Human Review and Transparency:** Where AI generates content, alerts, or recommendations affecting students or staff, how is human review supported and logged?
 

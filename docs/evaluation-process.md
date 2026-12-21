@@ -44,7 +44,7 @@ flowchart TD
 
 1. **Send the short privacy questionnaire early:** Ask every candidate vendor for their DPA posture, current SOC 2 Type II or ISO 27001 report, subprocessor list, AI feature defaults, and WCAG 2.1 Level AA Accessibility Conformance Report (ACR / VPAT).
 2. **Verify federal and state compliance:** Check FERPA, COPPA (where students under 13 are served), PPRA, and your jurisdiction's page in [State Privacy Alignment](states/index.md). Another district's use or a vendor badge is never a substitute for legal clearance.
-3. **Check AI policy alignment:** Confirm which AI features are on or off by default, whether district data or inputs and outputs can be used to train vendor models, and how human review works.
+3. **Check AI policy alignment:** Confirm which AI features are on or off by default, whether disabling AI leaves core non-AI features working (unbundled AI), whether the contract bars silent mid-contract default-on AI rollouts without advance notice and district admin opt-in, whether district data or inputs and outputs can be used to train vendor models, and how human review works.
 4. **Enforce Step 1 Deal-Breaker Gate:** Any vendor that refuses a compliant DPA, lacks core security controls, or violates privacy or AI non-negotiables is paused before demos or pricing talks advance.
 
 ## Stage 3: Build the Shared Capability Matrix and Lock Weights
