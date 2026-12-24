@@ -4,6 +4,8 @@ An open-source, district-neutral K-12 edtech vendor evaluation kit built for sch
 
 This kit sits alongside the **District AI Guidelines Kit** and the **District Technology Guidelines Kit** as an open, locally adaptable governance resource.
 
+> **How this kit is built:** This toolkit is a practical compilation of existing research, technical and accessibility standards, federal and state privacy requirements, and K-12 practitioner guidance, translated into repeatable school workflows. See [docs/sources.md](docs/sources.md) for the full list of authoritative sources.
+
 > **Not legal advice:** Legal summaries and state alignment pages are provided for district planning and vendor screening. Always confirm contracts, Data Privacy Agreements (DPAs), and statutory compliance with your district's legal counsel.
 
 ## The Evaluation Flow

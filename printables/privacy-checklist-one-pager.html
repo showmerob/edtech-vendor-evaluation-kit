@@ -21,8 +21,15 @@
       .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); border-radius: 6px; }
     }
     @media print {
-      body { background: #FFFFFF; }
-      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+      html, body { background: #FFFFFF !important; color: #0F172A !important; overflow: visible !important; }
+      .page { width: 100%; min-height: 10.1in; padding: 0; display: flex; flex-direction: column; box-shadow: none; border-radius: 0; }
+      .no-print, .skip-link, nav, button { display: none !important; }
+      h1, h2, h3, h4, .panel-head { break-after: avoid; page-break-after: avoid; }
+      .card, .callout, .note, .role-card, .checklist, .panel, .strip, .card-header, .card-footer, blockquote, pre, figure, .mermaid { break-inside: avoid; page-break-inside: avoid; }
+      .table-wrap { overflow: visible !important; }
+      table { width: 100%; border-collapse: collapse; }
+      thead { display: table-header-group; }
+      tr, td, th { break-inside: avoid; page-break-inside: avoid; }
     }
     .card-header {
       background: var(--accent, #1E3A5F);

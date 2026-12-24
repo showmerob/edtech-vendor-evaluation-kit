@@ -4,6 +4,8 @@ Welcome to the **Edtech Vendor Evaluation Kit**, an open-source, district-neutra
 
 This kit sits alongside the **District AI Guidelines Kit** and the **District Technology Guidelines Kit**, providing practical procurement, privacy, and pilot governance that any school district can adapt locally.
 
+> **How this kit is built:** This toolkit is a practical compilation of existing research, technical and accessibility standards, federal and state privacy requirements, and K-12 practitioner guidance, translated into repeatable school workflows. Full references are listed in [Sources and Attribution](sources.md).
+
 > **Not legal advice:** Legal summaries and state alignment pages in this kit are provided for informational and operational planning purposes. Always confirm privacy agreements, procurement rules, and statutory interpretations with your district's legal counsel.
 
 ## Three Core Tools

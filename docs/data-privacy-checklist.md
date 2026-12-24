@@ -4,9 +4,9 @@ Use this checklist during **Step 1 (Deal-Breaker Gate)** before negotiating pric
 
 > **Not legal advice:** This checklist is an operational screening tool for K-12 district teams. It is not legal advice. Confirm all statutory interpretations, state-specific requirements, and Data Privacy Agreement (DPA) redlines with your district's legal counsel before executing any agreement.
 
-> **Hard Rule: No student data moves before a signed DPA**
+> **Hard Rule: No student data moves before a signed DPA (and no click-wrap bypasses)**
 >
-> Never upload student rosters, emails, IDs, or records into a free trial, vendor assessment, or pilot until the district's Data Privacy Agreement (or applicable state SDPC NDPA exhibit) is signed. Another district's use of a product, or a vendor privacy badge, is never legal clearance.
+> Never upload student rosters, emails, IDs, or records into a free trial, vendor assessment, classroom "free" app, or pilot until the district's Data Privacy Agreement (or applicable state SDPC NDPA exhibit) is signed. Per U.S. Department of Education PTAC guidance on [Online Educational Services](https://studentprivacy.ed.gov/resources/protecting-student-privacy-while-using-online-educational-services-requirements-and-best) and [Model Terms of Service](https://studentprivacy.ed.gov/resources/protecting-student-privacy-while-using-online-educational-services-model-terms-service), individual teachers accepting consumer click-wrap Terms of Service can undermine district "direct control" under FERPA and expose students under 13 to unauthorized commercial collection under COPPA. Another district's adoption, an independent privacy rating (such as the [Common Sense Privacy Program](https://privacy.commonsense.org/)), or a vendor privacy badge is a screening signal, never legal clearance.
 
 ## Companion Tools and Templates
 
@@ -17,7 +17,7 @@ Use this checklist during **Step 1 (Deal-Breaker Gate)** before negotiating pric
 
 ## 1. Data Inventory and Minimization
 
-Collect only the minimum student or staff data strictly needed to deliver the educational or operational service.
+Collect only the minimum student or staff data strictly needed to deliver the educational or operational service. This routine operationalizes FERPA access controls (`34 CFR 99.31(a)(1)(ii)`), the amended COPPA Rule's strict limits on personal data collection and retention (`16 CFR 312.7` and `312.10`), and the U.S. Department of Education [PTAC Data Governance Checklist](https://studentprivacy.ed.gov/resources/checklist-data-governance) and [PTAC Data Security Checklist](https://studentprivacy.ed.gov/resources/data-security-checklist).
 
 | ID | Level | Question to Ask the Vendor | Evidence to Request | Pass / Partial / Fail | Notes |
 | :--- | :---: | :--- | :--- | :---: | :--- |
@@ -76,7 +76,7 @@ Track redlines across every required clause using [templates/dpa-term-checklist.
 
 ## 5. Information Security Controls
 
-Verify independent third-party assurance rather than relying on self-attestation. Reference frameworks include the [AICPA SOC Suite of Services](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services) and the [NIST Cybersecurity Framework (CSF) 2.0](https://www.nist.gov/cyberframework).
+Verify independent third-party assurance rather than relying on self-attestation. Reference frameworks include the [AICPA SOC Suite of Services](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services), the [NIST Cybersecurity Framework (CSF) 2.0](https://www.nist.gov/cyberframework) ([NIST CSWP 29](https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20)), and the [PTAC Data Security Checklist](https://studentprivacy.ed.gov/resources/data-security-checklist).
 
 | ID | Level | Question to Ask the Vendor | Evidence to Request | Pass / Partial / Fail | Notes |
 | :--- | :---: | :--- | :--- | :---: | :--- |
@@ -89,7 +89,7 @@ Verify independent third-party assurance rather than relying on self-attestation
 
 ## 6. Artificial Intelligence (AI) Governance Terms
 
-Complete this section for every product that includes generative AI, machine learning, automated scoring, translation, or AI-assisted monitoring. Align with district AI policy and the [NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10).
+Complete this section for every product that includes generative AI, machine learning, automated scoring, translation, or AI-assisted monitoring. Align with district AI policy, the [NIST AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) ([AI RMF 1.0](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10)), and the [NIST Generative AI Profile (NIST AI 600-1)](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence). Organize vendor vetting around the AI RMF functions (**Govern, Map, Measure, Manage**): confirm governance and off-by-default controls, map every AI feature and model subprocessor, measure accuracy and age-appropriate safety, and manage risk through human-in-the-loop review and contractual no-training boundaries.
 
 | ID | Level | Question to Ask the Vendor | Evidence to Request | Pass / Partial / Fail | Notes |
 | :--- | :---: | :--- | :--- | :---: | :--- |
@@ -101,7 +101,7 @@ Complete this section for every product that includes generative AI, machine lea
 
 ## 7. Accessibility and Language Access
 
-Under the DOJ **ADA Title II Web and Mobile App Accessibility Rule** (`28 CFR Part 35, Subpart H`; [28 CFR Part 35](https://www.govinfo.gov/link/cfr/28/35), [2024 Final Rule, 89 FR 31320](https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state)), public school districts must ensure web content and mobile apps provided directly **or through third-party vendor contracts and licenses** meet [WCAG 2.1 Level AA](https://www.w3.org/TR/WCAG21/). Per the DOJ **April 20, 2026 Interim Final Rule** ([91 FR 20902](https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web)) and the updated [ADA.gov Web Rule Fact Sheet](https://www.ada.gov/resources/2024-03-08-web-rule/), compliance deadlines are **April 26, 2027** for public entities with populations of 50,000 or more and **April 26, 2028** for public entities with populations under 50,000 or special district governments (confirm local government classification with counsel). [Section 504 of the Rehabilitation Act](https://uscode.house.gov/us/usc/t29/s794/) ([34 CFR Part 104](https://www.govinfo.gov/link/cfr/34/104)) also applies immediately to equal access for students with disabilities.
+Under the DOJ **ADA Title II Web and Mobile App Accessibility Rule** (`28 CFR Part 35, Subpart H`; [28 CFR Part 35](https://www.govinfo.gov/link/cfr/28/35), [2024 Final Rule, 89 FR 31320](https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state)), public school districts must ensure web content and mobile apps provided directly **or through third-party vendor contracts and licenses** meet [WCAG 2.1 Level AA](https://www.w3.org/TR/WCAG21/). Per the DOJ **April 20, 2026 Interim Final Rule** ([91 FR 20902](https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web)) and the updated [ADA.gov Web Rule Fact Sheet](https://www.ada.gov/resources/2024-03-08-web-rule/), compliance deadlines are **April 26, 2027** for public entities with populations of 50,000 or more and **April 26, 2028** for public entities with populations under 50,000 or special district governments (confirm local government classification with counsel). [Section 504 of the Rehabilitation Act](https://uscode.house.gov/us/usc/t29/s794/) ([34 CFR Part 104](https://www.govinfo.gov/link/cfr/34/104)) also applies immediately to equal access for students with disabilities. Per [Section508.gov ACR guidance](https://www.section508.gov/sell/acr/) and [W3C WAI Evaluating Web Accessibility](https://www.w3.org/WAI/test-evaluate/), treat a vendor's Accessibility Conformance Report (ACR / VPAT) as a starting disclosure and always verify core student, teacher, and family tasks hands-on with keyboard navigation and assistive technology before contracting.
 
 | ID | Level | Question to Ask the Vendor | Evidence to Request | Pass / Partial / Fail | Notes |
 | :--- | :---: | :--- | :--- | :---: | :--- |
@@ -111,10 +111,13 @@ Under the DOJ **ADA Title II Web and Mobile App Accessibility Rule** (`28 CFR Pa
 
 ## 8. Parent and Student Rights and Transparency
 
+Grounded in the U.S. Department of Education SPPO [LEA Website Privacy Transparency Review Final Report](https://studentprivacy.ed.gov/resources/lea-website-privacy-transparency-review-final-report), [A Parent Guide to FERPA](https://studentprivacy.ed.gov/resources/parent-guide-family-educational-rights-and-privacy-act-ferpa), PPRA notice/opt-out rules (`34 CFR Part 98`), COPPA direct-notice and parental-consent limits (`16 CFR 312.4` and `312.5(a)(2)`), and CoSN Trusted Learning Environment (TLE) transparency practices, districts should publish an accessible list of approved digital tools and verify that every vendor supports parent inspection, correction, and deletion workflows.
+
 | ID | Level | Question to Ask the Vendor | Evidence to Request | Pass / Partial / Fail | Notes |
 | :--- | :---: | :--- | :--- | :---: | :--- |
 | **PAR-1** | **Required** | How quickly does the vendor assist the district when a parent or eligible student requests to inspect, correct, or delete student information under FERPA, COPPA, or state law? | Documented support workflow and contractual SLA | `[P / Par / F]` | |
 | **PAR-2** | **Required** | Are the vendor's public privacy notice and data practices clear, accurate, and ready for listing in the district's public approved-software inventory? | Public privacy notice URL matching DPA commitments | `[P / Par / F]` | |
+| **PAR-3** | **Required** | If the tool serves students under 13 or uses optional non-educational features, does the vendor provide plain-language direct notice for schools and families and keep non-integral third-party disclosures disabled by default (respecting COPPA separate opt-in consent rules)? | Written school/family notice text and verified default settings | `[P / Par / F]` | |
 
 ## 9. Records Requests, Archiving, and Retention
 

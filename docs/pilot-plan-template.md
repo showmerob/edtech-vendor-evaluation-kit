@@ -1,6 +1,6 @@
 # Edtech Pilot Plan Template
 
-Use this fill-in template to run a structured, time-boxed edtech pilot that produces clear go / no-go evidence. Replace bracketed placeholders such as `[District name]` and `[Pilot owner role]` before launching.
+Use this fill-in template to run a structured, time-boxed edtech pilot that produces clear go / no-go evidence. Replace bracketed placeholders such as `[District name]` and `[Pilot owner role]` before launching. The structure below synthesizes evidence-based piloting principles from the [Digital Promise EdTech Procurement Framework](https://digitalpromise.org/programs/edtech-procurement-framework/) and context-fit implementation research from the EdTech Evidence Exchange / EdTech Genome Project ([at InnovateEDU](https://www.innovateedunyc.org/success-stories)), paired with FERPA/COPPA data minimization safeguards.
 
 > **Important: Free trials and assessments are evidence, not commitments**
 >
@@ -64,11 +64,11 @@ Do not start the pilot or send real user accounts until every entry box is check
 - [ ] **Software approval and AI policy gate passed:** Product cleared district software approval and AI policy review; default AI settings verified in the admin console.
 - [ ] **Written pilot terms agreed:** Vendor confirmed in writing that the pilot is free (or fixed-fee with no auto-renewal), does not obligate the district to purchase, and includes data export and certified deletion if the district chooses No-Go.
 - [ ] **Success metrics and baseline locked:** Section 4 metrics and baseline measurements are documented **before** day one of the pilot.
-- [ ] **Family and staff notice ready:** Required parent/guardian notices or consents (FERPA, COPPA, PPRA, or state law) are prepared and scheduled.
+- [ ] **Family and staff notice ready:** Required parent/guardian notices or consents (FERPA, COPPA, PPRA, or state law) are prepared in primary home languages and scheduled before student accounts open, aligned to SPPO [FERPA parent guidance](https://studentprivacy.ed.gov/resources/parent-guide-family-educational-rights-and-privacy-act-ferpa) and [website transparency best practices](https://studentprivacy.ed.gov/resources/lea-website-privacy-transparency-review-final-report).
 
 ## 4. Baseline and Success Metrics (Set Before Launch)
 
-Set measurable thresholds **before** the pilot begins so the team evaluates results objectively.
+Set measurable thresholds **before** the pilot begins so the team evaluates results objectively. Following the [Digital Promise EdTech Procurement Framework](https://digitalpromise.org/programs/edtech-procurement-framework/) and EdTech Genome Project context research ([InnovateEDU](https://www.innovateedunyc.org/success-stories)), track not only outcome scores but also implementation dosage, teacher workflow fit, and professional learning readiness so results reflect real classroom conditions.
 
 | Metric Category | Baseline (Current Tool / Process) | Target Success Threshold for Pilot | How and When Measured | Owner Role |
 | :--- | :--- | :--- | :--- | :--- |
@@ -103,7 +103,10 @@ Pull every **Not shown or unverified** row and every item from the **"Not proven
 
 ## 7. Data Handling During the Pilot
 
-- **Data minimization:** Share only the exact data fields listed in the signed DPA exhibit (`[list fields, e.g., staff email, anonymized student ID, or minimum roster fields]`).
+Ground pilot data routines in FERPA direct-control and access-control rules (`34 CFR 99.31(a)(1)`), the amended [FTC COPPA Rule](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule) collection and retention limits (`16 CFR 312.7` and `312.10`), and the [PTAC Data Security Checklist](https://studentprivacy.ed.gov/resources/data-security-checklist):
+
+- **Data minimization:** Share only the exact data fields listed in the signed DPA exhibit (`[list fields, e.g., staff email, anonymized student ID, or minimum roster fields]`). Use synthetic or anonymized test rosters for initial technical smoke tests before syncing live student records.
+- **No unapproved side-channel sign-ups:** Pilot teachers must not bypass district rostering by creating individual free teacher accounts or clicking consumer Terms of Service outside the executed DPA.
 - **Environment isolation:** Use a dedicated district tenant (`[Sandbox / Production-isolated tenant]`). Confirm no data is mixed with other customers or used to train vendor AI models.
 - **Access controls:** Provision accounts through district SSO with MFA enabled for all district administrators. Remove pilot accounts within `[5 business days]` if a participant leaves the pilot.
 - **Incident escalation:** Any suspected privacy incident or misrouted record is reported immediately to `[District Privacy Contact]` and `[Vendor Security Contact]` under the DPA breach timeline.

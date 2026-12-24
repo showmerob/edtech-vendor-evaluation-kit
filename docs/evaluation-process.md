@@ -33,19 +33,20 @@ flowchart TD
 
 **Tool:** [Scored Vendor Evaluation Rubric (Step 0)](vendor-evaluation-rubric.md#step-0-intake-and-problem-of-practice)
 
-1. **Name the problem of practice:** Write down what instructional or operational problem needs solving, who is affected, and how current tools fall short.
-2. **Audit existing contracts and renewal dates:** Check when current agreements renew, how many days of non-renewal notice are required, and whether existing district tools already cover part of the need.
-3. **Check procurement and board thresholds:** Confirm whether the **total multi-year agreement value** (not just year one) triggers competitive quotes, a formal RFP, or school board approval.
-4. **Assign sign-off owners by role:** Name the Evaluation Lead, Privacy/Legal Lead, Information Security/IT Lead, Instructional/Operational Owner, Accessibility/Language Access Lead, and Finance/Procurement Lead before contacting vendors.
+1. **Name the problem of practice:** Write down what instructional or operational problem needs solving, who is affected, and how current tools fall short. Following the [Digital Promise EdTech Procurement Framework](https://digitalpromise.org/programs/edtech-procurement-framework/), analyze existing student or operational data and inventory current tools before shopping for a new product.
+2. **Channel classroom app requests (preventing shadow IT):** Make the district's software intake form the single, fast path for teachers requesting free, freemium, or paid apps, and publish an easy-to-browse approved-app list with vetted alternatives. U.S. Department of Education PTAC guidance on [Online Educational Services](https://studentprivacy.ed.gov/resources/protecting-student-privacy-while-using-online-educational-services-requirements-and-best) and [Model Terms of Service](https://studentprivacy.ed.gov/resources/protecting-student-privacy-while-using-online-educational-services-model-terms-service) warns that individual staff clicking "I Agree" on consumer click-wrap terms can bypass district "direct control" required under FERPA (`34 CFR 99.31(a)(1)(i)(B)`) and expose under-13 students to unauthorized commercial data collection under COPPA.
+3. **Audit existing contracts and renewal dates:** Check when current agreements renew, how many days of non-renewal notice are required, and whether existing district tools already cover part of the need.
+4. **Check procurement and board thresholds:** Confirm whether the **total multi-year agreement value** (not just year one) triggers competitive quotes, a formal RFP, or school board approval.
+5. **Assign sign-off owners by role:** Name the Evaluation Lead, Privacy/Legal Lead, Information Security/IT Lead, Instructional/Operational Owner, Accessibility/Language Access Lead, and Finance/Procurement Lead before contacting vendors.
 
 ## Stage 2: Software Approval and Privacy Gate (Before Negotiation)
 
 **Tools:** [Data Privacy Checklist](data-privacy-checklist.md), [State Student Data Privacy Alignment](states/index.md), [Short Vendor Privacy Questionnaire](../templates/vendor-privacy-questionnaire.md), [DPA Term Checklist CSV](../templates/dpa-term-checklist.csv)
 
-1. **Send the short privacy questionnaire early:** Ask every candidate vendor for their DPA posture, current SOC 2 Type II or ISO 27001 report, subprocessor list, AI feature defaults, and WCAG 2.1 Level AA Accessibility Conformance Report (ACR / VPAT).
-2. **Verify federal and state compliance:** Check FERPA, COPPA (where students under 13 are served), PPRA, and your jurisdiction's page in [State Privacy Alignment](states/index.md). Another district's use or a vendor badge is never a substitute for legal clearance.
-3. **Check AI policy alignment:** Confirm which AI features are on or off by default, whether district data or inputs and outputs can be used to train vendor models, and how human review works.
-4. **Enforce Step 1 Deal-Breaker Gate:** Any vendor that refuses a compliant DPA, lacks core security controls, or violates privacy or AI non-negotiables is paused before demos or pricing talks advance.
+1. **Send the short privacy questionnaire early:** Ask every candidate vendor for their DPA posture, current SOC 2 Type II or ISO 27001 report, subprocessor list, AI feature defaults, and WCAG 2.1 Level AA Accessibility Conformance Report (ACR / VPAT). Independent ratings from the [Common Sense Privacy Program](https://privacy.commonsense.org/) can provide a useful early triage signal, while district review follows the [PTAC Data Governance Checklist](https://studentprivacy.ed.gov/resources/checklist-data-governance) and CoSN Trusted Learning Environment (TLE) partner-management practices.
+2. **Verify federal and state compliance:** Check FERPA, COPPA (where students under 13 are served), PPRA, and your jurisdiction's page in [State Privacy Alignment](states/index.md). Another district's use, a privacy rating, or a vendor badge is never a substitute for legal clearance and an executed DPA.
+3. **Check AI policy alignment:** Apply the [NIST AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) and [NIST Generative AI Profile (AI 600-1)](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) to confirm which AI features are on or off by default, whether district data or inputs and outputs can be used to train vendor models, which LLM subprocessors receive data, and how human review works.
+4. **Enforce Step 1 Deal-Breaker Gate:** Any vendor that refuses a compliant DPA, lacks core security controls, fails to document WCAG 2.1 Level AA accessibility conformance, or violates privacy or AI non-negotiables is paused before demos or pricing talks advance.
 
 ## Stage 3: Build the Shared Capability Matrix and Lock Weights
 
@@ -68,9 +69,11 @@ flowchart TD
 
 **Tool:** [Pilot Plan Template](pilot-plan-template.md)
 
-1. **Sign the DPA first:** No student data moves into a free trial, vendor assessment, or pilot until the DPA is signed.
-2. **Lock baseline and success metrics before day one:** Record what the current tool or process achieves today and define objective pass/fail thresholds.
-3. **Run scripted acceptance tests on real edge cases:** Test dual enrollment, mid-year transfers, guardian updates, accessibility with assistive tech, multilingual accuracy, emergency overrides or outage fallbacks, public records archiving, and data export.
+Research from the [Digital Promise EdTech Procurement Framework](https://digitalpromise.org/programs/edtech-procurement-framework/) and the EdTech Evidence Exchange / EdTech Genome Project ([at InnovateEDU](https://www.innovateedunyc.org/success-stories)) shows that whether an edtech tool works depends heavily on local school context, teacher workflow fit, professional learning, and implementation fidelity, not just vendor claims. Treat every pilot as a structured context test:
+
+1. **Sign the DPA first and minimize pilot data:** No student data moves into a free trial, vendor assessment, or pilot until the DPA is signed. Limit sync to the minimum required fields per FERPA access-control rules and the amended COPPA Rule's retention and collection limits.
+2. **Lock baseline and success metrics before day one:** Record what the current tool or process achieves today, define objective pass/fail thresholds, and prepare family transparency notices in primary home languages before student accounts open.
+3. **Run scripted acceptance tests on real edge cases:** Test dual enrollment, mid-year transfers, guardian updates, live accessibility with keyboard navigation and screen readers ([W3C WAI Evaluation Guidance](https://www.w3.org/WAI/test-evaluate/)), multilingual accuracy, emergency overrides or outage fallbacks, public records archiving, and data export.
 4. **Treat free assessments as evidence, not commitments:** Capture what a free assessment discovers in your real environment as pilot evidence. If approval calendars take longer than the trial window, ask for a written no-cost extension rather than rushing.
 5. **Request an editable results deck:** Ask the vendor for an up-to-date pilot results deck containing the district's own data in an editable format well ahead of leadership and board deadlines.
 
@@ -86,9 +89,9 @@ flowchart TD
 
 ## Stage 7: Onboarding and Ongoing Annual Review
 
-1. **Maintain the approved-tool inventory:** Record the executed DPA, subprocessor list, audit report expiration date, and contract renewal notice deadline in your district software registry.
+1. **Maintain a public approved-tool inventory:** Record the executed DPA, subprocessor list, audit report expiration date, and contract renewal notice deadline in your district software registry, and publish a clear family-facing approved-app directory with privacy links aligned to the SPPO [LEA Website Privacy Transparency Review](https://studentprivacy.ed.gov/resources/lea-website-privacy-transparency-review-final-report) and CoSN Trusted Learning Environment (TLE) transparency practices.
 2. **Monitor post-launch metrics:** Re-check adoption, integration accuracy, support responsiveness, and actual costs against pilot expectations after the first semester.
-3. **Review annually before renewal notice:** Re-verify current SOC 2 Type II / ISO 27001 reports, state law changes, AI feature changes, and price cap terms at least 90 days before any auto-renewal window closes.
+3. **Review annually before renewal notice:** Re-verify current SOC 2 Type II / ISO 27001 reports, state law changes, AI feature changes, WCAG 2.1 Level AA remediation progress, and price cap terms at least 90 days before any auto-renewal window closes.
 
 ---
 
