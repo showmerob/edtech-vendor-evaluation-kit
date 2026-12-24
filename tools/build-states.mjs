@@ -195,6 +195,7 @@ ${rows.join("\n")}
 - **Single auditable dataset:** Every page in this section is generated from \`data/states-privacy.json\` by \`tools/build-states.mjs\`.
 - **Verification log:** Review [VERIFICATION.md](VERIFICATION.md) for the complete source ledger, URL status, and any items requiring local legal verification.
 - **Core checklist:** Pair your state page with the [Data Privacy Checklist](../data-privacy-checklist.md), the [Short Vendor Privacy Questionnaire](../../templates/vendor-privacy-questionnaire.md), and the [DPA Term Checklist CSV](../../templates/dpa-term-checklist.csv).
+- **Companion reference:** For monthly archive snapshots and side-by-side state comparisons of state K-12 policy, see the [50-state K-12 research dashboard](https://showmerob.com/research/), especially the K-12 Interoperability topic (28 states) and the K-12 Cybersecurity Floor topic (5 states) in the December 2026 archive.
 `;
 }
 

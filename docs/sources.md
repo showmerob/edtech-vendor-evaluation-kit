@@ -46,3 +46,9 @@ Every state and District of Columbia privacy alignment page links directly to of
 - [State Student Data Privacy Alignment Index](states/index.md)
 - [State Verification Audit Log](states/VERIFICATION.md)
 - Auditable source dataset: `data/states-privacy.json`
+
+## Companion Reference: 50-State K-12 Research Dashboard
+
+| Source | Publisher | Date / Status | What We Used |
+| :--- | :--- | :--- | :--- |
+| [50-State K-12 Research Dashboard](https://showmerob.com/research/) | showmerob.com | Latest archive December 2026 | Companion reference for state K-12 policy context when evaluating vendors, especially the K-12 Interoperability topic (28 states) and the K-12 Cybersecurity Floor topic (5 states), two of nine tracked K-12 policy topics across the 50 states, with Washington, D.C. listed separately. Includes monthly archive snapshots, side-by-side state comparisons, and links to primary state sources. Each snapshot shows what the research recorded at the time, so verify current rules against the linked original sources. |

@@ -29,7 +29,7 @@ This kit sits alongside the **District AI Guidelines Kit** and the **District Te
 | [docs/vendor-evaluation-rubric.md](docs/vendor-evaluation-rubric.md) | Scored rubric with Step 0 intake, Step 1 deal-breaker gate, Step 2 weighted criteria (Kit default set locally, summing to 100), 0 to 5 evidence scale, shared capability matrix method, unproven risk list, proof gate option, and 4-vendor worksheet (with Mermaid diagram). |
 | [docs/data-privacy-checklist.md](docs/data-privacy-checklist.md) | Required vs. Recommended screening checklist covering data minimization, FERPA, COPPA (including school consent and amended COPPA Rule), PPRA, state laws, DPA terms, security (SOC 2 Type II / ISO 27001), AI controls, accessibility (WCAG 2.1 Level AA), parent rights, archiving, and exit. |
 | [docs/pilot-plan-template.md](docs/pilot-plan-template.md) | Fill-in pilot template covering entry criteria (DPA signed first), pre-pilot metrics, scripted acceptance tests, role sign-offs, calendar alignment, handling free trials and sales pressure, certified post-pilot deletion, and Go / No-Go decision table (with Mermaid diagram). |
-| [docs/states/index.md](docs/states/index.md) | **50 states plus DC student data privacy alignment:** Interactive tile grid map, summary counts, sortable directory, and 51 individual jurisdiction pages generated from `data/states-privacy.json`. |
+| [docs/states/index.md](docs/states/index.md) | **50 states plus DC student data privacy alignment:** Interactive tile grid map, summary counts, sortable directory, and 51 individual jurisdiction pages generated from `data/states-privacy.json`. For companion state policy context on interoperability and cybersecurity, see the [50-state K-12 research dashboard](https://showmerob.com/research/). |
 | [docs/states/VERIFICATION.md](docs/states/VERIFICATION.md) | Audit log listing every jurisdiction's status, official or secondary sources, date checked, and any open verification items. |
 | [docs/sources.md](docs/sources.md) | Complete directory of every verified federal statute, regulation, official guidance page, accessibility standard, and privacy consortium link used in this kit. |
 | [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) | Step-by-step guide for using this kit with district-approved AI assistants (such as Gemini, NotebookLM, ChatGPT, Claude, and Microsoft Copilot), including data privacy cautions, file-loading steps, and six ready-to-paste starter prompts. |
@@ -65,6 +65,8 @@ node tools/check-site.mjs
 ## Sources and Verification
 
 Every federal law summary and state privacy page links directly to official government sources wherever verified. Where a state has no specific student data privacy law for edtech vendors, the kit says so plainly without stretching general breach or consumer laws. See [docs/sources.md](docs/sources.md) and [docs/states/VERIFICATION.md](docs/states/VERIFICATION.md).
+
+For companion state policy context on K-12 interoperability and cybersecurity, see the [50-state K-12 research dashboard](https://showmerob.com/research/), which tracks nine K-12 policy topics across the 50 states, with Washington, D.C. listed separately. In the December 2026 archive, the K-12 Interoperability topic covers 28 states and the K-12 Cybersecurity Floor topic covers 5 states.
 
 ## License Summary
 
