@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vendor Privacy &amp; Risk Scorer | Edtech Vendor Evaluation Kit</title>
+  <meta name="description" content="Interactive, client-side K-12 Vendor Privacy and Risk Scorer with deal-breaker gates, 5 weighted evaluation dimensions, local save, formula-safe CSV export, and 1-page print review sheet.">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page scorer-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Edtech Vendor Evaluation Kit emblem" width="34" height="34">
+        <span>Edtech Vendor Evaluation Kit</span>
+      </a>
+      <div class="header-nav">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="vendor-evaluation-rubric.html">Rubric</a>
+        <a class="header-link" href="data-privacy-checklist.html">Privacy</a>
+        <a class="header-link" href="states/index.html">States</a>
+        <a class="header-link" href="pilot-plan-template.html">Pilot</a>
+        <a class="header-link header-link-primary" href="vendor-risk-scorer.html" aria-current="page">Risk Scorer</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="evaluation-process.html">Evaluation process</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--guidelines">
+<h2 class="nav-group-title">Core tools</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
+<li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
+<li><a class="nav-link" href="vendor-risk-scorer.html" aria-current="page">Vendor privacy &amp; risk scorer</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--kansas">
+<h2 class="nav-group-title">State privacy laws</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="states/index.html">All 50 states + DC</a></li>
+<li><a class="nav-link" href="states/VERIFICATION.html">Verification audit log</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--adoption">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/vendor-privacy-questionnaire.html">Vendor privacy questionnaire</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="evaluation-process.html">Evaluation process</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--guidelines">
+<h2 class="nav-group-title">Core tools</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
+<li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
+<li><a class="nav-link" href="vendor-risk-scorer.html" aria-current="page">Vendor privacy &amp; risk scorer</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--kansas">
+<h2 class="nav-group-title">State privacy laws</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="states/index.html">All 50 states + DC</a></li>
+<li><a class="nav-link" href="states/VERIFICATION.html">Verification audit log</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--adoption">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/vendor-privacy-questionnaire.html">Vendor privacy questionnaire</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li><span>Core tools</span></li>
+            <li aria-current="page"><span>Vendor privacy &amp; risk scorer</span></li>
+          </ol>
+        </nav>
+
+        <div class="page-header">
+          <div class="journey-header">
+            <div class="journey-meta">
+              <span class="step-pill step-pill--guidelines">Interactive Tool</span>
+              <span class="journey-step-label">Privacy &amp; policy gate through Rubric scoring</span>
+            </div>
+            <div class="journey-bar" role="img" aria-label="Interactive Tool: Stages 2 and 3, Privacy gate and Rubric scoring">
+              <span class="journey-seg is-done" title="Stage 1: Need &amp; intake"></span>
+              <span class="journey-seg is-current" title="Stage 2: Privacy &amp; policy gate"></span>
+              <span class="journey-seg is-current" title="Stage 3: Rubric &amp; matrix"></span>
+              <span class="journey-seg" title="Stage 4: Live demos"></span>
+              <span class="journey-seg" title="Stage 5: Structured pilot"></span>
+              <span class="journey-seg" title="Stage 6: Decision &amp; board"></span>
+              <span class="journey-seg" title="Stage 7: Ongoing review"></span>
+            </div>
+          </div>
+          <h1 class="page-title">Vendor Privacy &amp; Risk Scorer</h1>
+        </div>
+
+        <div class="print-only-header">
+          <div class="print-only-title">Vendor Privacy &amp; Risk Review Sheet</div>
+          <span>Edtech Vendor Evaluation Kit | Not legal advice</span>
+        </div>
+
+        <div id="vendor-risk-scorer" class="scorer-app">
+          <p class="scorer-intro">
+            Score a prospective K-12 edtech tool across the kit's 5 core evaluation dimensions and deal-breaker gate. Everything runs locally in your browser with zero external requests. Pair with the <a href="vendor-evaluation-rubric.html">Scored Vendor Evaluation Rubric</a>, <a href="data-privacy-checklist.html">Data Privacy Checklist</a>, and <a href="states/index.html">50 States + DC Privacy Alignment</a>.
+          </p>
+
+          <div id="scorer-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+          <section class="scorer-toolbar no-print" aria-label="Sample evaluations and export controls">
+            <div class="scorer-samples" role="group" aria-label="Load K-12 sample evaluation">
+              <span class="scorer-samples-label">Try a sample:</span>
+              <button type="button" class="btn-chip btn-chip--approve" data-sample="approve">
+                Approve (90/100)
+              </button>
+              <button type="button" class="btn-chip btn-chip--conditional" data-sample="conditional">
+                Conditional (70/100)
+              </button>
+              <button type="button" class="btn-chip btn-chip--reject" data-sample="reject">
+                Do Not Adopt (Deal-Breaker)
+              </button>
+            </div>
+            <div class="scorer-actions">
+              <button type="button" id="btn-export-csv" class="btn btn-primary">Export CSV</button>
+              <button type="button" id="btn-print-sheet" class="btn btn-secondary">Print 1-Page Sheet</button>
+              <button type="button" id="btn-reset-scorer" class="btn btn-danger-outline">Reset</button>
+            </div>
+          </section>
+
+          <section id="scorer-summary" class="scorer-summary" data-tier="do-not-adopt" aria-labelledby="summary-heading">
+            <h2 id="summary-heading" class="sr-only">Live Evaluation Summary</h2>
+            <div class="scorer-summary-top">
+              <div class="scorer-score-block">
+                <span class="scorer-score-label">Weighted Score</span>
+                <span id="scorer-score-value" class="scorer-score-value">0</span>
+                <span class="scorer-score-max">/ 100</span>
+              </div>
+              <div id="scorer-tier-badge" class="scorer-tier-badge">
+                <span>DO NOT ADOPT</span>
+              </div>
+            </div>
+
+            <div
+              id="scorer-progress-track"
+              class="scorer-progress-track"
+              role="progressbar"
+              aria-label="Weighted evaluation score out of 100"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="0 out of 100, recommendation: Do Not Adopt"
+            >
+              <div id="scorer-progress-fill" class="scorer-progress-fill"></div>
+            </div>
+
+            <p id="scorer-rationale" class="scorer-rationale">
+              Score falls below minimum district readiness threshold (0 / 100). Do not move student data or proceed to contracting based on current evidence.
+            </p>
+
+            <div id="scorer-override-box" class="scorer-override-box" hidden>
+              <strong>Deal-Breaker Override Active - Recommendation Capped at Do Not Adopt</strong>
+              <span>Resolve every flagged gate below in writing before any student data transfer or pricing talk:</span>
+              <ul id="scorer-override-list" class="scorer-override-list"></ul>
+            </div>
+
+            <div class="scorer-tier-legend" aria-label="Recommendation thresholds">
+              <span class="scorer-tier-legend-item"><strong>80-100:</strong> Approve</span>
+              <span class="scorer-tier-legend-item"><strong>65-79:</strong> Conditional</span>
+              <span class="scorer-tier-legend-item"><strong>50-64:</strong> Hold</span>
+              <span class="scorer-tier-legend-item"><strong>0-49 or any Deal-Breaker:</strong> Do Not Adopt</span>
+            </div>
+          </section>
+
+          <fieldset class="scorer-fieldset">
+            <legend class="scorer-legend">Evaluation Metadata (Optional)</legend>
+            <p class="scorer-fieldset-hint">Included in your printed review sheet and exported CSV. Stored only in your local browser.</p>
+            <div class="scorer-meta-grid">
+              <div class="scorer-field">
+                <label for="meta-tool-name">Tool Name</label>
+                <input type="text" id="meta-tool-name" name="toolName" maxlength="250" placeholder="e.g., Pathway Reader K-5" autocomplete="off">
+              </div>
+              <div class="scorer-field">
+                <label for="meta-vendor-name">Vendor</label>
+                <input type="text" id="meta-vendor-name" name="vendorName" maxlength="250" placeholder="e.g., Cedar Creek Learning" autocomplete="off">
+              </div>
+              <div class="scorer-field">
+                <label for="meta-reviewer-name">Reviewer (Name or Role)</label>
+                <input type="text" id="meta-reviewer-name" name="reviewerName" maxlength="250" placeholder="e.g., Data Privacy Officer / IT Lead" autocomplete="off">
+              </div>
+              <div class="scorer-field">
+                <label for="meta-grade-band">Grade Band / Use Case</label>
+                <input type="text" id="meta-grade-band" name="gradeBandUseCase" maxlength="250" placeholder="e.g., Grades 3-8 Math Intervention" autocomplete="off">
+              </div>
+              <div class="scorer-field">
+                <label for="meta-review-date">Review Date</label>
+                <input type="date" id="meta-review-date" name="reviewDate">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="scorer-fieldset scorer-fieldset--gate">
+            <legend class="scorer-legend">Step 1: Deal-Breaker Gate (Auto-Flag &amp; Override)</legend>
+            <p class="scorer-fieldset-hint">
+              Check any non-negotiable blocker found during screening. Any checked box automatically caps the recommendation at <strong>Do Not Adopt</strong>, regardless of the weighted score below.
+            </p>
+            <div class="dealbreaker-list">
+              <label id="db-wrap-sellsData" class="dealbreaker-item" for="db-sellsData">
+                <input type="checkbox" id="db-sellsData" name="db-sellsData">
+                <span class="dealbreaker-text">
+                  <span class="dealbreaker-title">Sells or shares student data for targeted ads</span>
+                  <span class="dealbreaker-desc">Vendor sells/rents student data, serves targeted ads, or builds non-educational student profiles.</span>
+                  <span id="db-status-sellsData" class="dealbreaker-status-tag">Clear</span>
+                </span>
+              </label>
+
+              <label id="db-wrap-trainsAi" class="dealbreaker-item" for="db-trainsAi">
+                <input type="checkbox" id="db-trainsAi" name="db-trainsAi">
+                <span class="dealbreaker-text">
+                  <span class="dealbreaker-title">Trains public AI models on student PII</span>
+                  <span class="dealbreaker-desc">Student data, prompts, or outputs are used to train general or third-party AI models without a contractual ban.</span>
+                  <span id="db-status-trainsAi" class="dealbreaker-status-tag">Clear</span>
+                </span>
+              </label>
+
+              <label id="db-wrap-refusesDpa" class="dealbreaker-item" for="db-refusesDpa">
+                <input type="checkbox" id="db-refusesDpa" name="db-refusesDpa">
+                <span class="dealbreaker-text">
+                  <span class="dealbreaker-title">Refuses to sign district DPA / NDPA</span>
+                  <span class="dealbreaker-desc">Vendor declines to execute the district Data Privacy Agreement or state SDPC NDPA exhibit before student data moves.</span>
+                  <span id="db-status-refusesDpa" class="dealbreaker-status-tag">Clear</span>
+                </span>
+              </label>
+
+              <label id="db-wrap-noFerpaCoppa" class="dealbreaker-item" for="db-noFerpaCoppa">
+                <input type="checkbox" id="db-noFerpaCoppa" name="db-noFerpaCoppa">
+                <span class="dealbreaker-text">
+                  <span class="dealbreaker-title">No FERPA / COPPA compliance path</span>
+                  <span class="dealbreaker-desc">Vendor refuses FERPA school-official direct control or lacks a compliant COPPA path for under-13 students.</span>
+                  <span id="db-status-noFerpaCoppa" class="dealbreaker-status-tag">Clear</span>
+                </span>
+              </label>
+
+              <label id="db-wrap-criticalBlocker" class="dealbreaker-item" for="db-criticalBlocker">
+                <input type="checkbox" id="db-criticalBlocker" name="db-criticalBlocker">
+                <span class="dealbreaker-text">
+                  <span class="dealbreaker-title">Critical unresolved security or accessibility blocker</span>
+                  <span class="dealbreaker-desc">Missing baseline security controls (encryption, MFA, audit path) or severe WCAG 2.1 AA blocker with no remediation plan.</span>
+                  <span id="db-status-criticalBlocker" class="dealbreaker-status-tag">Clear</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="scorer-fieldset scorer-fieldset--dimensions">
+            <legend class="scorer-legend">Step 2: Five Core Evaluation Dimensions (Weights Sum to 100%)</legend>
+            <p class="scorer-fieldset-hint">
+              Score the <strong>strength of verified evidence</strong> from 0 to 5, not vendor sales claims. Formula: <code>Weighted Points = Weight x (Score / 5)</code>.
+            </p>
+
+            <div class="scorer-scale-legend" aria-label="0 to 5 evidence scale reference">
+              <div class="scorer-scale-item"><strong>5:</strong> Passed district acceptance test</div>
+              <div class="scorer-scale-item"><strong>4:</strong> Shown live with district data</div>
+              <div class="scorer-scale-item"><strong>3:</strong> Shown live with vendor sample data</div>
+              <div class="scorer-scale-item"><strong>2:</strong> Written vendor claim only</div>
+              <div class="scorer-scale-item"><strong>1:</strong> Custom work or future release</div>
+              <div class="scorer-scale-item"><strong>0:</strong> Not available or cannot show</div>
+            </div>
+
+            <div class="dimension-list">
+              <!-- Dimension 1: Student Data Privacy -->
+              <div class="dimension-card">
+                <div class="dimension-head">
+                  <div class="dimension-title-wrap">
+                    <h3 class="dimension-title">1. Student Data Privacy (FERPA, COPPA, DPA readiness)</h3>
+                    <p class="dimension-criteria">FERPA school official terms, COPPA and amended COPPA Rule compliance, state privacy alignment, data minimization, no commercial use, DPA/NDPA readiness, certified exit deletion.</p>
+                  </div>
+                  <div class="dimension-badges">
+                    <span class="dimension-weight-pill">Weight: 30%</span>
+                    <span id="points-privacy" class="dimension-points-pill">0 / 30 pts</span>
+                  </div>
+                </div>
+                <div class="dimension-controls">
+                  <div class="scorer-field">
+                    <label for="score-privacy">Student Data Privacy Evidence Score (0 to 5)</label>
+                    <select id="score-privacy" name="score-privacy" class="dimension-select-control">
+                      <option value="0">0 - Not available or cannot show</option>
+                      <option value="1">1 - Needs custom work or future release</option>
+                      <option value="2">2 - Written vendor claim only</option>
+                      <option value="3">3 - Shown live with vendor sample data</option>
+                      <option value="4">4 - Shown live with district data</option>
+                      <option value="5">5 - Passed district acceptance test</option>
+                    </select>
+                    <span id="print-score-privacy" class="print-only-value">Evidence: 0 - Not available or cannot show</span>
+                  </div>
+                  <div class="scorer-field">
+                    <label for="note-privacy">Evidence / Reviewer Notes (Optional)</label>
+                    <input type="text" id="note-privacy" name="note-privacy" maxlength="500" placeholder="e.g., Signed state NDPA exhibit; 30-day deletion clause verified">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dimension 2: Security -->
+              <div class="dimension-card">
+                <div class="dimension-head">
+                  <div class="dimension-title-wrap">
+                    <h3 class="dimension-title">2. Security (SSO, MFA, SOC 2, encryption)</h3>
+                    <p class="dimension-criteria">Current SOC 2 Type II or ISO/IEC 27001 scoped to product, encryption in transit (TLS 1.2+) and at rest (AES-256), district SSO (SAML/OIDC), admin MFA, RBAC, breach notice SLA.</p>
+                  </div>
+                  <div class="dimension-badges">
+                    <span class="dimension-weight-pill">Weight: 20%</span>
+                    <span id="points-security" class="dimension-points-pill">0 / 20 pts</span>
+                  </div>
+                </div>
+                <div class="dimension-controls">
+                  <div class="scorer-field">
+                    <label for="score-security">Security Evidence Score (0 to 5)</label>
+                    <select id="score-security" name="score-security" class="dimension-select-control">
+                      <option value="0">0 - Not available or cannot show</option>
+                      <option value="1">1 - Needs custom work or future release</option>
+                      <option value="2">2 - Written vendor claim only</option>
+                      <option value="3">3 - Shown live with vendor sample data</option>
+                      <option value="4">4 - Shown live with district data</option>
+                      <option value="5">5 - Passed district acceptance test</option>
+                    </select>
+                    <span id="print-score-security" class="print-only-value">Evidence: 0 - Not available or cannot show</span>
+                  </div>
+                  <div class="scorer-field">
+                    <label for="note-security">Evidence / Reviewer Notes (Optional)</label>
+                    <input type="text" id="note-security" name="note-security" maxlength="500" placeholder="e.g., SOC 2 Type II report reviewed; SAML SSO and admin MFA verified">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dimension 3: Instructional Alignment & Evidence -->
+              <div class="dimension-card">
+                <div class="dimension-head">
+                  <div class="dimension-title-wrap">
+                    <h3 class="dimension-title">3. Instructional Alignment &amp; Evidence</h3>
+                    <p class="dimension-criteria">Alignment to problem of practice and Must-have capabilities, educator and student usability, district pilot metrics, ESSA/WWC research evidence, peer district reference checks.</p>
+                  </div>
+                  <div class="dimension-badges">
+                    <span class="dimension-weight-pill">Weight: 25%</span>
+                    <span id="points-instruction" class="dimension-points-pill">0 / 25 pts</span>
+                  </div>
+                </div>
+                <div class="dimension-controls">
+                  <div class="scorer-field">
+                    <label for="score-instruction">Instructional Alignment Evidence Score (0 to 5)</label>
+                    <select id="score-instruction" name="score-instruction" class="dimension-select-control">
+                      <option value="0">0 - Not available or cannot show</option>
+                      <option value="1">1 - Needs custom work or future release</option>
+                      <option value="2">2 - Written vendor claim only</option>
+                      <option value="3">3 - Shown live with vendor sample data</option>
+                      <option value="4">4 - Shown live with district data</option>
+                      <option value="5">5 - Passed district acceptance test</option>
+                    </select>
+                    <span id="print-score-instruction" class="print-only-value">Evidence: 0 - Not available or cannot show</span>
+                  </div>
+                  <div class="scorer-field">
+                    <label for="note-instruction">Evidence / Reviewer Notes (Optional)</label>
+                    <input type="text" id="note-instruction" name="note-instruction" maxlength="500" placeholder="e.g., Pilot outcomes verified; ESSA evidence tier checked">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dimension 4: Accessibility -->
+              <div class="dimension-card">
+                <div class="dimension-head">
+                  <div class="dimension-title-wrap">
+                    <h3 class="dimension-title">4. Accessibility (WCAG 2.1 AA, VPAT 2.5)</h3>
+                    <p class="dimension-criteria">Current ACR / VPAT 2.5 aligned to WCAG 2.1 Level AA for web and mobile apps, hands-on keyboard and screen-reader check, captions, assistive tech compatibility, multilingual support.</p>
+                  </div>
+                  <div class="dimension-badges">
+                    <span class="dimension-weight-pill">Weight: 15%</span>
+                    <span id="points-accessibility" class="dimension-points-pill">0 / 15 pts</span>
+                  </div>
+                </div>
+                <div class="dimension-controls">
+                  <div class="scorer-field">
+                    <label for="score-accessibility">Accessibility Evidence Score (0 to 5)</label>
+                    <select id="score-accessibility" name="score-accessibility" class="dimension-select-control">
+                      <option value="0">0 - Not available or cannot show</option>
+                      <option value="1">1 - Needs custom work or future release</option>
+                      <option value="2">2 - Written vendor claim only</option>
+                      <option value="3">3 - Shown live with vendor sample data</option>
+                      <option value="4">4 - Shown live with district data</option>
+                      <option value="5">5 - Passed district acceptance test</option>
+                    </select>
+                    <span id="print-score-accessibility" class="print-only-value">Evidence: 0 - Not available or cannot show</span>
+                  </div>
+                  <div class="scorer-field">
+                    <label for="note-accessibility">Evidence / Reviewer Notes (Optional)</label>
+                    <input type="text" id="note-accessibility" name="note-accessibility" maxlength="500" placeholder="e.g., VPAT 2.5 received; keyboard and screen-reader test passed">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dimension 5: Total Cost & Sustainability -->
+              <div class="dimension-card">
+                <div class="dimension-head">
+                  <div class="dimension-title-wrap">
+                    <h3 class="dimension-title">5. Total Cost &amp; Sustainability</h3>
+                    <p class="dimension-criteria">Full-term TCO (licenses, add-ons, implementation, training, staff time), SKU parity across term lengths, written multi-year renewal caps, support SLA, vendor stability, open-format exit portability.</p>
+                  </div>
+                  <div class="dimension-badges">
+                    <span class="dimension-weight-pill">Weight: 10%</span>
+                    <span id="points-cost" class="dimension-points-pill">0 / 10 pts</span>
+                  </div>
+                </div>
+                <div class="dimension-controls">
+                  <div class="scorer-field">
+                    <label for="score-cost">Total Cost &amp; Sustainability Evidence Score (0 to 5)</label>
+                    <select id="score-cost" name="score-cost" class="dimension-select-control">
+                      <option value="0">0 - Not available or cannot show</option>
+                      <option value="1">1 - Needs custom work or future release</option>
+                      <option value="2">2 - Written vendor claim only</option>
+                      <option value="3">3 - Shown live with vendor sample data</option>
+                      <option value="4">4 - Shown live with district data</option>
+                      <option value="5">5 - Passed district acceptance test</option>
+                    </select>
+                    <span id="print-score-cost" class="print-only-value">Evidence: 0 - Not available or cannot show</span>
+                  </div>
+                  <div class="scorer-field">
+                    <label for="note-cost">Evidence / Reviewer Notes (Optional)</label>
+                    <input type="text" id="note-cost" name="note-cost" maxlength="500" placeholder="e.g., 3-year TCO compared; 3% written renewal cap confirmed">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <p id="scorer-storage-note" class="scorer-storage-note">
+            Saved locally in your browser only. No data is transmitted to any server.
+          </p>
+
+          <div class="callout callout-warning no-print">
+            <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div class="callout-body">
+              <p><strong>Not legal advice:</strong> This interactive scorer supports structured district vendor screening. Always confirm Data Privacy Agreements (DPAs), state student privacy statutes, and procurement rules with your district's legal counsel.</p>
+            </div>
+          </div>
+
+          <div class="print-only-signoff">
+            <div class="print-signoff-row">
+              <div><strong>Privacy / Legal Review:</strong> _____________________</div>
+              <div><strong>InfoSec / IT Review:</strong> _____________________</div>
+              <div><strong>Decision Date:</strong> _______________</div>
+            </div>
+            <div><strong>Not legal advice:</strong> Confirm Data Privacy Agreements (DPAs), state statutory requirements, and purchasing rules with district legal counsel. Edtech Vendor Evaluation Kit (CC BY 4.0 / MIT).</div>
+          </div>
+        </div>
+
+        <nav class="pager" aria-label="Page pagination">
+          <a class="pager-link pager-link--prev" href="pilot-plan-template.html">
+            <span class="pager-dir">Previous</span>
+            <span class="pager-title">Pilot plan template</span>
+          </a>
+          <a class="pager-link pager-link--next" href="states/index.html">
+            <span class="pager-dir">Next</span>
+            <span class="pager-title">All 50 states + DC privacy laws</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/vendor-risk-scorer.js" defer></script>
+</body>
+</html>

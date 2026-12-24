@@ -585,7 +585,8 @@ function buildNavGroups() {
       items: [
         { label: "Scored vendor rubric", href: "docs/vendor-evaluation-rubric.html" },
         { label: "Data privacy checklist", href: "docs/data-privacy-checklist.html" },
-        { label: "Pilot plan template", href: "docs/pilot-plan-template.html" }
+        { label: "Pilot plan template", href: "docs/pilot-plan-template.html" },
+        { label: "Vendor privacy & risk scorer", href: "docs/vendor-risk-scorer.html" }
       ]
     },
     {
@@ -1060,6 +1061,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/data-privacy-checklist.html"))}">Privacy</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/states/index.html"))}">States</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/pilot-plan-template.html"))}">Pilot</a>
+        <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/vendor-risk-scorer.html"))}">Risk Scorer</a>
       </div>
     </div>
   </header>
