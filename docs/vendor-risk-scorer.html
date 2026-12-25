@@ -49,6 +49,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="vendor-risk-scorer.html" aria-current="page">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -99,6 +101,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="vendor-risk-scorer.html" aria-current="page">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -164,7 +168,7 @@
 
         <div id="vendor-risk-scorer" class="scorer-app">
           <p class="scorer-intro">
-            Score a prospective K-12 edtech tool across the kit's 5 core evaluation dimensions and deal-breaker gate. Everything runs locally in your browser with zero external requests. Pair with the <a href="vendor-evaluation-rubric.html">Scored Vendor Evaluation Rubric</a>, <a href="data-privacy-checklist.html">Data Privacy Checklist</a>, and <a href="states/index.html">50 States + DC Privacy Alignment</a>.
+            Score a prospective K-12 edtech tool across the kit's 5 core evaluation dimensions and deal-breaker gate, with optional <a href="two-contract-ai-verification.html">Two-Contract AI Verification and PII Minimization</a> checks for AI-enabled products. Everything runs locally in your browser with zero external requests. Pair with the <a href="vendor-evaluation-rubric.html">Scored Vendor Evaluation Rubric</a>, <a href="data-privacy-checklist.html">Data Privacy Checklist</a>, <a href="essa-evidence-of-effectiveness.html">ESSA Evidence-of-Effectiveness Module</a>, and <a href="states/index.html">50 States + DC Privacy Alignment</a>.
           </p>
 
           <div id="scorer-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -223,6 +227,11 @@
               <strong>Deal-Breaker Override Active - Recommendation Capped at Do Not Adopt</strong>
               <span>Resolve every flagged gate below in writing before any student data transfer or pricing talk:</span>
               <ul id="scorer-override-list" class="scorer-override-list"></ul>
+            </div>
+
+            <div id="scorer-ai-cap-box" class="scorer-ai-cap-box" hidden>
+              <strong id="scorer-ai-cap-title">AI Verification Cap Active</strong>
+              <span id="scorer-ai-cap-reason"></span>
             </div>
 
             <div class="scorer-tier-legend" aria-label="Recommendation thresholds">
@@ -310,6 +319,68 @@
                   <span id="db-status-criticalBlocker" class="dealbreaker-status-tag">Clear</span>
                 </span>
               </label>
+            </div>
+          </fieldset>
+
+          <fieldset id="scorer-ai-fieldset" class="scorer-fieldset scorer-fieldset--ai" data-ai-enabled="false">
+            <legend class="scorer-legend">Optional: AI-Enabled Product Verification (Two-Contract &amp; PII Minimization)</legend>
+            <p class="scorer-fieldset-hint">
+              Enable this panel if the product includes generative AI, LLM features, or automated AI scoring. Leaving it unchecked keeps standard scoring unchanged. See <a href="two-contract-ai-verification.html">Two-Contract AI Vendor Verification and PII Minimization</a>.
+            </p>
+            <label class="ai-enable-toggle" for="ai-enabled">
+              <input type="checkbox" id="ai-enabled" name="ai-enabled">
+              <span><strong>This product includes AI features</strong> (track Contract 1 + Contract 2 checks and PII minimization tier)</span>
+            </label>
+
+            <div id="ai-panel-body" class="ai-panel-body" hidden>
+              <div class="scorer-field">
+                <label for="ai-pii-tier">PII Exposure / Minimization Tier ("Less to Trust" Principle)</label>
+                <select id="ai-pii-tier" name="ai-pii-tier" class="dimension-select-control">
+                  <option value="tier-a">Tier A - PII stays in district environment (de-identified, pseudonymized, redacted, or district-hosted)</option>
+                  <option value="tier-b">Tier B - Limited PII leaves under verified two-contract protections</option>
+                  <option value="tier-c">Tier C - PII leaves and upstream protections are unverified or absent (caps recommendation at Hold)</option>
+                </select>
+                <span id="print-ai-tier" class="print-only-value">PII Tier: Tier B - Limited PII leaves under verified two-contract protections</span>
+              </div>
+
+              <div class="ai-checks-grid">
+                <label class="ai-check-item" for="ai-check-contract1NoTrain">
+                  <input type="checkbox" id="ai-check-contract1NoTrain" name="ai-check-contract1NoTrain">
+                  <span class="ai-check-text">
+                    <span class="ai-check-title">Contract 1: District-to-vendor DPA / AI addendum bans training</span>
+                    <span class="ai-check-desc">No training or secondary use of district data, prompts, or outputs; retention and certified deletion defined.</span>
+                  </span>
+                </label>
+
+                <label class="ai-check-item" for="ai-check-contract2UpstreamVerified">
+                  <input type="checkbox" id="ai-check-contract2UpstreamVerified" name="ai-check-contract2UpstreamVerified">
+                  <span class="ai-check-text">
+                    <span class="ai-check-title">Contract 2: Upstream AI provider enterprise/API no-training &amp; ZDR</span>
+                    <span class="ai-check-desc">All upstream LLM providers identified under enterprise/API terms (not consumer terms) with written no-training and ZDR or limited retention.</span>
+                  </span>
+                </label>
+
+                <label class="ai-check-item" for="ai-check-fieldDisclosureComplete">
+                  <input type="checkbox" id="ai-check-fieldDisclosureComplete" name="ai-check-fieldDisclosureComplete">
+                  <span class="ai-check-text">
+                    <span class="ai-check-title">Data Payload and Field-Disclosure Table completed</span>
+                    <span class="ai-check-desc">Vendor listed every field sent to AI, transformations applied, recipient, retention, and district redaction toggles.</span>
+                  </span>
+                </label>
+
+                <label class="ai-check-item" for="ai-check-changeNoticeAndLogs">
+                  <input type="checkbox" id="ai-check-changeNoticeAndLogs" name="ai-check-changeNoticeAndLogs">
+                  <span class="ai-check-text">
+                    <span class="ai-check-title">Abuse-log exceptions, human review &amp; provider change notice disclosed</span>
+                    <span class="ai-check-desc">Upstream abuse-monitoring retention, human review rules, breach flow-down, and advance notice for model switches confirmed.</span>
+                  </span>
+                </label>
+              </div>
+
+              <div id="ai-guidance-box" class="ai-guidance-box" data-ai-tier="tier-b">
+                <strong>Privacy Evidence Guidance:</strong>
+                <span id="ai-guidance-text"></span>
+              </div>
             </div>
           </fieldset>
 

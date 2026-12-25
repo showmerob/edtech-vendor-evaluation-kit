@@ -22,19 +22,22 @@ Send this short questionnaire to every candidate vendor during **Step 1 (Deal-Br
 9. **Hosting Location and Testing:** Where (country and cloud provider) is district data hosted and backed up? When was your most recent independent third-party penetration test, and can you share an executive summary?
 10. **Breach Notification:** What is your contractual notification timeline (in hours) upon discovering a security incident or unauthorized disclosure involving district data?
 
-## Part 3: Artificial Intelligence (AI) Features
+## Part 3: Artificial Intelligence (AI) Features, Two-Contract Verification, and PII Minimization
 
-11. **AI Feature Inventory and Defaults:** Does this product include generative AI, machine learning, or automated decision features? List each AI feature and state whether it is **off by default** or **on by default**, and whether district administrators can disable AI features globally or by grade level.
-12. **Model Training and Ownership:** Are district data, student or staff prompts/inputs, or AI outputs ever used to train, fine-tune, or improve general or third-party AI models? Who owns the inputs and outputs?
-13. **Human Review and Transparency:** Where AI generates content, alerts, or recommendations affecting students or staff, how is human review supported and logged?
+11. **AI Feature Inventory and Defaults:** Does this product include generative AI, machine learning, or automated decision features? List each AI feature and state whether it is **off by default** or **on by default**, and whether district administrators can disable AI features globally or by school/grade level.
+12. **Contract 1 (District-to-Vendor) No-Training and Ownership:** Will your district DPA / AI addendum prohibit using district data, student or staff prompts/inputs, AI outputs, or usage metadata to train, fine-tune, or improve general or third-party AI models, and confirm district/user ownership of inputs and outputs?
+13. **Contract 2 (Vendor-to-Upstream AI Provider) Terms and Retention:** Identify every upstream AI model provider (LLM API) and AI subprocessor that receives district data. Confirm in writing whether each runs under **enterprise/API terms** (never consumer terms) with contractual **no-training** terms, whether a written **Zero-Data-Retention (ZDR)** agreement is active (or state exact maximum retention in days), describe any **abuse-monitoring or safety logging retention exceptions**, confirm **breach-notice flow-down**, and state how many days of **advance written notice** you give before switching or adding AI model providers.
+14. **Data Payload and Field Disclosure:** Please complete and return the [AI Data Payload and Field-Disclosure Table (CSV)](ai-data-payload-field-disclosure.csv) specifying every data field sent to AI features, whether it leaves the district environment, any transformation applied (removed, pseudonymized, tokenized, redacted, aggregated), the recipient, retention period, and whether the district can disable or redact each field.
+15. **PII Minimization ("Less to Trust"):** Can the product operate AI features without student names, student IDs, email addresses, or sensitive attributes (such as IEP/504 or demographic flags) ever leaving the district environment? Describe any automated PII scrubbing or pseudonymization applied before prompts are sent upstream.
+16. **Human Review and Transparency:** Where AI generates content, alerts, or recommendations affecting students or staff, how is educator human review supported and logged? Also disclose whether vendor staff or upstream AI provider staff can ever view prompts or outputs for debugging or trust-and-safety review.
 
 ## Part 4: Accessibility, Archiving, and Exit
 
-14. **Accessibility (WCAG 2.1 Level AA):** Please attach your current Accessibility Conformance Report (ACR / VPAT) for this product covering both web and mobile apps, along with a remediation timeline for any partial or non-conforming criteria.
-15. **Records Requests and Archiving:** How can the district archive, search, and export messages, logs, or student records to fulfill state public records requests, FERPA inspection requests, or legal holds?
-16. **Exit, Data Return, and Certified Deletion:** At the end of a pilot or contract, in what open format can the district export all its data, how long do we have to retrieve it, what is the fee (if any), and within how many days will you provide written certification that all district data and backups have been permanently deleted?
-17. **Acquisitions and Successors:** If your company is acquired or transfers assets, does your contract bind the successor entity to the same privacy and deletion commitments?
+17. **Accessibility (WCAG 2.1 Level AA):** Please attach your current Accessibility Conformance Report (ACR / VPAT) for this product covering both web and mobile apps, along with a remediation timeline for any partial or non-conforming criteria.
+18. **Records Requests and Archiving:** How can the district archive, search, and export messages, logs, or student records to fulfill state public records requests, FERPA inspection requests, or legal holds?
+19. **Exit, Data Return, and Certified Deletion:** At the end of a pilot or contract, in what open format can the district export all its data, how long do we have to retrieve it, what is the fee (if any), and within how many days will you provide written certification that all district data and backups have been permanently deleted?
+20. **Acquisitions and Successors:** If your company is acquired or transfers assets, does your contract bind the successor entity to the same privacy and deletion commitments?
 
 ---
 
-**Related kit resources:** [Data Privacy Checklist](../docs/data-privacy-checklist.md) | [DPA Term Checklist (CSV)](dpa-term-checklist.csv) | [State Privacy Alignment](../docs/states/index.md)
+**Related kit resources:** [Data Privacy Checklist](../docs/data-privacy-checklist.md) | [Two-Contract AI Verification](../docs/two-contract-ai-verification.md) | [AI Data Payload Table (CSV)](ai-data-payload-field-disclosure.csv) | [DPA Term Checklist (CSV)](dpa-term-checklist.csv) | [State Privacy Alignment](../docs/states/index.md)

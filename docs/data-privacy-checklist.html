@@ -49,6 +49,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="data-privacy-checklist.html" aria-current="page">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -99,6 +101,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="data-privacy-checklist.html" aria-current="page">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -184,7 +188,8 @@
 </div>
 <h2 id="companion-tools-and-templates">Companion Tools and Templates<a class="heading-anchor" href="#companion-tools-and-templates" aria-label="Link to section: Companion Tools and Templates">#</a></h2>
 <ul>
-<li><strong>Send early to vendors:</strong> <a href="../templates/vendor-privacy-questionnaire.html">Short Vendor Privacy Questionnaire</a></li>
+<li><strong>Send early to vendors:</strong> <a href="../templates/vendor-privacy-questionnaire.html">Short Vendor Privacy Questionnaire</a> and <a href="../templates/ai-data-payload-field-disclosure.csv">AI Data Payload and Field-Disclosure Table (CSV)</a></li>
+<li><strong>AI two-contract guide:</strong> <a href="two-contract-ai-verification.html">Two-Contract AI Vendor Verification and PII Minimization</a></li>
 <li><strong>Contract review tracker:</strong> <a href="../templates/dpa-term-checklist.csv">DPA Term Checklist (CSV)</a></li>
 <li><strong>State-specific requirements:</strong> <a href="states/index.html">50 States and DC Student Data Privacy Alignment</a></li>
 <li><strong>Printable desk reference:</strong> <a href="../printables/privacy-checklist-one-pager.html">Data Privacy Checklist One-Pager (HTML)</a> | <a href="../printables/privacy-checklist-one-pager.pdf">PDF</a></li>
@@ -503,7 +508,8 @@
 </table>
 </div>
 <h2 id="6-artificial-intelligence-ai-governance-terms">6. Artificial Intelligence (AI) Governance Terms<a class="heading-anchor" href="#6-artificial-intelligence-ai-governance-terms" aria-label="Link to section: 6. Artificial Intelligence (AI) Governance Terms">#</a></h2>
-<p>Complete this section for every product that includes generative AI, machine learning, automated scoring, translation, or AI-assisted monitoring. Align with district AI policy, the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework (AI RMF)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> (<a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10" rel="noopener">AI RMF 1.0<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and the <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="noopener">NIST Generative AI Profile (NIST AI 600-1)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>. Organize vendor vetting around the AI RMF functions (<strong>Govern, Map, Measure, Manage</strong>): confirm governance and off-by-default controls, map every AI feature and model subprocessor, measure accuracy and age-appropriate safety, and manage risk through human-in-the-loop review and contractual no-training boundaries.</p>
+<p>Complete this section for every product that includes generative AI, machine learning, automated scoring, translation, or AI-assisted monitoring. Align with district AI policy, the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework (AI RMF)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> (<a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10" rel="noopener">AI RMF 1.0<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and the <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="noopener">NIST Generative AI Profile (NIST AI 600-1)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>. Organize vendor vetting around the AI RMF functions (<strong>Govern, Map, Measure, Manage</strong>): confirm governance and off-by-default controls, map every AI feature and model subprocessor, measure accuracy and age-appropriate safety, and manage risk through human-in-the-loop review, PII minimization, and verified two-contract boundaries.</p>
+<p>For the full two-contract verification workflow, PII Minimization Tiers (Tier A / B / C), and downloadable field-disclosure table, see <a href="two-contract-ai-verification.html">Two-Contract AI Vendor Verification and PII Minimization</a>.</p>
 <div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
 <table>
 <thead>
@@ -528,8 +534,8 @@
 <tr>
 <td style="text-align:left"><strong>AI-2</strong></td>
 <td style="text-align:center"><strong>Required</strong></td>
-<td style="text-align:left">Are district data, student or staff prompts/inputs, or AI-generated outputs ever used to train, fine-tune, or improve general, foundation, or third-party AI models?</td>
-<td style="text-align:left">Binding DPA / AI addendum clause prohibiting model training on district data</td>
+<td style="text-align:left">Are district data, student or staff prompts/inputs, or AI-generated outputs ever used to train, fine-tune, or improve general, foundation, or third-party AI models under <strong>both</strong> Contract 1 (district-to-vendor DPA/AI addendum) <strong>and</strong> Contract 2 (vendor-to-upstream AI provider enterprise/API agreement)?</td>
+<td style="text-align:left">Executed Contract 1 no-training clause AND written vendor attestation confirming upstream Contract 2 enterprise/API no-training terms</td>
 <td style="text-align:center"><code>[P / Par / F]</code></td>
 <td class="fill-cell" style="text-align:left"></td>
 </tr>
@@ -544,16 +550,32 @@
 <tr>
 <td style="text-align:left"><strong>AI-4</strong></td>
 <td style="text-align:center"><strong>Required</strong></td>
-<td style="text-align:left">Are third-party AI model providers (LLM APIs) disclosed as subprocessors with zero-data-retention / no-training agreements?</td>
-<td style="text-align:left">Subprocessor list showing AI providers and flow-down terms</td>
+<td style="text-align:left">Are all upstream AI model providers (LLM APIs) and AI subprocessors disclosed, bound by enterprise/API terms (not consumer terms) with written zero-data-retention (ZDR) or strictly limited retention, disclosed abuse-monitoring log exceptions, breach-notice flow-down, and advance notice before switching providers?</td>
+<td style="text-align:left">AI subprocessor list, Contract 2 ZDR/retention and abuse-log disclosure, breach flow-down clause, and advance change-notice terms</td>
 <td style="text-align:center"><code>[P / Par / F]</code></td>
 <td class="fill-cell" style="text-align:left"></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>AI-5</strong></td>
 <td style="text-align:center"><strong>Required</strong></td>
-<td style="text-align:left">Where AI generates student feedback, alerts, translations, or recommendations, is human review supported, logged, and clearly labeled to users?</td>
-<td style="text-align:left">Live demo of human-in-the-loop review and transparency labels</td>
+<td style="text-align:left">Where AI generates student feedback, alerts, translations, or recommendations, is human review supported, logged, and clearly labeled to users, and are any vendor/upstream human-access exceptions for safety or debugging disclosed?</td>
+<td style="text-align:left">Live demo of educator human-in-the-loop review and transparency labels plus written human-access policy</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>AI-6</strong></td>
+<td style="text-align:center"><strong>Required</strong></td>
+<td style="text-align:left">Has the vendor completed the <strong>Data Payload and Field-Disclosure Table</strong> specifying every field sent to AI features, whether it leaves the district environment, any transformation applied, the recipient, retention window, and whether the district can disable or redact it?</td>
+<td style="text-align:left">Completed <a href="../templates/ai-data-payload-field-disclosure.csv">AI Data Payload and Field-Disclosure Table (CSV)</a> attached to review packet</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>AI-7</strong></td>
+<td style="text-align:center"><strong>Required</strong></td>
+<td style="text-align:left">Does the product minimize PII exposure by avoiding sending student names, student IDs, email addresses, and sensitive attributes (such as IEP/504 or demographic flags) to external AI processing (via removal, pseudonymization, tokenization, redaction, or in-district hosting)?</td>
+<td style="text-align:left">Documented PII Minimization Tier (Tier A, B, or C per <a href="two-contract-ai-verification.html">Two-Contract AI Verification</a>) and live verification of redaction/exclusion settings</td>
 <td style="text-align:center"><code>[P / Par / F]</code></td>
 <td class="fill-cell" style="text-align:left"></td>
 </tr>
@@ -754,7 +776,7 @@
         </div>
         <nav class="pager" aria-label="Page pagination">
 <a class="pager-link pager-link--prev" href="vendor-evaluation-rubric.html"><span class="pager-dir">Previous</span><span class="pager-title">Scored vendor evaluation rubric</span></a>
-<a class="pager-link pager-link--next" href="states/index.html"><span class="pager-dir">Next</span><span class="pager-title">State student data privacy alignment</span></a>
+<a class="pager-link pager-link--next" href="two-contract-ai-verification.html"><span class="pager-dir">Next</span><span class="pager-title">Two-contract AI verification</span></a>
 </nav>
       </article>
     </main>

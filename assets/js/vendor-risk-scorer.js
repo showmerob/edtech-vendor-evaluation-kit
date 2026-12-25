@@ -63,6 +63,31 @@
     }
   ];
 
+  var AI_PII_TIERS = {
+    "tier-a": "Tier A - PII stays in district environment (highest protection)",
+    "tier-b": "Tier B - Limited PII leaves under verified two-contract protections",
+    "tier-c": "Tier C - PII leaves and upstream protections are unverified or absent"
+  };
+
+  var AI_CHECKS = [
+    {
+      id: "contract1NoTrain",
+      label: "Contract 1 (District-to-vendor DPA / AI addendum) bans training and secondary use"
+    },
+    {
+      id: "contract2UpstreamVerified",
+      label: "Contract 2 (Vendor-to-upstream AI provider) enterprise/API no-training and ZDR or limited retention verified"
+    },
+    {
+      id: "fieldDisclosureComplete",
+      label: "Vendor completed the Data Payload and Field-Disclosure Table"
+    },
+    {
+      id: "changeNoticeAndLogs",
+      label: "Abuse-monitoring log exceptions, human review, breach flow-down, and provider change notice disclosed"
+    }
+  ];
+
   var EVIDENCE_LABELS = {
     0: "0 - Not available or cannot show",
     1: "1 - Needs custom work or future release",
@@ -208,6 +233,16 @@
         instruction: "",
         accessibility: "",
         cost: ""
+      },
+      aiAssessment: {
+        enabled: false,
+        piiTier: "tier-b",
+        checks: {
+          contract1NoTrain: false,
+          contract2UpstreamVerified: false,
+          fieldDisclosureComplete: false,
+          changeNoticeAndLogs: false
+        }
       }
     };
   }
@@ -264,6 +299,22 @@
         var nk = DIMENSIONS[n].id;
         if (typeof raw.notes[nk] === "string") {
           clean.notes[nk] = sanitizeString(raw.notes[nk], 500);
+        }
+      }
+    }
+
+    if (isPlainObject(raw.aiAssessment)) {
+      clean.aiAssessment.enabled = raw.aiAssessment.enabled === true;
+      if (
+        typeof raw.aiAssessment.piiTier === "string" &&
+        Object.prototype.hasOwnProperty.call(AI_PII_TIERS, raw.aiAssessment.piiTier)
+      ) {
+        clean.aiAssessment.piiTier = raw.aiAssessment.piiTier;
+      }
+      if (isPlainObject(raw.aiAssessment.checks)) {
+        for (var a = 0; a < AI_CHECKS.length; a++) {
+          var ak = AI_CHECKS[a].id;
+          clean.aiAssessment.checks[ak] = raw.aiAssessment.checks[ak] === true;
         }
       }
     }
@@ -392,6 +443,63 @@
     var tierLabel = overridden ? "Do Not Adopt" : rawTierLabel;
     var badgeText = overridden ? "DO NOT ADOPT (Deal-Breaker Override)" : tierLabel.toUpperCase();
 
+    var ai = state.aiAssessment || createDefaultState().aiAssessment;
+    var aiEnabled = ai.enabled === true;
+    var aiPiiTier = Object.prototype.hasOwnProperty.call(AI_PII_TIERS, ai.piiTier)
+      ? ai.piiTier
+      : "tier-b";
+    var aiChecks = ai.checks || {};
+    var aiChecksPassed = 0;
+    for (var k = 0; k < AI_CHECKS.length; k++) {
+      if (aiChecks[AI_CHECKS[k].id] === true) {
+        aiChecksPassed++;
+      }
+    }
+
+    var aiCapActive = false;
+    var aiCapTitle = "";
+    var aiCapReason = "";
+    var aiGuidance = "";
+
+    if (aiEnabled) {
+      if (aiPiiTier === "tier-a") {
+        aiGuidance =
+          "Tier A (Less to Trust): Student PII stays inside the district environment (de-identified, pseudonymized, redacted, or district-hosted). Eligible for highest Student Data Privacy scores (4 to 5) when verified live or passed in a district acceptance test alongside core security controls.";
+      } else if (aiPiiTier === "tier-b") {
+        if (!aiChecks.contract1NoTrain || !aiChecks.contract2UpstreamVerified) {
+          aiGuidance =
+            "Tier B (Two-Contract Verification Incomplete): Both Contract 1 (district DPA / AI addendum) and Contract 2 (vendor-to-upstream AI provider enterprise/API no-training and ZDR/limited retention) must be verified in writing before full approval. Recommendation cannot exceed Conditional until both contracts are confirmed.";
+          if (!overridden && tierKey === "approve") {
+            tierKey = "conditional";
+            tierLabel = "Conditional";
+            badgeText = "CONDITIONAL (AI Verification Cap)";
+            aiCapActive = true;
+            aiCapTitle = "AI Two-Contract Verification Cap Active - Capped at Conditional";
+            aiCapReason =
+              "Limited PII leaves the district environment (Tier B), but Contract 1 and/or Contract 2 verification is still incomplete. Verify both contracts in writing before full approval.";
+          }
+        } else if (aiChecksPassed < AI_CHECKS.length) {
+          aiGuidance =
+            "Tier B (Core Two-Contract Terms Verified): Contract 1 and Contract 2 are checked. Complete the remaining Data Payload field disclosure or abuse-log/change-notice checks before pilot or rollout.";
+        } else {
+          aiGuidance =
+            "Tier B (All Two-Contract Checks Verified): Contract 1, Contract 2, field disclosure, and log/change-notice checks are verified. Eligible for strong Student Data Privacy scores (3 to 4, or 5 after a passed acceptance test); still prefer Tier A PII minimization when comparing finalists.";
+        }
+      } else {
+        aiGuidance =
+          "Tier C (High Risk - Unverified Upstream Protections): Student PII leaves the district environment while upstream AI terms are unverified or absent. Score Student Data Privacy at 2 or below for AI features and hold any pilot with real student data until Contract 2 is verified or PII is removed before processing.";
+        if (!overridden && (tierKey === "approve" || tierKey === "conditional")) {
+          tierKey = "hold";
+          tierLabel = "Hold";
+          badgeText = "HOLD (AI Verification Cap)";
+          aiCapActive = true;
+          aiCapTitle = "AI Two-Contract Verification Cap Active - Capped at Hold";
+          aiCapReason =
+            "Tier C selected: student PII leaves the district environment while upstream AI protections are unverified or absent. Verify Contract 2 upstream enterprise/API terms or move to Tier A PII minimization before approving.";
+        }
+      }
+    }
+
     var rationale = "";
     if (overridden) {
       rationale =
@@ -402,6 +510,16 @@
         " flagged (raw weighted score: " +
         totalWeighted +
         " / 100). A rubric score cannot offset a failed privacy, DPA, security, or accessibility gate. Pause or disqualify until every flagged item is resolved in writing.";
+    } else if (aiCapActive) {
+      rationale =
+        "Weighted score is " +
+        totalWeighted +
+        " / 100 (" +
+        rawTierLabel +
+        "), but recommendation is capped at " +
+        tierLabel +
+        " by the AI Two-Contract Verification check. " +
+        aiCapReason;
     } else if (tierKey === "approve") {
       rationale =
         "Strong verified evidence across privacy, security, instruction, accessibility, and cost (" +
@@ -443,7 +561,18 @@
       overridden: overridden,
       activeDealBreakers: activeDealBreakers,
       dimensionResults: dimensionResults,
-      rationale: rationale
+      rationale: rationale,
+      aiSummary: {
+        enabled: aiEnabled,
+        piiTier: aiPiiTier,
+        piiTierLabel: AI_PII_TIERS[aiPiiTier],
+        checksPassed: aiChecksPassed,
+        checksTotal: AI_CHECKS.length,
+        capActive: aiCapActive,
+        capTitle: aiCapTitle,
+        capReason: aiCapReason,
+        guidance: aiGuidance
+      }
     };
   }
 
@@ -522,6 +651,50 @@
       ]);
     }
 
+    if (evalResult.aiSummary && evalResult.aiSummary.enabled) {
+      rows.push([
+        "AI Two-Contract Verification",
+        "AI-Enabled Product Assessment",
+        "",
+        "",
+        "",
+        "Enabled (" + evalResult.aiSummary.checksPassed + " of " + evalResult.aiSummary.checksTotal + " checks verified)",
+        evalResult.aiSummary.capActive ? evalResult.aiSummary.capReason : evalResult.aiSummary.guidance
+      ]);
+      rows.push([
+        "AI Two-Contract Verification",
+        "PII Minimization Tier",
+        "",
+        "",
+        "",
+        evalResult.aiSummary.piiTierLabel,
+        ""
+      ]);
+      var aiChecksState = (state.aiAssessment && state.aiAssessment.checks) || {};
+      for (var ac = 0; ac < AI_CHECKS.length; ac++) {
+        var aiItem = AI_CHECKS[ac];
+        rows.push([
+          "AI Two-Contract Verification",
+          aiItem.label,
+          "",
+          "",
+          "",
+          aiChecksState[aiItem.id] === true ? "Verified" : "Not Verified",
+          ""
+        ]);
+      }
+    } else {
+      rows.push([
+        "AI Two-Contract Verification",
+        "AI-Enabled Product Assessment",
+        "",
+        "",
+        "",
+        "Not enabled",
+        "Standard non-AI scoring applied"
+      ]);
+    }
+
     var lines = [];
     for (var r = 0; r < rows.length; r++) {
       var encoded = [];
@@ -571,6 +744,16 @@
     var rationaleEl = document.getElementById("scorer-rationale");
     var overrideBoxEl = document.getElementById("scorer-override-box");
     var overrideListEl = document.getElementById("scorer-override-list");
+    var aiCapBoxEl = document.getElementById("scorer-ai-cap-box");
+    var aiCapTitleEl = document.getElementById("scorer-ai-cap-title");
+    var aiCapReasonEl = document.getElementById("scorer-ai-cap-reason");
+    var aiFieldsetEl = document.getElementById("scorer-ai-fieldset");
+    var aiEnabledEl = document.getElementById("ai-enabled");
+    var aiPanelBodyEl = document.getElementById("ai-panel-body");
+    var aiPiiTierEl = document.getElementById("ai-pii-tier");
+    var printAiTierEl = document.getElementById("print-ai-tier");
+    var aiGuidanceBoxEl = document.getElementById("ai-guidance-box");
+    var aiGuidanceTextEl = document.getElementById("ai-guidance-text");
 
     var metaInputs = {
       toolName: document.getElementById("meta-tool-name"),
@@ -632,6 +815,21 @@
           note.value = state.notes[dimId] || "";
         }
       }
+
+      var ai = state.aiAssessment || createDefaultState().aiAssessment;
+      if (aiEnabledEl) {
+        aiEnabledEl.checked = ai.enabled === true;
+      }
+      if (aiPiiTierEl) {
+        aiPiiTierEl.value = ai.piiTier || "tier-b";
+      }
+      for (var a = 0; a < AI_CHECKS.length; a++) {
+        var aiId = AI_CHECKS[a].id;
+        var aiCb = document.getElementById("ai-check-" + aiId);
+        if (aiCb) {
+          aiCb.checked = ai.checks && ai.checks[aiId] === true;
+        }
+      }
     }
 
     function renderEvaluation() {
@@ -677,6 +875,30 @@
           overrideBoxEl.hidden = true;
           overrideListEl.innerHTML = "";
         }
+      }
+
+      if (aiCapBoxEl && result.aiSummary) {
+        if (result.aiSummary.capActive) {
+          aiCapBoxEl.hidden = false;
+          if (aiCapTitleEl) aiCapTitleEl.textContent = result.aiSummary.capTitle;
+          if (aiCapReasonEl) aiCapReasonEl.textContent = result.aiSummary.capReason;
+        } else {
+          aiCapBoxEl.hidden = true;
+        }
+      }
+
+      if (aiFieldsetEl && result.aiSummary) {
+        aiFieldsetEl.setAttribute("data-ai-enabled", result.aiSummary.enabled ? "true" : "false");
+      }
+      if (aiPanelBodyEl && result.aiSummary) {
+        aiPanelBodyEl.hidden = !result.aiSummary.enabled;
+      }
+      if (printAiTierEl && result.aiSummary) {
+        printAiTierEl.textContent = "PII Tier: " + result.aiSummary.piiTierLabel;
+      }
+      if (aiGuidanceBoxEl && aiGuidanceTextEl && result.aiSummary) {
+        aiGuidanceBoxEl.setAttribute("data-ai-tier", result.aiSummary.piiTier);
+        aiGuidanceTextEl.textContent = result.aiSummary.guidance;
       }
 
       for (var d = 0; d < DEAL_BREAKERS.length; d++) {
@@ -759,6 +981,61 @@
           announce(msg);
         });
       })(DEAL_BREAKERS[d]);
+    }
+
+    // Bind AI-enabled verification controls
+    if (aiEnabledEl) {
+      aiEnabledEl.addEventListener("change", function () {
+        if (!state.aiAssessment) state.aiAssessment = createDefaultState().aiAssessment;
+        state.aiAssessment.enabled = aiEnabledEl.checked === true;
+        var res = persistAndRender("");
+        announce(
+          state.aiAssessment.enabled
+            ? "AI-enabled product verification panel enabled. Current recommendation: " +
+                res.badgeText +
+                "."
+            : "AI-enabled product verification panel disabled. Standard scoring active."
+        );
+      });
+    }
+
+    if (aiPiiTierEl) {
+      aiPiiTierEl.addEventListener("change", function () {
+        if (!state.aiAssessment) state.aiAssessment = createDefaultState().aiAssessment;
+        state.aiAssessment.piiTier = Object.prototype.hasOwnProperty.call(
+          AI_PII_TIERS,
+          aiPiiTierEl.value
+        )
+          ? aiPiiTierEl.value
+          : "tier-b";
+        var res = persistAndRender("");
+        announce(
+          "AI PII minimization tier set to " +
+            AI_PII_TIERS[state.aiAssessment.piiTier] +
+            ". Recommendation: " +
+            res.badgeText +
+            "."
+        );
+      });
+    }
+
+    for (var aci = 0; aci < AI_CHECKS.length; aci++) {
+      (function (item) {
+        var cb = document.getElementById("ai-check-" + item.id);
+        if (!cb) return;
+        cb.addEventListener("change", function () {
+          if (!state.aiAssessment) state.aiAssessment = createDefaultState().aiAssessment;
+          state.aiAssessment.checks[item.id] = cb.checked === true;
+          var res = persistAndRender("");
+          announce(
+            item.label +
+              (cb.checked ? " marked verified." : " unmarked.") +
+              " Recommendation: " +
+              res.badgeText +
+              "."
+          );
+        });
+      })(AI_CHECKS[aci]);
     }
 
     // Bind dimension selects & notes

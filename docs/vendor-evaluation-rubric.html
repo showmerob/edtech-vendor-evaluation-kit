@@ -49,6 +49,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="vendor-evaluation-rubric.html" aria-current="page">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -99,6 +101,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="vendor-evaluation-rubric.html" aria-current="page">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -407,7 +411,7 @@
 <td style="text-align:left"><strong>Data privacy and security</strong></td>
 <td style="text-align:center"><strong>20</strong></td>
 <td style="text-align:center"><code>[__]</code></td>
-<td style="text-align:left">Strength of privacy posture beyond the Step 1 floor: data minimization, subprocessor transparency, AI controls and default settings, breach timeline, hosting location, penetration testing, and role-based access.</td>
+<td style="text-align:left">Strength of privacy posture beyond the Step 1 floor: data minimization, subprocessor transparency, AI controls and default settings (including <a href="two-contract-ai-verification.html">Two-Contract AI Verification and PII Minimization</a> for AI-enabled tools), breach timeline, hosting location, penetration testing, and role-based access.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>C3</strong></td>
@@ -428,7 +432,7 @@
 <td style="text-align:left"><strong>Evidence and demonstrated results</strong></td>
 <td style="text-align:center"><strong>10</strong></td>
 <td style="text-align:center"><code>[__]</code></td>
-<td style="text-align:left">Measured results from a district pilot or assessment using district data, independent evidence markers (such as <a href="https://ies.ed.gov/ncee/wwc/" rel="noopener">What Works Clearinghouse<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> ESSA evidence reviews or <a href="https://digitalpromise.org/programs/product-certifications/" rel="noopener">Digital Promise Product Certifications<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and reference calls with districts of comparable context (informed by EdTech Evidence Exchange context-fit research at <a href="https://www.innovateedunyc.org/success-stories" rel="noopener">InnovateEDU<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>). Peer adoption is context, not proof of local fit.</td>
+<td style="text-align:left">Measured results from a district pilot or assessment using district data, independent evidence markers reviewed through the <a href="essa-evidence-of-effectiveness.html">ESSA Evidence-of-Effectiveness Review Module</a> (such as <a href="https://ies.ed.gov/ncee/wwc/" rel="noopener">What Works Clearinghouse<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> ESSA evidence reviews or <a href="https://digitalpromise.org/programs/product-certifications/" rel="noopener">Digital Promise Product Certifications<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and reference calls with districts of comparable context (informed by EdTech Evidence Exchange context-fit research at <a href="https://www.innovateedunyc.org/success-stories" rel="noopener">InnovateEDU<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>). Peer adoption is context, not proof of local fit.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>C6</strong></td>
@@ -466,6 +470,13 @@
 <p><strong>Note on pricing and renewal traps:</strong> Compare price per period across term lengths (for example, a short initial term versus a full year) and confirm SKUs and quantities match. Large differences between terms, or a steep drop from first quote to discounted quote, are warning signs of sharp renewal jumps. Request written multi-year renewal caps and verify how usage volume (users, mailboxes, messages, students) changes price.</p>
 </div>
 </div>
+<h3 id="ai-enabled-products-criterion-c2-scoring-guidance-two-contract-pii-minimization">AI-Enabled Products: Criterion C2 Scoring Guidance (Two-Contract &amp; PII Minimization)<a class="heading-anchor" href="#ai-enabled-products-criterion-c2-scoring-guidance-two-contract-pii-minimization" aria-label="Link to section: AI-Enabled Products: Criterion C2 Scoring Guidance (Two-Contract &amp; PII Minimization)">#</a></h3>
+<p>When evaluating an AI-enabled product under <strong>Criterion C2 (Data privacy and security)</strong>, do not award top scores based solely on a vendor&#39;s promise that it &quot;does not train on student data.&quot; Apply the <a href="two-contract-ai-verification.html">Two-Contract AI Verification and PII Minimization</a> tiers without changing the criterion weight (still summing to 100):</p>
+<ul>
+<li><strong>Higher credit (Score 4 to 5):</strong> Award <strong>5</strong> (after district acceptance test) or <strong>4</strong> (live verification) when student PII <strong>never leaves the district environment</strong> (<strong>Tier A - &quot;less to trust&quot;</strong>: inputs are de-identified, pseudonymized, tokenized, or redacted before AI processing, or AI runs in district-controlled infrastructure) OR when limited PII leaves under <strong>both verified contracts</strong> (<strong>Tier B</strong>: executed Contract 1 district DPA/AI addendum AND verified Contract 2 vendor-to-upstream enterprise/API no-training and ZDR/limited-retention terms, plus a completed <a href="../templates/ai-data-payload-field-disclosure.csv">Data Payload and Field-Disclosure Table</a>). Prefer Tier A over Tier B when comparing finalists.</li>
+<li><strong>Moderate credit (Score 3):</strong> Live demo of AI admin controls and written Contract 1 terms are in place, with Contract 2 upstream terms partially documented and scheduled for written confirmation before pilot.</li>
+<li><strong>Lower credit (Score 0 to 2, and flag Step 1 Gate G2 / G5):</strong> Cap C2 at <strong>2 or below</strong> when the only assurance is a downstream vendor contractual promise without upstream model-provider verification, or when upstream AI providers, API vs. consumer terms, ZDR/retention windows, or abuse-logging exceptions are undisclosed (<strong>Tier C</strong>). Do not move real student data into an AI feature until Contract 2 is verified or student PII is removed before processing.</li>
+</ul>
 <h2 id="step-3-shared-capability-matrix-method">Step 3: Shared Capability Matrix Method<a class="heading-anchor" href="#step-3-shared-capability-matrix-method" aria-label="Link to section: Step 3: Shared Capability Matrix Method">#</a></h2>
 <p>Before scoring Criterion C1, build <strong>one shared capability list</strong> grounded in your current-tool gap analysis and evaluate every candidate against that exact list. Download the starter spreadsheet at <a href="../templates/capability-matrix.csv">templates/capability-matrix.csv</a>.</p>
 <h3 id="standard-labels">Standard Labels<a class="heading-anchor" href="#standard-labels" aria-label="Link to section: Standard Labels">#</a></h3>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESSA Evidence Review Checklist | Edtech Vendor Evaluation Kit</title>
+  <style>
+    :root { --accent: #0F766E; --accent-bg: #F0FDFA; --accent-border: #99F6E4; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      html, body { background: #FFFFFF !important; color: #0F172A !important; overflow: visible !important; }
+      .page { width: 100%; min-height: 10.1in; padding: 0; display: flex; flex-direction: column; box-shadow: none; border-radius: 0; }
+      .no-print, .skip-link, nav, button { display: none !important; }
+      h1, h2, h3, h4, .panel-head { break-after: avoid; page-break-after: avoid; }
+      .card, .callout, .note, .role-card, .checklist, .panel, .strip, .card-header, .card-footer, blockquote, pre, figure, .mermaid { break-inside: avoid; page-break-inside: avoid; }
+      .table-wrap { overflow: visible !important; }
+      table { width: 100%; border-collapse: collapse; }
+      thead { display: table-header-group; }
+      tr, td, th { break-inside: avoid; page-break-inside: avoid; }
+    }
+    .card-header {
+      background: var(--accent, #1E3A5F);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #1E3A5F);
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.2pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.45in;
+      flex-shrink: 0;
+      font-size: 8.6pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--accent-border, #BDD3E8); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .panel {
+      border: 1.4px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E3A5F));
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: var(--accent-bg, #F0F5FA); border-color: var(--accent-border, #BDD3E8); }
+    .panel--amber { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #9A3412; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel--plum { background: #F5F3FF; border-color: #DDD6FE; --panel-accent: #6D28D9; }
+    .panel-head {
+      font-size: 9.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E3A5F));
+      margin-bottom: 5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3.5px; font-size: 8.9pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.5px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F1F5F9; font-weight: 700; color: #0F172A; }
+    table.mini td.num, table.mini th.num { text-align: center; }
+    .strip {
+      border-radius: 7px;
+      padding: 7px 10px;
+      border: 1.4px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 8.6pt;
+      line-height: 1.28;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1.4px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.8pt;
+      color: #475569;
+    }
+
+    main { gap: 6px; }
+    .panel { padding: 6px 9px; }
+    .panel-head { margin-bottom: 4px; font-size: 8.8pt; }
+    table.mini { font-size: 8pt; line-height: 1.22; }
+    table.mini th, table.mini td { padding: 2.5px 5px; }
+    .strip { padding: 5px 9px; font-size: 8.1pt; }
+    .card-header { padding: 9px 14px; }
+    h1 { font-size: 15.2pt; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page Evidence Starter Module</span>
+        <h1>ESSA Evidence-of-Effectiveness Review Checklist</h1>
+        <div class="meta">Product / Vendor: _____________________ | Grade / Subject: _______________ | Date: _________</div>
+      </div>
+      <div class="tagline-box"><strong>Core Rule:</strong> Verify study quality and local context fit. Pair ESSA evidence with Privacy/Security and TCO.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel panel--tint">
+        <h2 class="panel-head">1. ESSA Evidence Tiers Quick Reference (ESSA Sec. 8101(21) / 20 U.S.C. 7801(21))</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:16%">ESSA Tier</th><th style="width:34%">Study Design Required</th><th style="width:50%">District Context Check &amp; Key Limitation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>[ ] Tier 1</strong> Strong</td><td>Well-designed, well-implemented <strong>experimental study (RCT)</strong> with favorable effect</td><td>Requires sample <strong>AND</strong> setting overlap with your district; check whether RCT coaching/dosage is replicable.</td></tr>
+            <tr><td><strong>[ ] Tier 2</strong> Moderate</td><td>Well-designed, well-implemented <strong>quasi-experimental study</strong> (matched comparison)</td><td>Requires sample <strong>OR</strong> setting overlap; verify baseline equivalence and check for selection bias.</td></tr>
+            <tr><td><strong>[ ] Tier 3</strong> Promising</td><td>Well-designed <strong>correlational study</strong> with statistical controls for selection bias</td><td>Shows association, not causation; check prior-achievement controls and whether low-usage users were excluded.</td></tr>
+            <tr><td><strong>[ ] Tier 4</strong> Rationale</td><td>High-quality research / logic model <strong>AND</strong> ongoing efforts to examine effects</td><td>Does not prove product efficacy yet; confirm an active evaluation is underway and pilot locally first.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-head">2. District Evidence Verification Checklist (EV-1 to EV-8)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:7%">ID</th><th style="width:26%">Verification Factor</th><th style="width:52%">What District Reviewers Confirm</th><th class="num" style="width:15%">Met / Par / No</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>EV-1</strong></td><td>Population &amp; context match</td><td>Grade band, demographics (ML, SWD, SES), and setting overlap local schools</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-2</strong></td><td>Study independence</td><td>Independent vs. vendor-funded/conducted; funding &amp; conflict disclosures checked</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-3</strong></td><td>Peer / third-party review</td><td>Peer-reviewed or vetted by WWC, Evidence for ESSA, or recognized clearinghouse</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-4</strong></td><td>Fidelity &amp; dosage</td><td>Required weekly minutes, PD hours, and coaching are realistic for district staff</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-5</strong></td><td>Outcome alignment</td><td>Measured outcomes match district goals (not solely vendor-authored quizzes)</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-6</strong></td><td>Effect size &amp; significance</td><td>Practically meaningful effect size + statistical significance; null results reported</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-7</strong></td><td>Recency</td><td>Study data reflect current standards, devices, and classroom conditions</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-8</strong></td><td>Product version match</td><td>Studied edition and features match the product quoted today (including AI changes)</td><td class="num">M / Par / N</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--amber">
+        <h2 class="panel-head">3. Decision Matrix: Evidence x Privacy/Security Gate x Full-Term TCO (Maps to Rubric C5)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:21%">Privacy / Security Gate</th><th style="width:31%">Evidence &amp; Context Fit</th><th style="width:24%">Full-Term TCO</th><th style="width:24%">Recommended Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Fail</strong> (any blocker)</td><td>Any ESSA tier (1 to 4 or none)</td><td>Any TCO</td><td><strong>Hold / Do Not Adopt</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>Tier 1-2 verified + local context match</td><td>Sustainable + renewal cap</td><td><strong>Strong Adoption Candidate</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>Tier 1-3 verified</td><td>High TCO / uncapped renewal</td><td><strong>Negotiate / Scope Pilot</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>Tier 3-4 or partial context match</td><td>Reasonable pilot-to-scale</td><td><strong>Time-Boxed Pilot First</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>No credible study or logic model</td><td>Any TCO</td><td><strong>Do Not Adopt at Scale</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="strip">
+        <strong>Rubric C5 (0-5):</strong> ___/5 (5 = Tier 1/2 + passed pilot; 4 = Tier 1-3 + live district data/refs; 2 = vendor claim only) &nbsp;|&nbsp; <strong>Reviewer:</strong> _________________
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full module: docs/essa-evidence-of-effectiveness.html</span>
+      <span>Content: CC BY 4.0 | Compiles federal guidance &amp; research</span>
+    </footer>
+  </div>
+</body>
+</html>

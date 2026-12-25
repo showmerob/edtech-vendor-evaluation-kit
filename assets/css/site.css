@@ -2814,6 +2814,135 @@ th[aria-sort="descending"] .sort-indicator {
   border-left: 5px solid var(--color-primary);
 }
 
+.scorer-fieldset--ai {
+  border-left: 5px solid #9A3412;
+  background: #FFFAF5;
+}
+
+.scorer-ai-cap-box {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  border: 1.5px solid #B45309;
+  border-left: 5px solid #B45309;
+  color: #78350F;
+  font-size: 0.92rem;
+}
+
+.scorer-ai-cap-box strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.ai-enable-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+  font-size: 0.94rem;
+}
+
+.ai-enable-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+  accent-color: #9A3412;
+  cursor: pointer;
+}
+
+.ai-panel-body[hidden] {
+  display: none;
+}
+
+.ai-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.95rem;
+}
+
+.ai-checks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.7rem;
+}
+
+.ai-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.ai-check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.12rem;
+  flex-shrink: 0;
+  accent-color: #166534;
+  cursor: pointer;
+}
+
+.ai-check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.ai-check-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.ai-check-desc {
+  font-size: 0.83rem;
+  color: var(--color-muted);
+  line-height: 1.35;
+}
+
+.ai-guidance-box {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-primary-border);
+  border-left: 5px solid var(--color-primary);
+  background: var(--color-primary-bg);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.ai-guidance-box[data-ai-tier="tier-a"] {
+  background: #F0FDF4;
+  border-color: #86EFAC;
+  border-left-color: #166534;
+}
+
+.ai-guidance-box[data-ai-tier="tier-b"] {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  border-left-color: #B45309;
+}
+
+.ai-guidance-box[data-ai-tier="tier-c"] {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  border-left-color: #BE123C;
+}
+
 .scorer-legend {
   padding: 0 0.4rem;
   font-size: 1.12rem;
@@ -3206,12 +3335,57 @@ th[aria-sort="descending"] .sort-indicator {
     line-height: 1.25 !important;
   }
 
-  body.scorer-page .scorer-override-box {
+  body.scorer-page .scorer-override-box,
+  body.scorer-page .scorer-ai-cap-box {
     padding: 4px 7px !important;
     border: 1px solid #000000 !important;
     border-left: 4px solid #000000 !important;
     color: #000000 !important;
     font-size: 8pt !important;
+  }
+
+  body.scorer-page .scorer-fieldset--ai[data-ai-enabled="false"] {
+    display: none !important;
+  }
+
+  body.scorer-page .ai-enable-toggle,
+  body.scorer-page .ai-check-desc {
+    display: none !important;
+  }
+
+  body.scorer-page .ai-panel-body {
+    margin-top: 2px !important;
+    gap: 3px !important;
+  }
+
+  body.scorer-page .ai-checks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2px 8px !important;
+  }
+
+  body.scorer-page .ai-check-item {
+    min-height: 0 !important;
+    padding: 2px 3px !important;
+    border: 0 !important;
+    border-bottom: 1px dotted #999999 !important;
+    border-radius: 0 !important;
+  }
+
+  body.scorer-page .ai-check-item input[type="checkbox"] {
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  body.scorer-page .ai-check-title {
+    font-size: 7.8pt !important;
+  }
+
+  body.scorer-page .ai-guidance-box {
+    padding: 3px 6px !important;
+    border: 1px solid #333333 !important;
+    border-left: 3px solid #000000 !important;
+    background: #FFFFFF !important;
+    font-size: 7.8pt !important;
   }
 
   body.scorer-page .dealbreaker-list {

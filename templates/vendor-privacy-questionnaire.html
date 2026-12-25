@@ -49,6 +49,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../docs/vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="../docs/data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="../docs/two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="../docs/essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="../docs/pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="../docs/vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -99,6 +101,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../docs/vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
 <li><a class="nav-link" href="../docs/data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="../docs/two-contract-ai-verification.html">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="../docs/essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="../docs/pilot-plan-template.html">Pilot plan template</a></li>
 <li><a class="nav-link" href="../docs/vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
@@ -147,7 +151,7 @@
   <ul class="page-toc-list">
     <li><a class="page-toc-link" href="#part-1-privacy-agreements-and-legal-compliance">Part 1: Privacy Agreements and Legal Compliance</a></li>
 <li><a class="page-toc-link" href="#part-2-security-and-hosting">Part 2: Security and Hosting</a></li>
-<li><a class="page-toc-link" href="#part-3-artificial-intelligence-ai-features">Part 3: Artificial Intelligence (AI) Features</a></li>
+<li><a class="page-toc-link" href="#part-3-artificial-intelligence-ai-features-two-contract-verification-and-pii-minimization">Part 3: Artificial Intelligence (AI) Features, Two-Contract Verification, and PII Minimization</a></li>
 <li><a class="page-toc-link" href="#part-4-accessibility-archiving-and-exit">Part 4: Accessibility, Archiving, and Exit</a></li>
   </ul>
 </nav>
@@ -175,21 +179,24 @@
 <li><strong>Hosting Location and Testing:</strong> Where (country and cloud provider) is district data hosted and backed up? When was your most recent independent third-party penetration test, and can you share an executive summary?</li>
 <li><strong>Breach Notification:</strong> What is your contractual notification timeline (in hours) upon discovering a security incident or unauthorized disclosure involving district data?</li>
 </ol>
-<h2 id="part-3-artificial-intelligence-ai-features">Part 3: Artificial Intelligence (AI) Features<a class="heading-anchor" href="#part-3-artificial-intelligence-ai-features" aria-label="Link to section: Part 3: Artificial Intelligence (AI) Features">#</a></h2>
+<h2 id="part-3-artificial-intelligence-ai-features-two-contract-verification-and-pii-minimization">Part 3: Artificial Intelligence (AI) Features, Two-Contract Verification, and PII Minimization<a class="heading-anchor" href="#part-3-artificial-intelligence-ai-features-two-contract-verification-and-pii-minimization" aria-label="Link to section: Part 3: Artificial Intelligence (AI) Features, Two-Contract Verification, and PII Minimization">#</a></h2>
 <ol start="11">
-<li><strong>AI Feature Inventory and Defaults:</strong> Does this product include generative AI, machine learning, or automated decision features? List each AI feature and state whether it is <strong>off by default</strong> or <strong>on by default</strong>, and whether district administrators can disable AI features globally or by grade level.</li>
-<li><strong>Model Training and Ownership:</strong> Are district data, student or staff prompts/inputs, or AI outputs ever used to train, fine-tune, or improve general or third-party AI models? Who owns the inputs and outputs?</li>
-<li><strong>Human Review and Transparency:</strong> Where AI generates content, alerts, or recommendations affecting students or staff, how is human review supported and logged?</li>
+<li><strong>AI Feature Inventory and Defaults:</strong> Does this product include generative AI, machine learning, or automated decision features? List each AI feature and state whether it is <strong>off by default</strong> or <strong>on by default</strong>, and whether district administrators can disable AI features globally or by school/grade level.</li>
+<li><strong>Contract 1 (District-to-Vendor) No-Training and Ownership:</strong> Will your district DPA / AI addendum prohibit using district data, student or staff prompts/inputs, AI outputs, or usage metadata to train, fine-tune, or improve general or third-party AI models, and confirm district/user ownership of inputs and outputs?</li>
+<li><strong>Contract 2 (Vendor-to-Upstream AI Provider) Terms and Retention:</strong> Identify every upstream AI model provider (LLM API) and AI subprocessor that receives district data. Confirm in writing whether each runs under <strong>enterprise/API terms</strong> (never consumer terms) with contractual <strong>no-training</strong> terms, whether a written <strong>Zero-Data-Retention (ZDR)</strong> agreement is active (or state exact maximum retention in days), describe any <strong>abuse-monitoring or safety logging retention exceptions</strong>, confirm <strong>breach-notice flow-down</strong>, and state how many days of <strong>advance written notice</strong> you give before switching or adding AI model providers.</li>
+<li><strong>Data Payload and Field Disclosure:</strong> Please complete and return the <a href="ai-data-payload-field-disclosure.csv">AI Data Payload and Field-Disclosure Table (CSV)</a> specifying every data field sent to AI features, whether it leaves the district environment, any transformation applied (removed, pseudonymized, tokenized, redacted, aggregated), the recipient, retention period, and whether the district can disable or redact each field.</li>
+<li><strong>PII Minimization (&quot;Less to Trust&quot;):</strong> Can the product operate AI features without student names, student IDs, email addresses, or sensitive attributes (such as IEP/504 or demographic flags) ever leaving the district environment? Describe any automated PII scrubbing or pseudonymization applied before prompts are sent upstream.</li>
+<li><strong>Human Review and Transparency:</strong> Where AI generates content, alerts, or recommendations affecting students or staff, how is educator human review supported and logged? Also disclose whether vendor staff or upstream AI provider staff can ever view prompts or outputs for debugging or trust-and-safety review.</li>
 </ol>
 <h2 id="part-4-accessibility-archiving-and-exit">Part 4: Accessibility, Archiving, and Exit<a class="heading-anchor" href="#part-4-accessibility-archiving-and-exit" aria-label="Link to section: Part 4: Accessibility, Archiving, and Exit">#</a></h2>
-<ol start="14">
+<ol start="17">
 <li><strong>Accessibility (WCAG 2.1 Level AA):</strong> Please attach your current Accessibility Conformance Report (ACR / VPAT) for this product covering both web and mobile apps, along with a remediation timeline for any partial or non-conforming criteria.</li>
 <li><strong>Records Requests and Archiving:</strong> How can the district archive, search, and export messages, logs, or student records to fulfill state public records requests, FERPA inspection requests, or legal holds?</li>
 <li><strong>Exit, Data Return, and Certified Deletion:</strong> At the end of a pilot or contract, in what open format can the district export all its data, how long do we have to retrieve it, what is the fee (if any), and within how many days will you provide written certification that all district data and backups have been permanently deleted?</li>
 <li><strong>Acquisitions and Successors:</strong> If your company is acquired or transfers assets, does your contract bind the successor entity to the same privacy and deletion commitments?</li>
 </ol>
 <hr>
-<p><strong>Related kit resources:</strong> <a href="../docs/data-privacy-checklist.html">Data Privacy Checklist</a> | <a href="dpa-term-checklist.csv">DPA Term Checklist (CSV)</a> | <a href="../docs/states/index.html">State Privacy Alignment</a></p>
+<p><strong>Related kit resources:</strong> <a href="../docs/data-privacy-checklist.html">Data Privacy Checklist</a> | <a href="../docs/two-contract-ai-verification.html">Two-Contract AI Verification</a> | <a href="ai-data-payload-field-disclosure.csv">AI Data Payload Table (CSV)</a> | <a href="dpa-term-checklist.csv">DPA Term Checklist (CSV)</a> | <a href="../docs/states/index.html">State Privacy Alignment</a></p>
 
         </div>
         <nav class="pager" aria-label="Page pagination">

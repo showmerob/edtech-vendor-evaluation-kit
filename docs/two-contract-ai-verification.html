@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-Contract AI Vendor Verification and PII Minimization | Edtech Vendor Evaluation Kit</title>
+  <meta name="description" content="Two-Contract AI Vendor Verification and PII Minimization - Edtech Vendor Evaluation Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Edtech Vendor Evaluation Kit emblem" width="34" height="34">
+        <span>Edtech Vendor Evaluation Kit</span>
+      </a>
+      <div class="header-nav">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="vendor-evaluation-rubric.html">Rubric</a>
+        <a class="header-link" href="data-privacy-checklist.html">Privacy</a>
+        <a class="header-link" href="states/index.html">States</a>
+        <a class="header-link" href="pilot-plan-template.html">Pilot</a>
+        <a class="header-link" href="vendor-risk-scorer.html">Risk Scorer</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="evaluation-process.html">Evaluation process</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--guidelines">
+<h2 class="nav-group-title">Core tools</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
+<li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html" aria-current="page">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
+<li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
+<li><a class="nav-link" href="vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--kansas">
+<h2 class="nav-group-title">State privacy laws</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="states/index.html">All 50 states + DC</a></li>
+<li><a class="nav-link" href="states/VERIFICATION.html">Verification audit log</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--adoption">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/vendor-privacy-questionnaire.html">Vendor privacy questionnaire</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="evaluation-process.html">Evaluation process</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--guidelines">
+<h2 class="nav-group-title">Core tools</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="vendor-evaluation-rubric.html">Scored vendor rubric</a></li>
+<li><a class="nav-link" href="data-privacy-checklist.html">Data privacy checklist</a></li>
+<li><a class="nav-link" href="two-contract-ai-verification.html" aria-current="page">Two-contract AI verification</a></li>
+<li><a class="nav-link" href="essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
+<li><a class="nav-link" href="pilot-plan-template.html">Pilot plan template</a></li>
+<li><a class="nav-link" href="vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--kansas">
+<h2 class="nav-group-title">State privacy laws</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="states/index.html">All 50 states + DC</a></li>
+<li><a class="nav-link" href="states/VERIFICATION.html">Verification audit log</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--adoption">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/vendor-privacy-questionnaire.html">Vendor privacy questionnaire</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Core tools</span></li><li aria-current="page"><span>Two-contract AI verification</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--adoption">Stages 2 &amp; 3: AI Privacy</span>
+    <span class="journey-step-label">Privacy &amp; policy gate through Rubric &amp; matrix</span>
+  </div>
+  <div class="journey-bar journey-bar--adoption" role="img" aria-label="Stages 2 &amp; 3: AI Privacy: Privacy &amp; policy gate through Rubric &amp; matrix"><span class="journey-seg is-done" title="Stage 1: Need &amp; intake"></span><span class="journey-seg is-current" title="Stage 2: Privacy &amp; policy gate"></span><span class="journey-seg is-current" title="Stage 3: Rubric &amp; matrix"></span><span class="journey-seg" title="Stage 4: Live demos"></span><span class="journey-seg" title="Stage 5: Structured pilot"></span><span class="journey-seg" title="Stage 6: Decision &amp; board"></span><span class="journey-seg" title="Stage 7: Ongoing review"></span></div>
+</div>
+          <h1 class="page-title">Two-Contract AI Vendor Verification and PII Minimization</h1>
+        </div>
+        <section class="printable-card-panel" aria-label="Print-ready Two-Contract AI Verification Checklist">
+  <a class="printable-card-thumb" href="../printables/two-contract-ai-verification-checklist.pdf"><img src="../printables/two-contract-ai-verification-checklist.png" alt="Preview of the print-ready Two-Contract AI Verification Checklist" loading="lazy"></a>
+  <div class="printable-card-info">
+    <h2>Print-ready Two-Contract AI Verification Checklist</h2>
+    <p>Print or download a one-page desk checklist covering Contract 1 (district DPA), Contract 2 (upstream AI provider enterprise/API, ZDR, and abuse logs), field disclosure, and PII Minimization Tiers A, B, and C.</p>
+    <div class="printable-card-actions">
+      <a class="btn btn-primary" href="../printables/two-contract-ai-verification-checklist.pdf">Download print-ready PDF</a>
+      <a class="btn btn-secondary" href="../printables/two-contract-ai-verification-checklist.html">Open printable layout (HTML)</a>
+    </div>
+  </div>
+</section>
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#companion-tools-and-templates">Companion Tools and Templates</a></li>
+<li><a class="page-toc-link" href="#how-the-two-contract-chain-works">How the Two-Contract Chain Works</a></li>
+<li><a class="page-toc-link" href="#two-contract-ai-verification-checklist">Two-Contract AI Verification Checklist</a></li>
+<li><a class="page-toc-link" href="#data-payload-and-field-disclosure-table">Data Payload and Field-Disclosure Table</a></li>
+<li><a class="page-toc-link" href="#pii-minimization-tiers-and-the-less-to-trust-principle">PII Minimization Tiers and the &quot;Less to Trust&quot; Principle</a></li>
+<li><a class="page-toc-link" href="#how-this-module-fits-into-the-kit">How This Module Fits into the Kit</a></li>
+<li><a class="page-toc-link" href="#authoritative-frameworks-referenced">Authoritative Frameworks Referenced</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>When an AI-enabled edtech vendor promises that it &quot;does not train on student data,&quot; that promise rests on <strong>two contracts, not one</strong>:</p>
+<ol>
+<li><strong>Contract 1 (District to Vendor):</strong> The district&#39;s Data Privacy Agreement (DPA), AI addendum, or state SDPC NDPA exhibit governing what the edtech vendor may collect, store, process, and retain.</li>
+<li><strong>Contract 2 (Vendor to Upstream AI Provider and AI Subprocessors):</strong> The commercial or enterprise API agreement between the edtech vendor and every upstream large language model (LLM), foundation model, or AI subprocessor that receives prompts, attachments, audio, or student records.</li>
+</ol>
+<p>A district DPA binds the edtech vendor, <strong>not</strong> the upstream model provider. If the vendor routes student inputs through a consumer AI account, an unverified API tier, or an undisclosed subprocessor with default logging or training enabled, Contract 1 alone will not stop upstream retention or model training.</p>
+<p>Separately, the strongest privacy safeguard is <strong>architectural minimization</strong>: if student personally identifiable information (PII) - such as names, student IDs, email addresses, demographic records, or IEP/504 flags - never leaves the district environment, there is <strong>less to trust</strong> downstream because student protection does not depend solely on contractual promises.</p>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Not legal advice:</strong> This verification guide is an operational screening tool for K-12 district teams. Confirm all contract language, DPA flow-down clauses, and statutory requirements with your district&#39;s legal counsel before transferring any student data or enabling AI features.</p>
+</div>
+</div>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Key Principle: Verify both contracts, and prefer &quot;less to trust&quot;</strong></p>
+<p>Always verify both Contract 1 and Contract 2 before piloting or approving an AI-enabled product. Give higher rubric credit to tools that strip, pseudonymize, or keep student PII inside the district environment before AI processing occurs.</p>
+</div>
+</div>
+<h2 id="companion-tools-and-templates">Companion Tools and Templates<a class="heading-anchor" href="#companion-tools-and-templates" aria-label="Link to section: Companion Tools and Templates">#</a></h2>
+<ul>
+<li><strong>Vendor field-disclosure spreadsheet:</strong> <a href="../templates/ai-data-payload-field-disclosure.csv">AI Data Payload and Field-Disclosure Table (CSV)</a></li>
+<li><strong>Full privacy screening checklist:</strong> <a href="data-privacy-checklist.html#6-artificial-intelligence-ai-governance-terms">Data Privacy Checklist - Section 6: AI Governance Terms</a></li>
+<li><strong>Early vendor intake form:</strong> <a href="../templates/vendor-privacy-questionnaire.html">Short Vendor Privacy Questionnaire</a></li>
+<li><strong>Rubric scoring guidance:</strong> <a href="vendor-evaluation-rubric.html#step-2-weighted-evaluation-criteria-total-100">Scored Vendor Evaluation Rubric - Criterion C2</a></li>
+<li><strong>Interactive screening tool:</strong> <a href="vendor-risk-scorer.html">Vendor Privacy &amp; Risk Scorer</a></li>
+<li><strong>Printable desk checklist:</strong> <a href="../printables/two-contract-ai-verification-checklist.html">Two-Contract AI Verification Checklist (HTML)</a> | <a href="../printables/two-contract-ai-verification-checklist.pdf">PDF</a></li>
+</ul>
+<h2 id="how-the-two-contract-chain-works">How the Two-Contract Chain Works<a class="heading-anchor" href="#how-the-two-contract-chain-works" aria-label="Link to section: How the Two-Contract Chain Works">#</a></h2>
+<p>Every AI feature that calls an external model creates at least two contractual boundaries. Districts should map data flow across both hops and check where PII is removed or transformed before it crosses the district boundary.</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart LR
+    D[&quot;District Environment&lt;br/&gt;SIS, LMS, student records&lt;br/&gt;(Minimize, redact, or&lt;br/&gt;pseudonymize PII here)&quot;] -- &quot;Contract 1:&lt;br/&gt;District DPA and AI Addendum&lt;br/&gt;(Ownership, no training,&lt;br/&gt;retention, breach notice)&quot; --&gt; V[&quot;Edtech Vendor Platform&lt;br/&gt;Application logic, prompt&lt;br/&gt;assembly, audit logs&quot;]
+    V -- &quot;Contract 2:&lt;br/&gt;Vendor-to-Upstream Enterprise/API Terms&lt;br/&gt;(No training, ZDR or limited retention,&lt;br/&gt;abuse-log limits, breach flow-down)&quot; --&gt; U[&quot;Upstream AI Provider and&lt;br/&gt;AI Subprocessors&lt;br/&gt;(LLM APIs, speech/vision models)&quot;]
+
+    classDef district fill:#166534,stroke:#14532D,color:#FFFFFF
+    classDef vendor fill:#1E3A5F,stroke:#152C4A,color:#FFFFFF
+    classDef upstream fill:#9A3412,stroke:#7C2D12,color:#FFFFFF
+    class D district
+    class V vendor
+    class U upstream</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> A horizontal three-stage data-flow and contract diagram. On the left, the District Environment (SIS, LMS, and student records, where PII should be minimized, redacted, or pseudonymized) connects via Contract 1 (District DPA and AI Addendum covering ownership, no training, retention, and breach notice) to the Edtech Vendor Platform in the middle (application logic, prompt assembly, and audit logs). The Edtech Vendor Platform connects via Contract 2 (Vendor-to-Upstream Enterprise or API Terms covering no training, zero data retention or limited retention, abuse-log limits, and breach flow-down) to the Upstream AI Provider and AI Subprocessors on the right (LLM APIs and speech or vision models).</figcaption>
+</figure>
+<h3 id="why-contract-1-alone-is-not-enough">Why Contract 1 Alone Is Not Enough<a class="heading-anchor" href="#why-contract-1-alone-is-not-enough" aria-label="Link to section: Why Contract 1 Alone Is Not Enough">#</a></h3>
+<ul>
+<li><strong>Privity of contract:</strong> Your district signs a DPA with the edtech vendor, not with the upstream AI provider. Unless the vendor holds matching enterprise or API terms with every upstream provider (Contract 2) and flows down your DPA obligations, the upstream provider operates under its own default terms.</li>
+<li><strong>Consumer vs. enterprise API terms:</strong> Many model providers prohibit training on enterprise or paid API tiers by default while permitting training or extended retention on consumer, free, or web-wrapped tiers. A vendor&#39;s marketing claim must be backed by confirmation of the exact API/enterprise tier in use.</li>
+<li><strong>Hidden retention exceptions:</strong> Even when an upstream provider commits to &quot;no training,&quot; providers commonly retain API inputs and outputs for a temporary window (for example, 30 days) for abuse monitoring or trust-and-safety review unless a written <strong>Zero-Data-Retention (ZDR)</strong> agreement is active.</li>
+<li><strong>Silent model switching:</strong> Vendors frequently add, swap, or route prompts across multiple LLM providers for cost or latency reasons. Without advance written change notice, a vendor that passed review in October may route student work to a different upstream provider in March.</li>
+</ul>
+<h2 id="two-contract-ai-verification-checklist">Two-Contract AI Verification Checklist<a class="heading-anchor" href="#two-contract-ai-verification-checklist" aria-label="Link to section: Two-Contract AI Verification Checklist">#</a></h2>
+<p>Run this checklist alongside <a href="data-privacy-checklist.html#6-artificial-intelligence-ai-governance-terms">Section 6 of the Data Privacy Checklist</a> during Step 1 (Deal-Breaker Gate) and Step 2 (Criterion C2 scoring) before any pilot or production student data touches an AI feature.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">ID</th>
+<th scope="col" style="text-align:center">Scope</th>
+<th scope="col" style="text-align:left">What to Verify</th>
+<th scope="col" style="text-align:left">Evidence to Request from the Vendor</th>
+<th scope="col" style="text-align:center">Pass / Partial / Fail</th>
+<th scope="col" style="text-align:left">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>TC-1</strong></td>
+<td style="text-align:center"><strong>Contract 1 (District-Vendor)</strong></td>
+<td style="text-align:left"><strong>No-training and no-secondary-use clauses:</strong> Contract 1 explicitly prohibits the vendor from using district data, student or staff prompts/inputs, AI outputs, or usage metadata to train, fine-tune, or improve general, shared, or third-party AI models.</td>
+<td style="text-align:left">Executed DPA / AI addendum citing exact no-training and purpose-limitation sections</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-2</strong></td>
+<td style="text-align:center"><strong>Contract 1 (District-Vendor)</strong></td>
+<td style="text-align:left"><strong>Retention, deletion, and ownership:</strong> Contract 1 confirms district ownership of inputs and outputs, sets a strict retention limit (no indefinite retention), and requires certified deletion of AI prompts, outputs, and logs upon request or contract/pilot end.</td>
+<td style="text-align:left">DPA ownership, retention schedule, and Certificate of Deletion clauses</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-3</strong></td>
+<td style="text-align:center"><strong>Contract 1 (District-Vendor)</strong></td>
+<td style="text-align:left"><strong>AI feature defaults and field disclosure:</strong> Every AI feature is inventoried, off by default or admin-toggleable by school/grade, and backed by a completed Data Payload and Field-Disclosure Table attached to the review record.</td>
+<td style="text-align:left">Completed <a href="../templates/ai-data-payload-field-disclosure.csv">AI Data Payload CSV</a> and live admin console toggle demo</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-4</strong></td>
+<td style="text-align:center"><strong>Contract 2 (Vendor-Upstream)</strong></td>
+<td style="text-align:left"><strong>Full upstream AI provider and subprocessor disclosure:</strong> Vendor identifies every upstream model provider, model hosting environment (for example direct API vs. cloud-hosted enterprise endpoint), and AI subprocessor that receives district data.</td>
+<td style="text-align:left">Current AI subprocessor schedule naming each upstream provider, hosting region, and role</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-5</strong></td>
+<td style="text-align:center"><strong>Contract 2 (Vendor-Upstream)</strong></td>
+<td style="text-align:left"><strong>Enterprise / API terms (not consumer terms) and upstream no-training:</strong> Vendor confirms in writing that every upstream AI integration runs under binding commercial enterprise or API agreements - never consumer or free-tier accounts - with contractual no-training terms.</td>
+<td style="text-align:left">Written vendor attestation citing upstream enterprise/API tier and applicable data-processing addendum</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-6</strong></td>
+<td style="text-align:center"><strong>Contract 2 (Vendor-Upstream)</strong></td>
+<td style="text-align:left"><strong>Written Zero-Data-Retention (ZDR) or limited-retention terms:</strong> Vendor confirms whether a written ZDR agreement is in place with each upstream model provider; if not ZDR, vendor discloses the exact maximum upstream retention window in days.</td>
+<td style="text-align:left">Written ZDR confirmation or upstream data-retention specification per provider</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-7</strong></td>
+<td style="text-align:center"><strong>Contract 2 (Vendor-Upstream)</strong></td>
+<td style="text-align:left"><strong>Logging and abuse-monitoring retention exceptions:</strong> Vendor discloses whether upstream providers retain prompts/outputs temporarily for safety, fraud, or abuse monitoring, for how long, whether PII is stripped before sending, and who can access those logs.</td>
+<td style="text-align:left">Written disclosure of upstream trust-and-safety / abuse-logging retention windows and access controls</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-8</strong></td>
+<td style="text-align:center"><strong>Contract 2 (Vendor-Upstream)</strong></td>
+<td style="text-align:left"><strong>Human review disclosures and guardrails:</strong> Vendor discloses whether vendor staff or upstream provider staff may ever read prompts/outputs for debugging or safety review, and confirms educator human-in-the-loop review and clear AI labeling for student-facing outputs.</td>
+<td style="text-align:left">Written human-access boundary policy and live demo of educator review / AI transparency labels</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-9</strong></td>
+<td style="text-align:center"><strong>Contract 2 (Vendor-Upstream)</strong></td>
+<td style="text-align:left"><strong>Flow-down of privacy, security, and breach notice:</strong> Contract 1 obligates the vendor to flow down equivalent privacy, security, and incident-notification duties to upstream AI providers so upstream breaches reach the district within the Contract 1 timeline.</td>
+<td style="text-align:left">DPA subprocessor flow-down and breach notification clauses</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TC-10</strong></td>
+<td style="text-align:center"><strong>Change Control</strong></td>
+<td style="text-align:left"><strong>Advance notice when switching or adding AI providers:</strong> Vendor must give advance written notice (for example 30 days) before adding, replacing, or routing data to a new upstream model provider or AI subprocessor, with a district right to disable AI features or object.</td>
+<td style="text-align:left">DPA subprocessor change-notification clause and notice subscription channel</td>
+<td style="text-align:center"><code>[P / Par / F]</code></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="data-payload-and-field-disclosure-table">Data Payload and Field-Disclosure Table<a class="heading-anchor" href="#data-payload-and-field-disclosure-table" aria-label="Link to section: Data Payload and Field-Disclosure Table">#</a></h2>
+<p>Require every AI-enabled vendor to complete this table before piloting or contracting so your team knows <strong>exactly</strong> which fields enter AI features and which fields cross the district boundary. Download the editable starter spreadsheet at <a href="../templates/ai-data-payload-field-disclosure.csv">templates/ai-data-payload-field-disclosure.csv</a>.</p>
+<p>The sample rows below use <strong>clearly fictional values</strong> to show the level of specificity districts should require from vendors:</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Field Name</th>
+<th scope="col" style="text-align:left">Example Value (Fictional)</th>
+<th scope="col" style="text-align:left">Data Category</th>
+<th scope="col" style="text-align:center">Sent to AI Feature?</th>
+<th scope="col" style="text-align:center">Leaves District Environment?</th>
+<th scope="col" style="text-align:left">Transformed Before Sending?</th>
+<th scope="col" style="text-align:left">Recipient</th>
+<th scope="col" style="text-align:left">Purpose</th>
+<th scope="col" style="text-align:left">Retention at Recipient</th>
+<th scope="col" style="text-align:center">District Can Disable or Redact?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>student_full_name</code></td>
+<td style="text-align:left"><code>Jordan Rivera</code> <em>(fictional)</em></td>
+<td style="text-align:left">Direct identifier</td>
+<td style="text-align:center">No</td>
+<td style="text-align:center">No</td>
+<td style="text-align:left">Removed before AI call</td>
+<td style="text-align:left">Vendor app only (not sent to LLM)</td>
+<td style="text-align:left">Account display inside LMS</td>
+<td style="text-align:left">Term of contract; purged 30 days post-exit</td>
+<td style="text-align:center">Yes (excluded by default)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>student_sis_id</code></td>
+<td style="text-align:left"><code>STU-00001</code> <em>(fictional)</em></td>
+<td style="text-align:left">Direct identifier</td>
+<td style="text-align:center">No</td>
+<td style="text-align:center">No</td>
+<td style="text-align:left">Pseudonymized to random session token (<code>sess_9f2a</code>)</td>
+<td style="text-align:left">Vendor app only; token sent to upstream API</td>
+<td style="text-align:left">Correlate response to session</td>
+<td style="text-align:left">ZDR (0 days at upstream API)</td>
+<td style="text-align:center">Yes (tokenized by default)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>student_email</code></td>
+<td style="text-align:left"><code>student001@example.edu</code> <em>(fictional)</em></td>
+<td style="text-align:left">Direct identifier</td>
+<td style="text-align:center">No</td>
+<td style="text-align:center">No</td>
+<td style="text-align:left">Removed before AI call</td>
+<td style="text-align:left">Vendor SSO only</td>
+<td style="text-align:left">Authentication</td>
+<td style="text-align:left">Term of contract</td>
+<td style="text-align:center">Yes (never sent to AI)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>grade_level</code></td>
+<td style="text-align:left"><code>Grade 7</code> <em>(fictional)</em></td>
+<td style="text-align:left">Indirect identifier</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:left">None (band label only)</td>
+<td style="text-align:left">Upstream AI provider (Enterprise API)</td>
+<td style="text-align:left">Match reading level of feedback</td>
+<td style="text-align:left">ZDR (0 days; no abuse-log retention)</td>
+<td style="text-align:center">Yes (admin toggle)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>writing_draft_text</code></td>
+<td style="text-align:left"><code>My science lab tested water temperature...</code> <em>(fictional)</em></td>
+<td style="text-align:left">Education record content</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:left">Automated PII scrubber strips names/emails before send</td>
+<td style="text-align:left">Vendor platform and Upstream AI provider</td>
+<td style="text-align:left">Generate formative writing feedback</td>
+<td style="text-align:left">Vendor: school year; Upstream API: ZDR (0 days)</td>
+<td style="text-align:center">Yes (feature off by default)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>iep_or_504_flag</code></td>
+<td style="text-align:left"><code>Accommodations: extended time</code> <em>(fictional)</em></td>
+<td style="text-align:left">Sensitive attribute / education record</td>
+<td style="text-align:center">Optional</td>
+<td style="text-align:center">No</td>
+<td style="text-align:left">Removed (never sent to external LLM)</td>
+<td style="text-align:left">Vendor app only</td>
+<td style="text-align:left">Display teacher workflow cue</td>
+<td style="text-align:left">Term of contract</td>
+<td style="text-align:center">Yes (excluded from sync)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>usage_latency_ms</code></td>
+<td style="text-align:left"><code>420</code> <em>(fictional)</em></td>
+<td style="text-align:left">Metadata</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:left">Aggregated</td>
+<td style="text-align:left">Vendor telemetry store</td>
+<td style="text-align:left">Monitor system reliability</td>
+<td style="text-align:left">90 days rolling</td>
+<td style="text-align:center">No (non-PII operational metric)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Warning: Free-text student inputs can carry PII even when roster fields are excluded</strong></p>
+<p>Even if a vendor excludes <code>student_full_name</code> and <code>student_sis_id</code> from the API payload, students routinely type their own names, school names, or personal details into open-ended writing prompts or chat boxes. Ask whether the vendor applies automated PII redaction before sending free text upstream, and verify Contract 2 ZDR and no-training terms regardless.</p>
+</div>
+</div>
+<h2 id="pii-minimization-tiers-and-the-less-to-trust-principle">PII Minimization Tiers and the &quot;Less to Trust&quot; Principle<a class="heading-anchor" href="#pii-minimization-tiers-and-the-less-to-trust-principle" aria-label="Link to section: PII Minimization Tiers and the &quot;Less to Trust&quot; Principle">#</a></h2>
+<p>Contracts are essential, but contracts are reactive: you only discover a breach of a contractual promise after data has already left your control. Under the <strong>&quot;less to trust&quot; principle</strong>, districts award higher privacy credit when student PII is kept inside the district environment (or stripped/pseudonymized before AI processing), because risk drops structurally rather than relying solely on downstream promises.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Minimization Tier</th>
+<th scope="col" style="text-align:left">Architectural &amp; Contractual Posture</th>
+<th scope="col" style="text-align:left">What Leaves the District Environment</th>
+<th scope="col" style="text-align:left">Guidance for Rubric Criterion C2 (Data Privacy &amp; Security)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Tier A: PII stays in the district environment</strong> <em>(Highest protection)</em></td>
+<td style="text-align:left">AI processing uses de-identified, pseudonymized, tokenized, or redacted inputs, or runs inside district-controlled cloud/infrastructure; Contract 1 DPA and AI controls are also in place.</td>
+<td style="text-align:left"><strong>No student PII</strong> (no student names, student IDs, emails, home details, or sensitive attributes) leaves the district boundary for AI processing.</td>
+<td style="text-align:left"><strong>Eligible for highest C2 scores (4 to 5)</strong> when verified live or passed in a district acceptance test alongside core security controls.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Tier B: Limited PII leaves under verified two-contract protections</strong></td>
+<td style="text-align:left">Strictly minimized student data or education record content leaves the district environment for AI processing, AND <strong>both Contract 1 and Contract 2</strong> (upstream enterprise/API no-training, ZDR or short documented retention, abuse-log disclosure, breach flow-down, change notice) plus the Field-Disclosure Table are verified in writing.</td>
+<td style="text-align:left"><strong>Strictly necessary fields only</strong>, disclosed row by row in the Data Payload Table, with optional/sensitive fields excluded or redacted.</td>
+<td style="text-align:left"><strong>Eligible for moderate-to-strong C2 scores (3 to 4)</strong> when two-contract terms and live admin/redaction controls are verified; reserve <strong>5</strong> for passed acceptance tests with minimal exposure.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Tier C: PII leaves and upstream protections are unverified or absent</strong> <em>(High risk / gate blocker)</em></td>
+<td style="text-align:left">Student PII or unredacted student work leaves the district environment, while upstream AI providers are undisclosed, run on consumer terms, lack written no-training/ZDR terms, or rely solely on a vendor&#39;s verbal/marketing promise.</td>
+<td style="text-align:left"><strong>Unminimized or undisclosed student PII</strong> sent to unverified upstream providers or subprocessors.</td>
+<td style="text-align:left"><strong>Score C2 at 0 to 2 and hold at Step 1 Gate (G2 / G5).</strong> Do not pilot with real student data or approve until upstream terms are verified in writing or PII is eliminated before AI processing.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="how-this-module-fits-into-the-kit">How This Module Fits into the Kit<a class="heading-anchor" href="#how-this-module-fits-into-the-kit" aria-label="Link to section: How This Module Fits into the Kit">#</a></h2>
+<ol>
+<li><strong>Step 1 Deal-Breaker Gate (<a href="data-privacy-checklist.html#6-artificial-intelligence-ai-governance-terms">Data Privacy Checklist</a>):</strong> Screen <code>AI-1</code> through <code>AI-7</code> and send the <a href="../templates/vendor-privacy-questionnaire.html">Short Vendor Privacy Questionnaire</a> together with the <a href="../templates/ai-data-payload-field-disclosure.csv">AI Data Payload CSV</a>.</li>
+<li><strong>Step 2 Rubric Scoring (<a href="vendor-evaluation-rubric.html#step-2-weighted-evaluation-criteria-total-100">Scored Vendor Evaluation Rubric</a>):</strong> Apply the Tier A / Tier B / Tier C guidance when scoring Criterion <strong>C2 (Data privacy and security)</strong>.</li>
+<li><strong>Interactive Screening (<a href="vendor-risk-scorer.html">Vendor Privacy &amp; Risk Scorer</a>):</strong> Enable the optional <strong>AI-Enabled Product: Two-Contract &amp; PII Minimization</strong> panel to log your verification checks, select Tier A / B / C, see live guidance and recommendation caps, and export the results to CSV or a 1-page print review sheet.</li>
+<li><strong>Pilot Acceptance Testing (<a href="pilot-plan-template.html">Pilot Plan Template</a>):</strong> Add a scripted acceptance test confirming AI features are off by default, excluded fields do not appear in network/API payloads, and admin toggles work as documented.</li>
+</ol>
+<h2 id="authoritative-frameworks-referenced">Authoritative Frameworks Referenced<a class="heading-anchor" href="#authoritative-frameworks-referenced" aria-label="Link to section: Authoritative Frameworks Referenced">#</a></h2>
+<p>This guide operationalizes existing federal privacy law and risk frameworks for K-12 AI procurement (full citations in <a href="sources.html">Sources and Attribution</a>):</p>
+<ul>
+<li><strong>FERPA</strong> (<code>20 U.S.C. 1232g</code>; <code>34 CFR 99.31(a)(1)(i)(B)</code> and <code>99.33(a)</code>): school official direct control and strict use/redisclosure boundaries across contractors and subprocessors.</li>
+<li><strong>Amended COPPA Rule</strong> (<code>16 CFR Part 312</code>; <code>90 FR 16918</code>, compliance date April 22, 2026): strict collection minimization, ban on indefinite retention, and prohibition on non-integral third-party disclosures without separate opt-in consent.</li>
+<li><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> and <strong>NIST Generative AI Profile (NIST AI 600-1)</strong>: mapping third-party model supply chains, managing data privacy and retention boundaries, and enforcing human oversight.</li>
+<li><strong>SDPC National Data Privacy Agreement (NDPA)</strong>: subprocessor disclosure, advance notice, and contractual flow-down structure.</li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="data-privacy-checklist.html"><span class="pager-dir">Previous</span><span class="pager-title">Data privacy checklist</span></a>
+<a class="pager-link pager-link--next" href="essa-evidence-of-effectiveness.html"><span class="pager-dir">Next</span><span class="pager-title">ESSA evidence of effectiveness</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: "15px",
+      primaryColor: "#F0F5FA",
+      primaryTextColor: "#1F2937",
+      primaryBorderColor: "#1E3A5F",
+      secondaryColor: "#F0FDF4",
+      secondaryTextColor: "#1F2937",
+      secondaryBorderColor: "#166534",
+      tertiaryColor: "#FFF7ED",
+      tertiaryTextColor: "#1F2937",
+      tertiaryBorderColor: "#9A3412",
+      lineColor: "#4B5563",
+      textColor: "#1F2937",
+      mainBkg: "#FFFFFF",
+      nodeBorder: "#1E3A5F",
+      clusterBkg: "#F8FAFC",
+      clusterBorder: "#CBD5E1",
+      edgeLabelBackground: "#FFFFFF"
+    },
+    flowchart: { useMaxWidth: true }
+  });
+}
+</script>
+</body>
+</html>

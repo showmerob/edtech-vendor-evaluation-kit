@@ -31,6 +31,8 @@ const JOURNEY_MAP = {
   "docs/index.md": { steps: [1, 2, 3], pill: "Kit Hub", tone: "primary" },
   "docs/vendor-evaluation-rubric.md": { steps: [1, 3, 4, 6], pill: "Stages 1, 3, 4 & 6", tone: "guidelines" },
   "docs/data-privacy-checklist.md": { steps: [2], pill: "Stage 2 of 7", tone: "adoption" },
+  "docs/two-contract-ai-verification.md": { steps: [2, 3], pill: "Stages 2 & 3: AI Privacy", tone: "adoption" },
+  "docs/essa-evidence-of-effectiveness.md": { steps: [3, 5, 6], pill: "Stages 3, 5 & 6: Evidence", tone: "standards" },
   "docs/states/index.md": { steps: [2], pill: "Stage 2: State Law", tone: "kansas" },
   "docs/states/VERIFICATION.md": { steps: [2], pill: "Audit Log", tone: "kansas" },
   "docs/pilot-plan-template.md": { steps: [5, 6], pill: "Stages 5 & 6 of 7", tone: "standards" },
@@ -41,6 +43,8 @@ const JOURNEY_MAP = {
 const WIDE_PAGES = new Set([
   "docs/vendor-evaluation-rubric.md",
   "docs/data-privacy-checklist.md",
+  "docs/two-contract-ai-verification.md",
+  "docs/essa-evidence-of-effectiveness.md",
   "docs/pilot-plan-template.md",
   "docs/sources.md",
   "docs/states/index.md",
@@ -57,6 +61,16 @@ const PRINTABLE_MAP = {
     base: "privacy-checklist-one-pager",
     label: "Data Privacy Checklist One-Pager",
     summary: "Print or download a one-page desk checklist covering FERPA, COPPA, PPRA, state law verification, required DPA clauses, security, AI defaults, and exit terms."
+  },
+  "docs/two-contract-ai-verification.md": {
+    base: "two-contract-ai-verification-checklist",
+    label: "Two-Contract AI Verification Checklist",
+    summary: "Print or download a one-page desk checklist covering Contract 1 (district DPA), Contract 2 (upstream AI provider enterprise/API, ZDR, and abuse logs), field disclosure, and PII Minimization Tiers A, B, and C."
+  },
+  "docs/essa-evidence-of-effectiveness.md": {
+    base: "essa-evidence-review-checklist",
+    label: "ESSA Evidence Review Checklist",
+    summary: "Print or download a one-page review sheet summarizing ESSA Tiers 1 to 4, the 8-point district evidence verification checklist, and the Evidence x Privacy x TCO decision matrix."
   },
   "docs/pilot-plan-template.md": {
     base: "pilot-plan-one-pager",
@@ -526,6 +540,200 @@ ${PRINTABLE_BASE_CSS}
   fs.writeFileSync(path.join(dir, "pilot-plan-one-pager.html"), pilotHtml, "utf8");
   generated.push("printables/pilot-plan-one-pager.html");
 
+  // 4. Two-Contract AI Verification Checklist One-Pager
+  const twoContractHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Contract AI Verification Checklist | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #9A3412; --accent-bg: #FFF7ED; --accent-border: #FED7AA; }
+${PRINTABLE_BASE_CSS}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page AI Privacy Checklist</span>
+        <h1>Two-Contract AI Verification &amp; PII Minimization</h1>
+        <div class="meta">Vendor / Product: ___________________________ | Reviewer Role: _________________ | Date: ____________</div>
+      </div>
+      <div class="tagline-box"><strong>Core Rule:</strong> "No training" rests on TWO contracts. Prefer tools where student PII never leaves the district ("less to trust").</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <div class="grid-2">
+        <section class="panel panel--green">
+          <h2 class="panel-head">Contract 1: District to Vendor (DPA / AI Addendum)</h2>
+          <ul class="list">
+            <li>[ ] <strong>No-training &amp; no-secondary-use:</strong> Covers district data, prompts, outputs, and metadata.</li>
+            <li>[ ] <strong>Ownership &amp; retention:</strong> District owns inputs/outputs; fixed retention limit; certified deletion on exit.</li>
+            <li>[ ] <strong>Admin controls:</strong> AI features inventoried and off by default or toggleable by school/grade.</li>
+            <li>[ ] <strong>Field-Disclosure Table:</strong> Vendor completed <code>ai-data-payload-field-disclosure.csv</code>.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--tint">
+          <h2 class="panel-head">Contract 2: Vendor to Upstream AI Provider</h2>
+          <ul class="list">
+            <li>[ ] <strong>Full AI subprocessor list:</strong> Every upstream LLM provider and hosting region named.</li>
+            <li>[ ] <strong>Enterprise / API terms:</strong> Commercial API agreement (never consumer tier) with no-training.</li>
+            <li>[ ] <strong>ZDR or limited retention:</strong> Written Zero-Data-Retention or exact max retention days.</li>
+            <li>[ ] <strong>Abuse logs, human review &amp; notice:</strong> Safety-log retention, human access, breach flow-down, advance switch notice.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2 class="panel-head">Two-Contract Verification Table (TC-1 to TC-10 Summary)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:18%">Check</th><th style="width:22%">Contract Boundary</th><th style="width:42%">Evidence to Verify Before Pilot or Approval</th><th class="num" style="width:18%">Pass / Par / Fail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TC-1 to TC-2</strong></td><td>Contract 1 (DPA)</td><td>Binding no-training, input/output ownership, retention schedule, certified deletion</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-3</strong></td><td>Contract 1 (Payload)</td><td>Completed Data Payload &amp; Field-Disclosure Table + live admin off-by-default toggle</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-4 to TC-5</strong></td><td>Contract 2 (Upstream)</td><td>Named LLM providers/subprocessors; written enterprise/API no-training attestation</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-6 to TC-7</strong></td><td>Contract 2 (Retention)</td><td>Written ZDR or max retention window; abuse-monitoring log retention exceptions</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-8</strong></td><td>Human Review</td><td>Vendor/upstream staff access policy + educator human-in-the-loop review &amp; AI labels</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-9 to TC-10</strong></td><td>Flow-Down &amp; Change</td><td>Upstream breach-notice flow-down + advance written notice before switching models</td><td class="num">P / Par / F</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--plum">
+        <h2 class="panel-head">PII Minimization Tiers (Rubric Criterion C2 Scoring Guide)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:20%">Tier</th><th style="width:52%">What Leaves the District Environment</th><th style="width:28%">Rubric C2 Guidance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>[ ] Tier A</strong><br><em>Less to trust</em></td><td><strong>No student PII leaves:</strong> Inputs de-identified, pseudonymized, tokenized, or redacted before AI processing, or AI runs in district infrastructure.</td><td>Eligible for highest C2 scores (<strong>4 to 5</strong>) when verified live / tested.</td></tr>
+            <tr><td><strong>[ ] Tier B</strong><br><em>Two-contract verified</em></td><td><strong>Limited PII leaves:</strong> Strictly necessary fields disclosed in Field-Disclosure Table AND both Contract 1 and Contract 2 verified in writing.</td><td>Eligible for <strong>3 to 4</strong> (5 only after passed acceptance test); prefer Tier A.</td></tr>
+            <tr><td><strong>[ ] Tier C</strong><br><em>Unverified / high risk</em></td><td><strong>PII leaves unverified:</strong> Upstream model providers, enterprise/API terms, ZDR/retention, or abuse-log rules are undisclosed or absent.</td><td>Cap C2 at <strong>0 to 2</strong>; <strong>Hold at Gate G2/G5</strong> until resolved.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="strip">
+        <strong>Field-Disclosure Check:</strong> Student names sent to AI? [ ] No [ ] Yes &nbsp;|&nbsp; Student IDs / emails sent? [ ] No [ ] Yes &nbsp;|&nbsp; IEP/504 flags sent? [ ] No [ ] Yes &nbsp;|&nbsp; Free-text PII scrubber active? [ ] Yes [ ] No<br>
+        <strong>Clearance:</strong> [ ] Cleared (Tier A) &nbsp; [ ] Cleared (Tier B Verified) &nbsp; [ ] Hold Pending Contract 2 / Payload Table &nbsp; [ ] Do Not Adopt
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full guide &amp; CSV payload table: docs/two-contract-ai-verification.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "two-contract-ai-verification-checklist.html"), twoContractHtml, "utf8");
+  generated.push("printables/two-contract-ai-verification-checklist.html");
+
+  // 5. ESSA Evidence-of-Effectiveness Review Checklist One-Pager
+  const essaHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESSA Evidence Review Checklist | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #0F766E; --accent-bg: #F0FDFA; --accent-border: #99F6E4; }
+${PRINTABLE_BASE_CSS}
+    main { gap: 6px; }
+    .panel { padding: 6px 9px; }
+    .panel-head { margin-bottom: 4px; font-size: 8.8pt; }
+    table.mini { font-size: 8pt; line-height: 1.22; }
+    table.mini th, table.mini td { padding: 2.5px 5px; }
+    .strip { padding: 5px 9px; font-size: 8.1pt; }
+    .card-header { padding: 9px 14px; }
+    h1 { font-size: 15.2pt; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page Evidence Starter Module</span>
+        <h1>ESSA Evidence-of-Effectiveness Review Checklist</h1>
+        <div class="meta">Product / Vendor: _____________________ | Grade / Subject: _______________ | Date: _________</div>
+      </div>
+      <div class="tagline-box"><strong>Core Rule:</strong> Verify study quality and local context fit. Pair ESSA evidence with Privacy/Security and TCO.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel panel--tint">
+        <h2 class="panel-head">1. ESSA Evidence Tiers Quick Reference (ESSA Sec. 8101(21) / 20 U.S.C. 7801(21))</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:16%">ESSA Tier</th><th style="width:34%">Study Design Required</th><th style="width:50%">District Context Check &amp; Key Limitation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>[ ] Tier 1</strong> Strong</td><td>Well-designed, well-implemented <strong>experimental study (RCT)</strong> with favorable effect</td><td>Requires sample <strong>AND</strong> setting overlap with your district; check whether RCT coaching/dosage is replicable.</td></tr>
+            <tr><td><strong>[ ] Tier 2</strong> Moderate</td><td>Well-designed, well-implemented <strong>quasi-experimental study</strong> (matched comparison)</td><td>Requires sample <strong>OR</strong> setting overlap; verify baseline equivalence and check for selection bias.</td></tr>
+            <tr><td><strong>[ ] Tier 3</strong> Promising</td><td>Well-designed <strong>correlational study</strong> with statistical controls for selection bias</td><td>Shows association, not causation; check prior-achievement controls and whether low-usage users were excluded.</td></tr>
+            <tr><td><strong>[ ] Tier 4</strong> Rationale</td><td>High-quality research / logic model <strong>AND</strong> ongoing efforts to examine effects</td><td>Does not prove product efficacy yet; confirm an active evaluation is underway and pilot locally first.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-head">2. District Evidence Verification Checklist (EV-1 to EV-8)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:7%">ID</th><th style="width:26%">Verification Factor</th><th style="width:52%">What District Reviewers Confirm</th><th class="num" style="width:15%">Met / Par / No</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>EV-1</strong></td><td>Population &amp; context match</td><td>Grade band, demographics (ML, SWD, SES), and setting overlap local schools</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-2</strong></td><td>Study independence</td><td>Independent vs. vendor-funded/conducted; funding &amp; conflict disclosures checked</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-3</strong></td><td>Peer / third-party review</td><td>Peer-reviewed or vetted by WWC, Evidence for ESSA, or recognized clearinghouse</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-4</strong></td><td>Fidelity &amp; dosage</td><td>Required weekly minutes, PD hours, and coaching are realistic for district staff</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-5</strong></td><td>Outcome alignment</td><td>Measured outcomes match district goals (not solely vendor-authored quizzes)</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-6</strong></td><td>Effect size &amp; significance</td><td>Practically meaningful effect size + statistical significance; null results reported</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-7</strong></td><td>Recency</td><td>Study data reflect current standards, devices, and classroom conditions</td><td class="num">M / Par / N</td></tr>
+            <tr><td><strong>EV-8</strong></td><td>Product version match</td><td>Studied edition and features match the product quoted today (including AI changes)</td><td class="num">M / Par / N</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--amber">
+        <h2 class="panel-head">3. Decision Matrix: Evidence x Privacy/Security Gate x Full-Term TCO (Maps to Rubric C5)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:21%">Privacy / Security Gate</th><th style="width:31%">Evidence &amp; Context Fit</th><th style="width:24%">Full-Term TCO</th><th style="width:24%">Recommended Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Fail</strong> (any blocker)</td><td>Any ESSA tier (1 to 4 or none)</td><td>Any TCO</td><td><strong>Hold / Do Not Adopt</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>Tier 1-2 verified + local context match</td><td>Sustainable + renewal cap</td><td><strong>Strong Adoption Candidate</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>Tier 1-3 verified</td><td>High TCO / uncapped renewal</td><td><strong>Negotiate / Scope Pilot</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>Tier 3-4 or partial context match</td><td>Reasonable pilot-to-scale</td><td><strong>Time-Boxed Pilot First</strong></td></tr>
+            <tr><td><strong>Pass</strong></td><td>No credible study or logic model</td><td>Any TCO</td><td><strong>Do Not Adopt at Scale</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="strip">
+        <strong>Rubric C5 (0-5):</strong> ___/5 (5 = Tier 1/2 + passed pilot; 4 = Tier 1-3 + live district data/refs; 2 = vendor claim only) &nbsp;|&nbsp; <strong>Reviewer:</strong> _________________
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full module: docs/essa-evidence-of-effectiveness.html</span>
+      <span>Content: CC BY 4.0 | Compiles federal guidance &amp; research</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "essa-evidence-review-checklist.html"), essaHtml, "utf8");
+  generated.push("printables/essa-evidence-review-checklist.html");
+
   return generated;
 }
 
@@ -585,6 +793,8 @@ function buildNavGroups() {
       items: [
         { label: "Scored vendor rubric", href: "docs/vendor-evaluation-rubric.html" },
         { label: "Data privacy checklist", href: "docs/data-privacy-checklist.html" },
+        { label: "Two-contract AI verification", href: "docs/two-contract-ai-verification.html" },
+        { label: "ESSA evidence of effectiveness", href: "docs/essa-evidence-of-effectiveness.html" },
         { label: "Pilot plan template", href: "docs/pilot-plan-template.html" },
         { label: "Vendor privacy & risk scorer", href: "docs/vendor-risk-scorer.html" }
       ]
@@ -624,6 +834,8 @@ function buildPagerOrder() {
     { href: "docs/evaluation-process.html", label: "Evaluation process" },
     { href: "docs/vendor-evaluation-rubric.html", label: "Scored vendor evaluation rubric" },
     { href: "docs/data-privacy-checklist.html", label: "Data privacy checklist" },
+    { href: "docs/two-contract-ai-verification.html", label: "Two-contract AI verification" },
+    { href: "docs/essa-evidence-of-effectiveness.html", label: "ESSA evidence of effectiveness" },
     { href: "docs/states/index.html", label: "State student data privacy alignment" },
     { href: "docs/states/VERIFICATION.html", label: "State verification log" },
     { href: "docs/pilot-plan-template.html", label: "Pilot plan template" },

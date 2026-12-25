@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Contract AI Verification Checklist | Edtech Vendor Evaluation Kit</title>
+  <style>
+    :root { --accent: #9A3412; --accent-bg: #FFF7ED; --accent-border: #FED7AA; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      html, body { background: #FFFFFF !important; color: #0F172A !important; overflow: visible !important; }
+      .page { width: 100%; min-height: 10.1in; padding: 0; display: flex; flex-direction: column; box-shadow: none; border-radius: 0; }
+      .no-print, .skip-link, nav, button { display: none !important; }
+      h1, h2, h3, h4, .panel-head { break-after: avoid; page-break-after: avoid; }
+      .card, .callout, .note, .role-card, .checklist, .panel, .strip, .card-header, .card-footer, blockquote, pre, figure, .mermaid { break-inside: avoid; page-break-inside: avoid; }
+      .table-wrap { overflow: visible !important; }
+      table { width: 100%; border-collapse: collapse; }
+      thead { display: table-header-group; }
+      tr, td, th { break-inside: avoid; page-break-inside: avoid; }
+    }
+    .card-header {
+      background: var(--accent, #1E3A5F);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #1E3A5F);
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.2pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.45in;
+      flex-shrink: 0;
+      font-size: 8.6pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--accent-border, #BDD3E8); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .panel {
+      border: 1.4px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E3A5F));
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: var(--accent-bg, #F0F5FA); border-color: var(--accent-border, #BDD3E8); }
+    .panel--amber { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #9A3412; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel--plum { background: #F5F3FF; border-color: #DDD6FE; --panel-accent: #6D28D9; }
+    .panel-head {
+      font-size: 9.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E3A5F));
+      margin-bottom: 5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3.5px; font-size: 8.9pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.5px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F1F5F9; font-weight: 700; color: #0F172A; }
+    table.mini td.num, table.mini th.num { text-align: center; }
+    .strip {
+      border-radius: 7px;
+      padding: 7px 10px;
+      border: 1.4px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 8.6pt;
+      line-height: 1.28;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1.4px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.8pt;
+      color: #475569;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page AI Privacy Checklist</span>
+        <h1>Two-Contract AI Verification &amp; PII Minimization</h1>
+        <div class="meta">Vendor / Product: ___________________________ | Reviewer Role: _________________ | Date: ____________</div>
+      </div>
+      <div class="tagline-box"><strong>Core Rule:</strong> "No training" rests on TWO contracts. Prefer tools where student PII never leaves the district ("less to trust").</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <div class="grid-2">
+        <section class="panel panel--green">
+          <h2 class="panel-head">Contract 1: District to Vendor (DPA / AI Addendum)</h2>
+          <ul class="list">
+            <li>[ ] <strong>No-training &amp; no-secondary-use:</strong> Covers district data, prompts, outputs, and metadata.</li>
+            <li>[ ] <strong>Ownership &amp; retention:</strong> District owns inputs/outputs; fixed retention limit; certified deletion on exit.</li>
+            <li>[ ] <strong>Admin controls:</strong> AI features inventoried and off by default or toggleable by school/grade.</li>
+            <li>[ ] <strong>Field-Disclosure Table:</strong> Vendor completed <code>ai-data-payload-field-disclosure.csv</code>.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--tint">
+          <h2 class="panel-head">Contract 2: Vendor to Upstream AI Provider</h2>
+          <ul class="list">
+            <li>[ ] <strong>Full AI subprocessor list:</strong> Every upstream LLM provider and hosting region named.</li>
+            <li>[ ] <strong>Enterprise / API terms:</strong> Commercial API agreement (never consumer tier) with no-training.</li>
+            <li>[ ] <strong>ZDR or limited retention:</strong> Written Zero-Data-Retention or exact max retention days.</li>
+            <li>[ ] <strong>Abuse logs, human review &amp; notice:</strong> Safety-log retention, human access, breach flow-down, advance switch notice.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2 class="panel-head">Two-Contract Verification Table (TC-1 to TC-10 Summary)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:18%">Check</th><th style="width:22%">Contract Boundary</th><th style="width:42%">Evidence to Verify Before Pilot or Approval</th><th class="num" style="width:18%">Pass / Par / Fail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TC-1 to TC-2</strong></td><td>Contract 1 (DPA)</td><td>Binding no-training, input/output ownership, retention schedule, certified deletion</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-3</strong></td><td>Contract 1 (Payload)</td><td>Completed Data Payload &amp; Field-Disclosure Table + live admin off-by-default toggle</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-4 to TC-5</strong></td><td>Contract 2 (Upstream)</td><td>Named LLM providers/subprocessors; written enterprise/API no-training attestation</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-6 to TC-7</strong></td><td>Contract 2 (Retention)</td><td>Written ZDR or max retention window; abuse-monitoring log retention exceptions</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-8</strong></td><td>Human Review</td><td>Vendor/upstream staff access policy + educator human-in-the-loop review &amp; AI labels</td><td class="num">P / Par / F</td></tr>
+            <tr><td><strong>TC-9 to TC-10</strong></td><td>Flow-Down &amp; Change</td><td>Upstream breach-notice flow-down + advance written notice before switching models</td><td class="num">P / Par / F</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--plum">
+        <h2 class="panel-head">PII Minimization Tiers (Rubric Criterion C2 Scoring Guide)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:20%">Tier</th><th style="width:52%">What Leaves the District Environment</th><th style="width:28%">Rubric C2 Guidance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>[ ] Tier A</strong><br><em>Less to trust</em></td><td><strong>No student PII leaves:</strong> Inputs de-identified, pseudonymized, tokenized, or redacted before AI processing, or AI runs in district infrastructure.</td><td>Eligible for highest C2 scores (<strong>4 to 5</strong>) when verified live / tested.</td></tr>
+            <tr><td><strong>[ ] Tier B</strong><br><em>Two-contract verified</em></td><td><strong>Limited PII leaves:</strong> Strictly necessary fields disclosed in Field-Disclosure Table AND both Contract 1 and Contract 2 verified in writing.</td><td>Eligible for <strong>3 to 4</strong> (5 only after passed acceptance test); prefer Tier A.</td></tr>
+            <tr><td><strong>[ ] Tier C</strong><br><em>Unverified / high risk</em></td><td><strong>PII leaves unverified:</strong> Upstream model providers, enterprise/API terms, ZDR/retention, or abuse-log rules are undisclosed or absent.</td><td>Cap C2 at <strong>0 to 2</strong>; <strong>Hold at Gate G2/G5</strong> until resolved.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="strip">
+        <strong>Field-Disclosure Check:</strong> Student names sent to AI? [ ] No [ ] Yes &nbsp;|&nbsp; Student IDs / emails sent? [ ] No [ ] Yes &nbsp;|&nbsp; IEP/504 flags sent? [ ] No [ ] Yes &nbsp;|&nbsp; Free-text PII scrubber active? [ ] Yes [ ] No<br>
+        <strong>Clearance:</strong> [ ] Cleared (Tier A) &nbsp; [ ] Cleared (Tier B Verified) &nbsp; [ ] Hold Pending Contract 2 / Payload Table &nbsp; [ ] Do Not Adopt
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full guide &amp; CSV payload table: docs/two-contract-ai-verification.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>

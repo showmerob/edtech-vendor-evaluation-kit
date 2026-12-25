@@ -41,11 +41,11 @@ flowchart TD
 
 ## Stage 2: Software Approval and Privacy Gate (Before Negotiation)
 
-**Tools:** [Data Privacy Checklist](data-privacy-checklist.md), [State Student Data Privacy Alignment](states/index.md), [Short Vendor Privacy Questionnaire](../templates/vendor-privacy-questionnaire.md), [DPA Term Checklist CSV](../templates/dpa-term-checklist.csv)
+**Tools:** [Data Privacy Checklist](data-privacy-checklist.md), [Two-Contract AI Verification](two-contract-ai-verification.md), [State Student Data Privacy Alignment](states/index.md), [Short Vendor Privacy Questionnaire](../templates/vendor-privacy-questionnaire.md), [AI Data Payload CSV](../templates/ai-data-payload-field-disclosure.csv), [DPA Term Checklist CSV](../templates/dpa-term-checklist.csv)
 
 1. **Send the short privacy questionnaire early:** Ask every candidate vendor for their DPA posture, current SOC 2 Type II or ISO 27001 report, subprocessor list, AI feature defaults, and WCAG 2.1 Level AA Accessibility Conformance Report (ACR / VPAT). Independent ratings from the [Common Sense Privacy Program](https://privacy.commonsense.org/) can provide a useful early triage signal, while district review follows the [PTAC Data Governance Checklist](https://studentprivacy.ed.gov/resources/checklist-data-governance) and CoSN Trusted Learning Environment (TLE) partner-management practices.
 2. **Verify federal and state compliance:** Check FERPA, COPPA (where students under 13 are served), PPRA, and your jurisdiction's page in [State Privacy Alignment](states/index.md). Another district's use, a privacy rating, or a vendor badge is never a substitute for legal clearance and an executed DPA.
-3. **Check AI policy alignment:** Apply the [NIST AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) and [NIST Generative AI Profile (AI 600-1)](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) to confirm which AI features are on or off by default, whether district data or inputs and outputs can be used to train vendor models, which LLM subprocessors receive data, and how human review works.
+3. **Check AI policy alignment and both contracts:** Apply the [NIST AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework), [NIST Generative AI Profile (AI 600-1)](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), and [Two-Contract AI Vendor Verification and PII Minimization](two-contract-ai-verification.md) to confirm which AI features are off by default, verify **both** Contract 1 (district-to-vendor DPA) and Contract 2 (vendor-to-upstream-AI-provider enterprise/API no-training and ZDR/retention terms), require a completed [Data Payload and Field-Disclosure Table](../templates/ai-data-payload-field-disclosure.csv), and favor products where student PII never leaves the district environment.
 4. **Enforce Step 1 Deal-Breaker Gate:** Any vendor that refuses a compliant DPA, lacks core security controls, fails to document WCAG 2.1 Level AA accessibility conformance, or violates privacy or AI non-negotiables is paused before demos or pricing talks advance.
 
 ## Stage 3: Build the Shared Capability Matrix and Lock Weights
@@ -67,9 +67,9 @@ flowchart TD
 
 ## Stage 5: Execute a Time-Boxed Pilot
 
-**Tool:** [Pilot Plan Template](pilot-plan-template.md)
+**Tools:** [Pilot Plan Template](pilot-plan-template.md), [ESSA Evidence-of-Effectiveness Review Module](essa-evidence-of-effectiveness.md)
 
-Research from the [Digital Promise EdTech Procurement Framework](https://digitalpromise.org/programs/edtech-procurement-framework/) and the EdTech Evidence Exchange / EdTech Genome Project ([at InnovateEDU](https://www.innovateedunyc.org/success-stories)) shows that whether an edtech tool works depends heavily on local school context, teacher workflow fit, professional learning, and implementation fidelity, not just vendor claims. Treat every pilot as a structured context test:
+Research from the [Digital Promise EdTech Procurement Framework](https://digitalpromise.org/programs/edtech-procurement-framework/) and the EdTech Evidence Exchange / EdTech Genome Project ([at InnovateEDU](https://www.innovateedunyc.org/success-stories)) shows that whether an edtech tool works depends heavily on local school context, teacher workflow fit, professional learning, and implementation fidelity, not just vendor claims. Pair independent research screening via the [ESSA Evidence-of-Effectiveness Review Module](essa-evidence-of-effectiveness.md) with a structured local pilot context test:
 
 1. **Sign the DPA first and minimize pilot data:** No student data moves into a free trial, vendor assessment, or pilot until the DPA is signed. Limit sync to the minimum required fields per FERPA access-control rules and the amended COPPA Rule's retention and collection limits.
 2. **Lock baseline and success metrics before day one:** Record what the current tool or process achieves today, define objective pass/fail thresholds, and prepare family transparency notices in primary home languages before student accounts open.
@@ -79,9 +79,9 @@ Research from the [Digital Promise EdTech Procurement Framework](https://digital
 
 ## Stage 6: Team Decision, Full-Term Pricing, and Board Approval
 
-**Tools:** [Scored Vendor Evaluation Rubric (Steps 5 and 6)](vendor-evaluation-rubric.md#step-5-scoring-worksheet-up-to-4-vendors), [Pilot Plan Go / No-Go Table](pilot-plan-template.md#13-go-no-go-decision-table)
+**Tools:** [Scored Vendor Evaluation Rubric (Steps 5 and 6)](vendor-evaluation-rubric.md#step-5-scoring-worksheet-up-to-4-vendors), [ESSA Evidence-of-Effectiveness Review Module](essa-evidence-of-effectiveness.md), [Pilot Plan Go / No-Go Table](pilot-plan-template.md#13-go-no-go-decision-table)
 
-1. **Score evidence 0 to 5:** Apply the evidence scale (`Weighted Score = Weight x Score / 5`) so verified district tests outscore written vendor claims.
+1. **Score evidence 0 to 5:** Apply the evidence scale (`Weighted Score = Weight x Score / 5`) so verified district tests outscore written vendor claims, and pair [ESSA evidence tiers](essa-evidence-of-effectiveness.md) with privacy/security clearance and multi-year TCO.
 2. **Inspect pricing structure and renewal risk:** Ask every finalist for an all-in multi-year quote on the exact same scope (base licenses, required add-ons, implementation, migration, training, support). Compare price per period across term lengths, check SKU parity, understand usage-volume drivers, and ask for written multi-year renewal caps.
 3. **Negotiate as one team:** Agree internally on the district's target price, contract terms, and walk-away point before anyone replies to a vendor's "best and final" offer.
 4. **Build the leadership and board packet:** Lead with five facts: (a) what the pilot or assessment found on district data, (b) privacy, security, and accessibility clearance, (c) how full-term pricing is structured across years, (d) written renewal expectations, and (e) approval timing relative to trial expiration and current contract renewals.
