@@ -1,5 +1,7 @@
 # Edtech Vendor Evaluation Kit
 
+This kit compiles existing research and practitioner guidance into repeatable school processes.
+
 An open-source, district-neutral K-12 edtech vendor evaluation kit built for school districts. It brings together three practical tools grounded in real district procurement and review lessons: a **scored vendor evaluation rubric**, a **data privacy checklist aligned to federal law (FERPA, COPPA, and PPRA) and all 50 states plus DC**, and a **fill-in pilot plan template**.
 
 This kit sits alongside the **District AI Guidelines Kit** and the **District Technology Guidelines Kit** as an open, locally adaptable governance resource.
