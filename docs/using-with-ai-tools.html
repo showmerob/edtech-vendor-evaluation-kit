@@ -225,7 +225,7 @@
 <div class="prompt-code-bar"><span class="prompt-code-label">Copy-paste prompt</span><button type="button" class="btn-copy-prompt" data-copy-prompt>Copy prompt</button></div>
 <pre><code class="language-text">Use only the uploaded Edtech Vendor Evaluation Kit files (data-privacy-checklist.md and two-contract-ai-verification.md) and the public vendor text below. Do not invent laws, certifications, or features, and remind me this is not legal advice.
 
-1. Check the pasted public vendor text for [Product Name] against the Required items in data-privacy-checklist.md.
+1. Check the pasted public vendor text for [Product name] against the Required items in data-privacy-checklist.md.
 2. List what is publicly addressed vs. what still needs written proof (signed DPA, SOC 2 Type II or ISO 27001 report, subprocessor list, WCAG 2.1 AA ACR/VPAT, and upstream AI Contract 2 terms if AI features exist).
 3. Cap any claim supported only by public documentation at score 2 out of 5.
 4. Keep all bracketed blanks intact and flag items for our privacy officer and counsel.
@@ -323,7 +323,7 @@ Non-confidential capability needs and vendor notes (no PII or confidential prici
 </tr>
 <tr>
 <td style="text-align:left"><a href="../CUSTOMIZE.html">CUSTOMIZE.md</a></td>
-<td style="text-align:left">When checking the kit&#39;s <code>{{PLACEHOLDER}}</code> tokens and local customization steps.</td>
+<td style="text-align:left">When checking the kit&#39;s bracketed fill-in blanks and local customization steps.</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="sources.html">docs/sources.md</a></td>
@@ -346,7 +346,7 @@ Non-confidential capability needs and vendor notes (no PII or confidential prici
 <ol>
 <li>Sign in to Gemini with your district-approved Google Workspace account.</li>
 <li>Open the option to create a new <strong>Gem</strong> and give it a clear name (for example, &quot;Edtech Vendor Evaluation Helper&quot;).</li>
-<li>In the instructions area, tell the Gem to rely only on the uploaded kit files, keep <code>{{PLACEHOLDER}}</code> tokens intact, flag evidence gaps and items needing vendor proof, and never invent laws, citations, or statistics.</li>
+<li>In the instructions area, tell the Gem to rely only on the uploaded kit files, keep bracketed fill-in blanks intact, flag evidence gaps and items needing vendor proof, and never invent laws, citations, or statistics.</li>
 <li>Look for the option to add files or knowledge, and upload the relevant kit Markdown and CSV files (plus your single state page from <code>docs/states/</code>).</li>
 <li>Save the Gem and start a new conversation for each evaluation task or candidate vendor.</li>
 </ol>
@@ -364,7 +364,7 @@ Non-confidential capability needs and vendor notes (no PII or confidential prici
 <li>Sign in to your district-approved ChatGPT account.</li>
 <li>Create a new <strong>Project</strong> for your edtech evaluation workflow.</li>
 <li>Look for the option to add files to the Project and upload the relevant kit Markdown and CSV files (plus your state file from <code>docs/states/</code>).</li>
-<li>Look for the option to add project instructions, and direct ChatGPT to use only the uploaded kit files, keep <code>{{PLACEHOLDER}}</code> tokens intact, flag anything uncertain or unproven, and never invent laws, citations, or statistics.</li>
+<li>Look for the option to add project instructions, and direct ChatGPT to use only the uploaded kit files, keep bracketed fill-in blanks intact, flag anything uncertain or unproven, and never invent laws, citations, or statistics.</li>
 <li>Start a separate chat inside the Project for each deliverable or candidate vendor.</li>
 </ol>
 <h4 id="option-b-create-a-custom-gpt">Option B: Create a Custom GPT<a class="heading-anchor" href="#option-b-create-a-custom-gpt" aria-label="Link to section: Option B: Create a Custom GPT">#</a></h4>
@@ -379,7 +379,7 @@ Non-confidential capability needs and vendor notes (no PII or confidential prici
 <li>Sign in to your district-approved Claude account.</li>
 <li>Create a new <strong>Project</strong> for your vendor evaluation team or procurement review.</li>
 <li>Look for the option to add files or project knowledge, and upload the relevant kit Markdown and CSV files (plus your single state page from <code>docs/states/</code>).</li>
-<li>Look for the option to set project instructions, and tell Claude to base all responses strictly on the uploaded kit files, keep <code>{{PLACEHOLDER}}</code> tokens intact, call out missing evidence or legal review items, and never invent laws, citations, or statistics.</li>
+<li>Look for the option to set project instructions, and tell Claude to base all responses strictly on the uploaded kit files, keep bracketed fill-in blanks intact, call out missing evidence or legal review items, and never invent laws, citations, or statistics.</li>
 <li>Open a new chat inside the Project whenever you begin a new evaluation step or switch to a different vendor.</li>
 </ol>
 <h3 id="microsoft-copilot">Microsoft Copilot<a class="heading-anchor" href="#microsoft-copilot" aria-label="Link to section: Microsoft Copilot">#</a></h3>
@@ -387,11 +387,11 @@ Non-confidential capability needs and vendor notes (no PII or confidential prici
 <li>Sign in to your district-approved <strong>Microsoft 365 Copilot</strong> account.</li>
 <li>Save the relevant kit Markdown and CSV files (and your single state page from <code>docs/states/</code>) in a dedicated folder in your district&#39;s Microsoft 365 environment (for example SharePoint or OneDrive) with permissions limited to your evaluation team.</li>
 <li>Where available in your Microsoft 365 Copilot environment, look for the option to create an <strong>agent</strong> or <strong>notebook</strong> grounded on that folder or those specific kit files.</li>
-<li>Add instructions telling Copilot to answer using only the grounded kit files, keep <code>{{PLACEHOLDER}}</code> tokens unchanged, list items that still need vendor evidence or legal review, and not invent laws, citations, or statistics.</li>
+<li>Add instructions telling Copilot to answer using only the grounded kit files, keep bracketed fill-in blanks unchanged, list items that still need vendor evidence or legal review, and not invent laws, citations, or statistics.</li>
 <li>If agents or notebooks are not available in your district&#39;s setup, attach or reference the kit files directly inside a Microsoft 365 Copilot chat and use the starter prompts below.</li>
 </ol>
 <h2 id="starter-prompts">Starter Prompts<a class="heading-anchor" href="#starter-prompts" aria-label="Link to section: Starter Prompts">#</a></h2>
-<p>Copy a prompt below, replace bracketed inputs like <code>[Tool Category]</code> or <code>[State]</code> with non-sensitive context, and paste <strong>only public vendor documentation</strong> when screening a vendor. Never paste confidential proposals, pricing, contracts, or signed DPAs into consumer tools.</p>
+<p>Copy a prompt below, replace bracketed inputs like <code>[Tool Category]</code> or <mark class="ph">[Your state]</mark> with non-sensitive context, and paste <strong>only public vendor documentation</strong> when screening a vendor. Never paste confidential proposals, pricing, contracts, or signed DPAs into consumer tools.</p>
 <h3 id="1-pre-score-a-vendor-against-the-rubric-using-public-documentation">1. Pre-Score a Vendor Against the Rubric Using Public Documentation<a class="heading-anchor" href="#1-pre-score-a-vendor-against-the-rubric-using-public-documentation" aria-label="Link to section: 1. Pre-Score a Vendor Against the Rubric Using Public Documentation">#</a></h3>
 <p><em>When to use:</em> During early screening (Stages 1 to 3) to see what a vendor&#39;s public documentation covers against the rubric and what still needs live demo or written proof.</p>
 <div class="prompt-code-block">
@@ -399,10 +399,10 @@ Non-confidential capability needs and vendor notes (no PII or confidential prici
 <pre><code class="language-text">Use only the uploaded Edtech Vendor Evaluation Kit files (specifically docs/vendor-evaluation-rubric.md) and the public vendor documentation I paste below. Do not use confidential contracts, proposals, or pricing, and do not invent laws, citations, vendor features, or statistics.
 
 Task:
-1. Review the pasted public vendor documentation for [Product Name] ([Tool Category]) against Step 1 (Deal-Breaker Gate G1 to G5) and Step 2 (Weighted Criteria C1 to C8) in docs/vendor-evaluation-rubric.md.
+1. Review the pasted public vendor documentation for [Product name] ([Tool Category]) against Step 1 (Deal-Breaker Gate G1 to G5) and Step 2 (Weighted Criteria C1 to C8) in docs/vendor-evaluation-rubric.md.
 2. Follow the kit's 0 to 5 evidence scale strictly: any item supported only by public documentation cannot score higher than 2.
 3. Output a markdown table with columns: Gate or Criterion, What Public Documentation States, Preliminary Evidence Score (0 to 2 only, or Unverified), and Evidence Gaps / Follow-Up Questions for the Vendor.
-4. Keep all {{PLACEHOLDER}} tokens intact wherever they appear.
+4. Keep all bracketed fill-in blanks intact wherever they appear.
 5. Clearly flag anything you are unsure about, any claim that needs live demonstration or written proof, and any item requiring privacy, security, accessibility, or legal review.
 
 Public vendor documentation (from public web pages only):
@@ -421,7 +421,7 @@ Task:
 3. Create two lists:
    a. Items partially or publicly addressed on the vendor's public site (note what still needs a signed DPA, current SOC 2 Type II or ISO 27001 report, subprocessor list, or ACR/VPAT to verify).
    b. Items with no public evidence that require direct written vendor answers before any pilot or pricing talk.
-4. Keep all {{PLACEHOLDER}} tokens intact.
+4. Keep all bracketed fill-in blanks intact.
 5. Flag every item you are unsure about and mark every statutory or contract item for verification by our district privacy officer and legal counsel.
 
 Public vendor privacy / security documentation (do not paste signed DPAs or confidential NDA reports):
@@ -438,7 +438,7 @@ Task:
 1. Prepare a clean screening questionnaire for a vendor in the [Tool Category, e.g., K-8 Literacy Platform or Family Communication Tool] category serving [Grade Bands, e.g., grades K to 12].
 2. Keep all 17 core questions from templates/vendor-privacy-questionnaire.md intact and in order.
 3. Add a brief &quot;Additional Questions to Consider&quot; section at the end listing only category-relevant follow-ups drawn directly from docs/data-privacy-checklist.md or our uploaded state file (for example under-13 COPPA items, AI defaults, or state contract terms).
-4. Keep all {{PLACEHOLDER}} tokens intact (including {{DISTRICT_NAME}} and {{PRIVACY_CONTACT_EMAIL}}) and keep bracketed fill-in fields for staff to complete.
+4. Keep all bracketed fill-in blanks intact (including [Your district name] and [Privacy contact email]) and keep bracketed fill-in fields for staff to complete.
 5. Flag any item where you are unsure whether it applies to this tool category, and note that our privacy officer and legal counsel should review the final questions before sending.
 </code></pre>
 </div>
@@ -453,7 +453,7 @@ Task:
 2. For every vendor cell, include both the kit's exact status label (Ships today, Partial, Planned or exploring, Gap, Not shown or unverified) and exact evidence source label (Seen live with district data, Seen live with vendor sample data, Public documentation only, Unverified).
 3. Explicitly flag any row where comparison is &quot;Uneven evidence&quot; (for example, one vendor showed a workflow live while another was reviewed only via public documentation).
 4. Extract a separate &quot;Not Proven by Any Vendor&quot; risk list for all Must and Important rows that no vendor has demonstrated live, and suggest one scripted demo question or pilot acceptance test for each row.
-5. Keep all {{PLACEHOLDER}} tokens intact and flag anything in my notes that is ambiguous or incomplete.
+5. Keep all bracketed fill-in blanks intact and flag anything in my notes that is ambiguous or incomplete.
 
 Non-confidential capability requirements and demo/public-doc notes (no student PII, no confidential pricing):
 [Paste prioritized capability rows and vendor observation notes here]
@@ -469,7 +469,7 @@ Task:
 1. Draft a pilot plan following all sections of docs/pilot-plan-template.md.
 2. Preserve every mandatory entry criterion in Section 3, especially the requirement that a signed DPA is in place before any student data moves.
 3. Convert the unverified risks I list below into scripted acceptance tests with clear pass/fail criteria and role-based owners (do not invent individual people's names).
-4. Keep every {{PLACEHOLDER}} token intact and leave bracketed placeholders (such as [Start date], [Baseline], or [Pilot owner role]) wherever I have not supplied a value.
+4. Keep every bracketed fill-in blank intact and leave bracketed placeholders (such as [Start date], [Baseline], or [Pilot owner role]) wherever I have not supplied a value.
 5. End with a short list of open decisions and missing inputs the evaluation team must finalize before launching the pilot, and flag anything you are unsure about.
 
 Non-sensitive pilot context (no student or staff PII):
@@ -489,7 +489,7 @@ Task:
 1. Summarize what our state page in docs/states/ says about applicable K-12 vendor or operator student data privacy laws (or clearly state if the page indicates no vendor-specific statute exists and federal baseline rules apply).
 2. List the key vendor obligations, contract or DPA terms, and state checklist additions documented on that state page.
 3. Map those state items to the relevant sections of docs/data-privacy-checklist.md and templates/dpa-term-checklist.csv so our team knows what to add to our local screening packet.
-4. Keep all {{PLACEHOLDER}} tokens intact.
+4. Keep all bracketed fill-in blanks intact.
 5. Flag any item marked as unverified, pending verification, or requiring confirmation with our district's legal counsel, and list any open questions our counsel should confirm against current state code.
 </code></pre>
 </div>

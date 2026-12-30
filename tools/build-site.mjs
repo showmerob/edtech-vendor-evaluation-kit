@@ -1579,6 +1579,108 @@ ${bodyHtml}
   return { outHtmlPath, hasMermaid };
 }
 
+// Show the same plain-language blanks as the Word downloads on every rendered page.
+// Source Markdown keeps its customization tokens for maintainers.
+const READER_TOKEN_LABELS = {
+  "DISTRICT_NAME": "[Your district name]",
+  "DISTRICT_SHORT_NAME": "[Short district name]",
+  "SCHOOL_YEAR": "[School year]",
+  "EFFECTIVE_DATE": "[Effective date]",
+  "ANNUAL_REVIEW_DATE": "[Annual review date]",
+  "CONTACT_EMAIL": "[Contact email]",
+  "PRIVACY_CONTACT_EMAIL": "[Privacy contact email]",
+  "PROCUREMENT_CONTACT_EMAIL": "[Procurement contact email]",
+  "TECH_APPROVAL_URL": "[Approved tools web address]",
+  "APPROVED_TOOLS_URL": "[Approved tools web address]",
+  "BOARD_NAME": "[Board name]",
+  "POLICY_NUMBER": "[Policy number]",
+  "BOARD_MEETING_DATE": "[Board meeting date]",
+  "SUPERINTENDENT_NAME": "[Superintendent name]",
+  "MEMO_AUTHOR": "[Memo author name and title]",
+  "STUDENT_HANDBOOK_REF": "[Student handbook policy reference]",
+  "EMPLOYEE_HANDBOOK_REF": "[Employee handbook policy reference]",
+  "BOARD_THRESHOLD": "[Board approval dollar threshold]",
+  "STATE_NAME": "[Your state]"
+};
+const READER_BRACKET_LABELS = {
+  "[District name]": "[Your district name]",
+  "[State]": "[Your state]",
+  "[YYYY-MM-DD]": "[Date]",
+  "[Product Name]": "[Product name]",
+  "[__]": "[Enter value]",
+  "[Name]": "[Staff member name]",
+  "[Role]": "[Owner role]"
+};
+
+function readerPlaceholderLabel(key) {
+  if (Object.prototype.hasOwnProperty.call(READER_TOKEN_LABELS, key)) {
+    return READER_TOKEN_LABELS[key];
+  }
+  return "[Your " + key.replace(/_/g, " ").toLowerCase() + "]";
+}
+
+function renderReaderPlaceholders(source) {
+  let out = source
+    .replace(/<code>\[District name\]<\/code>\s*\(<code>\{\{DISTRICT_NAME\}\}<\/code>\)/gi, "[Your district name]")
+    .replace(/Search the repository for <code>\{\{<\/code> and <code>\[<\/code> placeholders in the templates/g,
+      "Search for bracketed fill-in blanks in the templates")
+    .replace(/([Ss]earch (?:the entire repository|the repository) for|run a quick search for) <code>\{\{<\/code>/g,
+      "$1 any remaining bracketed fill-in blanks, such as [Your district name],")
+    .replace(/(<code>\{\{(?:PLACEHOLDER|\.\.\.)\}\}<\/code>|\{\{(?:PLACEHOLDER|\.\.\.)\}\}) (tokens|token|placeholders|placeholder)\b/g,
+      (_m, _token, noun) => noun.endsWith("s") ? "bracketed fill-in blanks" : "bracketed fill-in blank")
+    .replace(/<code>\{\{(?:PLACEHOLDER|\.\.\.)\}\}<\/code>|\{\{(?:PLACEHOLDER|\.\.\.)\}\}/g, "[Your ...]");
+
+  out = out.replace(/<code>(\[[^<>\n]+\])<\/code>/g, (whole, inner) =>
+    Object.prototype.hasOwnProperty.call(READER_BRACKET_LABELS, inner)
+      ? '<mark class="ph">' + READER_BRACKET_LABELS[inner] + "</mark>"
+      : whole
+  );
+  out = out.replace(/<code>\s*\{\{([A-Z0-9_]+)\}\}\s*<\/code>/g,
+    (_m, key) => '<mark class="ph">' + readerPlaceholderLabel(key) + "</mark>");
+
+  const parts = out.split(/(<!--[\s\S]*?-->|<style\b[^>]*>[\s\S]*?<\/style>|<script\b(?![^>]*type="text\/plain")[^>]*>[\s\S]*?<\/script>|<\/?[a-zA-Z][^>]*>)/gi);
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!part) continue;
+    let next = part.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_m, key) => readerPlaceholderLabel(key));
+    if (i % 2 === 0) {
+      for (const [oldValue, newValue] of Object.entries(READER_BRACKET_LABELS)) {
+        next = next.split(oldValue).join(newValue);
+      }
+    } else if (!/^<(?:style|script|!--)/i.test(part)) {
+      next = next.replace(/\b((?:aria-label|title|alt|content)=")([^"]*)(")/g, (_m, start, value, end) => {
+        let updated = value;
+        for (const [oldValue, newValue] of Object.entries(READER_BRACKET_LABELS)) {
+          updated = updated.split(oldValue).join(newValue);
+        }
+        return start + updated + end;
+      });
+    }
+    parts[i] = next;
+  }
+  out = parts.join("");
+  return out;
+}
+
+function renderAllReaderPlaceholders() {
+  function visit(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      const abs = path.join(dir, entry.name);
+      const rel = path.relative(ROOT, abs).split(path.sep).join("/");
+      if (rel === "assets/vendor") continue;
+      if (entry.isDirectory()) {
+        visit(abs);
+      } else if (entry.isFile() && entry.name.endsWith(".html")) {
+        const before = fs.readFileSync(abs, "utf8");
+        const after = renderReaderPlaceholders(before);
+        if (after !== before) fs.writeFileSync(abs, after, "utf8");
+      }
+    }
+  }
+  visit(ROOT);
+}
+
 function main() {
   const genStates = buildStates();
   const genPrint = generatePrintables();
@@ -1591,6 +1693,8 @@ function main() {
   for (const mdRelPath of mdFiles) {
     results.push(convertMarkdownPage(toPosix(mdRelPath), navGroups, pagerOrder));
   }
+
+  renderAllReaderPlaceholders();
 
   console.log(
     `Generated ${genStates.length} state privacy Markdown files, ${genPrint.length} printable HTML one-pagers, and ${results.length} rendered site HTML pages.`
