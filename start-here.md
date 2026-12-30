@@ -4,12 +4,12 @@ You do **not** need GitHub, coding tools, or an account to use the **Edtech Vend
 
 > **Start here: No GitHub required**
 >
-> Pick one template below, click **Download Word (.docx)** (or download all 7 core templates in one ZIP), replace the highlighted `[Your ...]` blanks with your district's information, and share it with your evaluation team. Using Google Docs? Upload any `.docx` file to Google Drive, right-click it, and choose **Open with Google Docs**.
+> Pick one template below, click **Download Word (.docx)** (or download all 7 core templates in one ZIP), replace the highlighted `[Your ...]` blanks with your district's information, and share it with your evaluation team. Using Google Docs? Click **Make a Google Docs copy** to save your own copy directly to Google Drive.
 
 ## Three Steps to Your First District Document
 
 1. **Pick what you need today:** Choose the single document that matches your immediate task (the **Scored Vendor Evaluation Rubric** is the best default starting point).
-2. **Download an editable copy:** Click **Download Word (.docx)** on any core template below, or grab all 7 core Word templates at once in the **[Starter Word Kit (.zip)](downloads/edtech-vendor-evaluation-kit-starter-word-kit.zip)**.
+2. **Get an editable copy:** Click **Make a Google Docs copy** to save your own copy directly to Google Drive, click **Download Word (.docx)** on any core template below, or grab all 7 core Word templates at once in the **[Starter Word Kit (.zip)](downloads/edtech-vendor-evaluation-kit-starter-word-kit.zip)**.
 3. **Fill in the `[Your ...]` blanks and share:** Replace the plain-language blanks (such as `[Your district name]` and `[Privacy contact email]`), check your state's reference page in [50 States + DC Privacy Alignment](docs/states/index.md), and share with your team and legal counsel.
 
 **Quick downloads:** [Download Starter Word Kit (.zip)](downloads/edtech-vendor-evaluation-kit-starter-word-kit.zip) | [One-Page Getting Started Checklist (PDF)](printables/getting-started-checklist.pdf) | [View Completed Sample Pilot Plan](docs/sample-pilot-plan.md)
