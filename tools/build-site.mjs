@@ -890,7 +890,7 @@ ${PRINTABLE_BASE_CSS}
  * ========================================================================== */
 
 function listMarkdownFiles() {
-  const rootDocs = ["start-here.md", "README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
+  const rootDocs = ["start-here.md", "README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "AGENTS.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
   const found = [];
   for (const name of rootDocs) {
     if (!fileExists(name)) {
