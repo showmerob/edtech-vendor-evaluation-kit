@@ -1,0 +1,51 @@
+{
+  "folder": "https://drive.google.com/drive/folders/1jZ1i-xzju28hl9Fc5HghKKdTjDM1gt_P",
+  "docs": {
+    "data-privacy-checklist": {
+      "id": "1_vqm54bhFq31WGW8KnGEfAQgt7bp8oKiTUHuCmjZsLs",
+      "title": "Student Data Privacy Checklist"
+    },
+    "essa-evidence-of-effectiveness": {
+      "id": "1qgZ3MtzrHBUQN2w8UAe7IGfs_PRTAQITc5WLg-x1cbs",
+      "title": "ESSA Evidence of Effectiveness"
+    },
+    "evaluation-process": {
+      "id": "1gO9zMayJv7mPUSZjV_idbAZZaougwTiDdswoS5V9rhA",
+      "title": "Evaluation Process"
+    },
+    "pilot-plan-template": {
+      "id": "1uIpVYO0L1hf9CsoPhLH3kQGKtbXMs8lJmx1BVFkrNSA",
+      "title": "Pilot Plan Template"
+    },
+    "two-contract-ai-verification": {
+      "id": "1ySpbVYtNxNBK-iP9q5N9Ng-Fy-IRx_2D3D0JPscPQOo",
+      "title": "Two-Contract AI Verification"
+    },
+    "vendor-evaluation-rubric": {
+      "id": "1BMEiU7fVSF3DjY9N9DbwvTKqPbckB6hW_6wZW1Awa-Q",
+      "title": "Vendor Evaluation Rubric"
+    },
+    "vendor-privacy-questionnaire": {
+      "id": "1cKdPUb0dYQCin_DVsZhHwlPeSplSUFrvLBlEjADUues",
+      "title": "Vendor Privacy Questionnaire"
+    }
+  },
+  "sheets": {
+    "ai-data-payload-field-disclosure": {
+      "id": "1gMlYqzW_um2OQSjLPIgwT238PM6nXMipHl7rmih8lEo",
+      "title": "AI Data Payload Field Disclosure"
+    },
+    "capability-matrix": {
+      "id": "1N3R_1UJwirdvG0N_q9jq0yDS1xFUbrp-KuLz3atV0jE",
+      "title": "Capability Matrix"
+    },
+    "dpa-term-checklist": {
+      "id": "16_eMi7oAkQVpk4G9OYY6Oc5V46IeXgZsd7qm-iDnU84",
+      "title": "DPA Term Checklist"
+    },
+    "vendor-rubric-scoring-sheet": {
+      "id": "1l3fnXgV6yh11_qNxGSfPokON8FYtx0yw4HvpfvIe2zg",
+      "title": "Vendor Rubric Scoring Sheet"
+    }
+  }
+}

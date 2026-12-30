@@ -112,6 +112,35 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+// Google Drive copies of the editable templates (data/google-drive-copies.json).
+// Each entry maps a template slug to the native Google Doc or Sheet that backs its
+// "Make a Google Docs copy" or "Make a Google Sheets copy" link.
+const GOOGLE_DRIVE_COPIES = (() => {
+  const file = path.join(ROOT, "data", "google-drive-copies.json");
+  if (!fs.existsSync(file)) return { docs: {}, sheets: {} };
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+})();
+
+function googleDocsCopyButton(slug) {
+  const entry = GOOGLE_DRIVE_COPIES.docs && GOOGLE_DRIVE_COPIES.docs[slug];
+  if (!entry || !entry.id) return "";
+  const href = "https://docs.google.com/document/d/" + entry.id + "/copy";
+  return '<a class="btn btn-secondary" href="' + escapeAttr(href) + '" target="_blank" rel="noopener">Make a Google Docs copy</a>';
+}
+
+function appendGoogleSheetsCopyLinks(html, mdRelPath) {
+  // On the Start Here page, add a "Make a Google Sheets copy" link after each
+  // spreadsheet's Excel download link. Other pages keep their Excel links as they are.
+  if (mdRelPath !== "start-here.md") return html;
+  const sheets = GOOGLE_DRIVE_COPIES.sheets || {};
+  return html.replace(/<a\s+href="([^"]*downloads\/excel\/([a-z0-9-]+)\.xlsx)"[^>]*>[\s\S]*?<\/a>/gi, (match, _href, slug) => {
+    const entry = sheets[slug];
+    if (!entry || !entry.id) return match;
+    const href = "https://docs.google.com/spreadsheets/d/" + entry.id + "/copy";
+    return match + ' | <a href="' + escapeAttr(href) + '" target="_blank" rel="noopener">Make a Google Sheets copy</a>';
+  });
+}
+
 function escapeAttr(str) {
   return escapeHtml(str).replace(/'/g, "&#39;");
 }
@@ -1198,6 +1227,7 @@ function renderEditableActionBar(mdRelPath, currentHtmlPath, rawMd) {
     );
   }
   buttons.push(
+    googleDocsCopyButton(info.slug),
     `<button type="button" class="btn btn-secondary" data-copy-template>Copy text</button>`
   );
 
@@ -1207,7 +1237,7 @@ function renderEditableActionBar(mdRelPath, currentHtmlPath, rawMd) {
     <span class="editable-action-bar-hint">Plain-language [Your ...] blanks, ready for Word or Google Docs.</span>
   </div>
   <div class="editable-action-buttons">
-    ${buttons.join("\n    ")}
+    ${buttons.filter(Boolean).join("\n    ")}
   </div>
   <details class="gdocs-disclosure">
     <summary class="gdocs-summary">Open in Google Docs</summary>
@@ -1435,6 +1465,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
   });
 
   let bodyHtml = marked.parse(rawMd);
+  bodyHtml = appendGoogleSheetsCopyLinks(bodyHtml, mdRelPath);
   bodyHtml = attachDiagramCaptions(bodyHtml);
   bodyHtml = highlightPlaceholders(bodyHtml);
 
