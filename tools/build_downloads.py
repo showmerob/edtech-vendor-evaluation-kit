@@ -984,6 +984,7 @@ def render_pdf_with_edge(html_content: str, out_pdf: Path, tmp_dir: Path, slug: 
             "--disable-gpu",
             "--no-sandbox",
             "--run-all-compositor-stages-before-draw",
+            "--no-pdf-header-footer",
             "--print-to-pdf-no-header",
             f"--print-to-pdf={out_pdf}",
             f"file://{tmp_html}",
