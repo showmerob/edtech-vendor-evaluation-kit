@@ -48,6 +48,70 @@ Keep two core rules of this kit in mind whenever an assistant helps with vendor 
 1. **Public documentation is never full proof:** On the kit's 0 to 5 evidence scale, written vendor claims and public documentation score at most **2** until demonstrated live or verified in a district test.
 2. **AI review is never legal clearance:** Another district's adoption, a vendor privacy badge, or an AI summary never replaces review of the contract and DPA by your district's privacy officer and legal counsel.
 
+## Quick-Start Prompt Pack (5 Minutes)
+
+Prefer not to use AI? Every template works directly in Microsoft Word, Google Docs, and Excel with no AI needed: go to **[Start Here in 15 Minutes](../start-here.md)**.
+
+If you are using a district-approved AI assistant and want to start in five minutes without reading the full guide below:
+
+1. **Download the one-click bundle:** **[Download AI Prompt Bundle (.zip)](../downloads/edtech-vendor-evaluation-kit-ai-prompt-bundle.zip)** (contains all 7 core Markdown templates, all 4 CSV sheets, and a plain-text prompt sheet).
+2. **Upload only the 1 or 2 files you need** into your district-approved AI assistant (plus your single state file from `docs/states/` if checking state law).
+3. **Click "Copy prompt"** on one of the four short prompts below, fill in the bracketed details (no PII or confidential contracts), and review every word of the output.
+
+### Quick Prompt 1: Screen a Vendor's Public Privacy & Security Pages (2 Minutes)
+
+```text
+Use only the uploaded Edtech Vendor Evaluation Kit files (data-privacy-checklist.md and two-contract-ai-verification.md) and the public vendor text below. Do not invent laws, certifications, or features, and remind me this is not legal advice.
+
+1. Check the pasted public vendor text for [Product Name] against the Required items in data-privacy-checklist.md.
+2. List what is publicly addressed vs. what still needs written proof (signed DPA, SOC 2 Type II or ISO 27001 report, subprocessor list, WCAG 2.1 AA ACR/VPAT, and upstream AI Contract 2 terms if AI features exist).
+3. Cap any claim supported only by public documentation at score 2 out of 5.
+4. Keep all bracketed blanks intact and flag items for our privacy officer and counsel.
+
+Public vendor documentation (public web pages only, no NDA reports or signed DPAs):
+[Paste public privacy policy, trust center, or security page text here]
+```
+
+### Quick Prompt 2: Draft a 6-Week Pilot Plan From Your District's Needs
+
+```text
+Use only pilot-plan-template.md and evaluation-process.md from the uploaded kit files and the non-sensitive context below. Do not invent baseline numbers or legal claims.
+
+1. Draft a pilot plan following all sections of pilot-plan-template.md.
+2. Keep every mandatory entry criterion intact (especially signed DPA before any student data moves).
+3. Turn my unverified risks into scripted acceptance tests with role-based owners.
+4. Leave clear [bracketed blanks] wherever I have not supplied a value.
+
+Non-sensitive pilot context (no student or staff PII):
+- Product category: [e.g., Middle School Math Practice Platform]
+- Pilot scope: [e.g., 2 schools, 6 weeks]
+- Problem of practice: [1 to 2 sentences]
+- Top 3 risks to test: [e.g., SIS/OneRoster transfer sync, AI features off by default, screen reader access]
+```
+
+### Quick Prompt 3: Compare 2 to 3 Finalists on Your Must-Have Capability List
+
+```text
+Use only vendor-evaluation-rubric.md and capability-matrix.csv from the uploaded kit files plus my non-confidential demo notes below. Do not invent features or scores.
+
+1. Build a comparison table using the kit's exact status labels (Ships today, Partial, Planned or exploring, Gap, Not shown or unverified) and evidence source labels.
+2. Flag any row with Uneven evidence (live demo vs. public docs only).
+3. List every Must-have row not proven live by any vendor, and write one demo question or pilot acceptance test for each.
+
+Non-confidential capability needs and vendor notes (no PII or confidential pricing):
+[Paste your Must-have items and demo observations here]
+```
+
+### Quick Prompt 4: Pull Your State's Student Privacy Checklist Additions
+
+```text
+Use only our uploaded state file from docs/states/ (for [State Name]), data-privacy-checklist.md, and dpa-term-checklist.csv. Do not use outside knowledge to add statutes or citations, and remind me this is not legal advice.
+
+1. Summarize what our state file says about K-12 vendor student privacy laws.
+2. List the vendor obligations, contract terms, and district checklist additions from that file, and note any items marked for local legal verification.
+3. Map those items to data-privacy-checklist.md and dpa-term-checklist.csv so our team can add them to our local screening packet.
+```
+
 ## Which Files to Load
 
 Load only the kit files relevant to your current evaluation step. Keeping the source set focused makes the assistant's answers clearer and easier for your team to verify.
@@ -60,9 +124,9 @@ Load only the kit files relevant to your current evaluation step. Keeping the so
 | [docs/pilot-plan-template.md](pilot-plan-template.md) | When drafting a time-boxed pilot plan, baseline metrics, scripted acceptance tests, and Go / No-Go criteria. |
 | `docs/states/<state>.md` (find your code in [docs/states/index.md](states/index.md)) | Always load **only your own state's file** (for example `docs/states/ca.md` or `docs/states/tx.md`) when checking state student data privacy requirements. |
 | [templates/vendor-privacy-questionnaire.md](../templates/vendor-privacy-questionnaire.md) | When preparing or tailoring the short vendor screening questionnaire to send before demos. |
-| [templates/capability-matrix.csv](../templates/capability-matrix.csv) | When building or reviewing a shared Must / Important / Nice capability matrix across candidate vendors. |
-| [templates/vendor-rubric-scoring-sheet.csv](../templates/vendor-rubric-scoring-sheet.csv) | When setting local weights summing to 100 or organizing a multi-vendor scoring worksheet. |
-| [templates/dpa-term-checklist.csv](../templates/dpa-term-checklist.csv) | When listing required DPA clauses to confirm with the vendor and legal counsel. |
+| [templates/capability-matrix.csv](../templates/capability-matrix.csv) ([Excel .xlsx](../downloads/excel/capability-matrix.xlsx)) | When building or reviewing a shared Must / Important / Nice capability matrix across candidate vendors. |
+| [templates/vendor-rubric-scoring-sheet.csv](../templates/vendor-rubric-scoring-sheet.csv) ([Excel .xlsx](../downloads/excel/vendor-rubric-scoring-sheet.xlsx)) | When setting local weights summing to 100 or organizing a multi-vendor scoring worksheet. |
+| [templates/dpa-term-checklist.csv](../templates/dpa-term-checklist.csv) ([Excel .xlsx](../downloads/excel/dpa-term-checklist.xlsx)) | When listing required DPA clauses to confirm with the vendor and legal counsel. |
 | [CUSTOMIZE.md](../CUSTOMIZE.md) | When checking the kit's `{{PLACEHOLDER}}` tokens and local customization steps. |
 | [docs/sources.md](sources.md) | Optional: load when checking which official federal statutes, rules, and guidance pages this kit cites. |
 

@@ -17,7 +17,7 @@ Separately, the strongest privacy safeguard is **architectural minimization**: i
 
 ## Companion Tools and Templates
 
-- **Vendor field-disclosure spreadsheet:** [AI Data Payload and Field-Disclosure Table (CSV)](../templates/ai-data-payload-field-disclosure.csv)
+- **Vendor field-disclosure spreadsheet:** AI Data Payload and Field-Disclosure Table ([Download Excel .xlsx](../downloads/excel/ai-data-payload-field-disclosure.xlsx) | [CSV](../templates/ai-data-payload-field-disclosure.csv))
 - **Full privacy screening checklist:** [Data Privacy Checklist - Section 6: AI Governance Terms](data-privacy-checklist.md#6-artificial-intelligence-ai-governance-terms)
 - **Early vendor intake form:** [Short Vendor Privacy Questionnaire](../templates/vendor-privacy-questionnaire.md)
 - **Rubric scoring guidance:** [Scored Vendor Evaluation Rubric - Criterion C2](vendor-evaluation-rubric.md#step-2-weighted-evaluation-criteria-total-100)
@@ -58,7 +58,7 @@ Run this checklist alongside [Section 6 of the Data Privacy Checklist](data-priv
 | :--- | :---: | :--- | :--- | :---: | :--- |
 | **TC-1** | **Contract 1 (District-Vendor)** | **No-training and no-secondary-use clauses:** Contract 1 explicitly prohibits the vendor from using district data, student or staff prompts/inputs, AI outputs, or usage metadata to train, fine-tune, or improve general, shared, or third-party AI models. | Executed DPA / AI addendum citing exact no-training and purpose-limitation sections | `[P / Par / F]` | |
 | **TC-2** | **Contract 1 (District-Vendor)** | **Retention, deletion, and ownership:** Contract 1 confirms district ownership of inputs and outputs, sets a strict retention limit (no indefinite retention), and requires certified deletion of AI prompts, outputs, and logs upon request or contract/pilot end. | DPA ownership, retention schedule, and Certificate of Deletion clauses | `[P / Par / F]` | |
-| **TC-3** | **Contract 1 (District-Vendor)** | **AI feature defaults and field disclosure:** Every AI feature is inventoried, off by default or admin-toggleable by school/grade, and backed by a completed Data Payload and Field-Disclosure Table attached to the review record. | Completed [AI Data Payload CSV](../templates/ai-data-payload-field-disclosure.csv) and live admin console toggle demo | `[P / Par / F]` | |
+| **TC-3** | **Contract 1 (District-Vendor)** | **AI feature defaults and field disclosure:** Every AI feature is inventoried, off by default or admin-toggleable by school/grade, and backed by a completed Data Payload and Field-Disclosure Table attached to the review record. | Completed AI Data Payload Table ([Excel .xlsx](../downloads/excel/ai-data-payload-field-disclosure.xlsx) \| [CSV](../templates/ai-data-payload-field-disclosure.csv)) and live admin console toggle demo | `[P / Par / F]` | |
 | **TC-4** | **Contract 2 (Vendor-Upstream)** | **Full upstream AI provider and subprocessor disclosure:** Vendor identifies every upstream model provider, model hosting environment (for example direct API vs. cloud-hosted enterprise endpoint), and AI subprocessor that receives district data. | Current AI subprocessor schedule naming each upstream provider, hosting region, and role | `[P / Par / F]` | |
 | **TC-5** | **Contract 2 (Vendor-Upstream)** | **Enterprise / API terms (not consumer terms) and upstream no-training:** Vendor confirms in writing that every upstream AI integration runs under binding commercial enterprise or API agreements - never consumer or free-tier accounts - with contractual no-training terms. | Written vendor attestation citing upstream enterprise/API tier and applicable data-processing addendum | `[P / Par / F]` | |
 | **TC-6** | **Contract 2 (Vendor-Upstream)** | **Written Zero-Data-Retention (ZDR) or limited-retention terms:** Vendor confirms whether a written ZDR agreement is in place with each upstream model provider; if not ZDR, vendor discloses the exact maximum upstream retention window in days. | Written ZDR confirmation or upstream data-retention specification per provider | `[P / Par / F]` | |
@@ -69,7 +69,7 @@ Run this checklist alongside [Section 6 of the Data Privacy Checklist](data-priv
 
 ## Data Payload and Field-Disclosure Table
 
-Require every AI-enabled vendor to complete this table before piloting or contracting so your team knows **exactly** which fields enter AI features and which fields cross the district boundary. Download the editable starter spreadsheet at [templates/ai-data-payload-field-disclosure.csv](../templates/ai-data-payload-field-disclosure.csv).
+Require every AI-enabled vendor to complete this table before piloting or contracting so your team knows **exactly** which fields enter AI features and which fields cross the district boundary. Download the editable starter spreadsheet: [Download Excel (.xlsx)](../downloads/excel/ai-data-payload-field-disclosure.xlsx) | [CSV](../templates/ai-data-payload-field-disclosure.csv).
 
 The sample rows below use **clearly fictional values** to show the level of specificity districts should require from vendors:
 
@@ -99,7 +99,7 @@ Contracts are essential, but contracts are reactive: you only discover a breach 
 
 ## How This Module Fits into the Kit
 
-1. **Step 1 Deal-Breaker Gate ([Data Privacy Checklist](data-privacy-checklist.md#6-artificial-intelligence-ai-governance-terms)):** Screen `AI-1` through `AI-7` and send the [Short Vendor Privacy Questionnaire](../templates/vendor-privacy-questionnaire.md) together with the [AI Data Payload CSV](../templates/ai-data-payload-field-disclosure.csv).
+1. **Step 1 Deal-Breaker Gate ([Data Privacy Checklist](data-privacy-checklist.md#6-artificial-intelligence-ai-governance-terms)):** Screen `AI-1` through `AI-7` and send the [Short Vendor Privacy Questionnaire](../templates/vendor-privacy-questionnaire.md) together with the AI Data Payload Table ([Excel .xlsx](../downloads/excel/ai-data-payload-field-disclosure.xlsx) | [CSV](../templates/ai-data-payload-field-disclosure.csv)).
 2. **Step 2 Rubric Scoring ([Scored Vendor Evaluation Rubric](vendor-evaluation-rubric.md#step-2-weighted-evaluation-criteria-total-100)):** Apply the Tier A / Tier B / Tier C guidance when scoring Criterion **C2 (Data privacy and security)**.
 3. **Interactive Screening ([Vendor Privacy & Risk Scorer](vendor-risk-scorer.html)):** Enable the optional **AI-Enabled Product: Two-Contract & PII Minimization** panel to log your verification checks, select Tier A / B / C, see live guidance and recommendation caps, and export the results to CSV or a 1-page print review sheet.
 4. **Pilot Acceptance Testing ([Pilot Plan Template](pilot-plan-template.md)):** Add a scripted acceptance test confirming AI features are off by default, excluded fields do not appear in network/API payloads, and admin toggles work as documented.

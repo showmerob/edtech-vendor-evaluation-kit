@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started Checklist One-Pager | Edtech Vendor Evaluation Kit</title>
+  <style>
+    :root { --accent: #1E3A5F; --accent-bg: #F0F5FA; --accent-border: #BDD3E8; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      html, body { background: #FFFFFF !important; color: #0F172A !important; overflow: visible !important; }
+      .page { width: 100%; min-height: 10.1in; padding: 0; display: flex; flex-direction: column; box-shadow: none; border-radius: 0; }
+      .no-print, .skip-link, nav, button { display: none !important; }
+      h1, h2, h3, h4, .panel-head { break-after: avoid; page-break-after: avoid; }
+      .card, .callout, .note, .role-card, .checklist, .panel, .strip, .card-header, .card-footer, blockquote, pre, figure, .mermaid { break-inside: avoid; page-break-inside: avoid; }
+      .table-wrap { overflow: visible !important; }
+      table { width: 100%; border-collapse: collapse; }
+      thead { display: table-header-group; }
+      tr, td, th { break-inside: avoid; page-break-inside: avoid; }
+    }
+    .card-header {
+      background: var(--accent, #1E3A5F);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #1E3A5F);
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.2pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.45in;
+      flex-shrink: 0;
+      font-size: 8.6pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--accent-border, #BDD3E8); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .panel {
+      border: 1.4px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E3A5F));
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: var(--accent-bg, #F0F5FA); border-color: var(--accent-border, #BDD3E8); }
+    .panel--amber { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #9A3412; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel--plum { background: #F5F3FF; border-color: #DDD6FE; --panel-accent: #6D28D9; }
+    .panel-head {
+      font-size: 9.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E3A5F));
+      margin-bottom: 5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3.5px; font-size: 8.9pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.5px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F1F5F9; font-weight: 700; color: #0F172A; }
+    table.mini td.num, table.mini th.num { text-align: center; }
+    .strip {
+      border-radius: 7px;
+      padding: 7px 10px;
+      border: 1.4px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 8.6pt;
+      line-height: 1.28;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1.4px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.8pt;
+      color: #475569;
+    }
+
+    main { gap: 7px; }
+    .step-card {
+      border: 1.4px solid #CBD5E1;
+      border-left: 5px solid var(--step-color, #1E3A5F);
+      border-radius: 7px;
+      padding: 7px 11px;
+      background: #FFFFFF;
+    }
+    .step-title {
+      font-size: 9.6pt;
+      font-weight: 800;
+      color: var(--step-color, #1E3A5F);
+      margin-bottom: 3px;
+    }
+    .step-card ul.list { font-size: 8.6pt; gap: 2.5px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page Quick-Start Checklist</span>
+        <h1>Getting Started in 15 Minutes</h1>
+        <div class="meta">District: ____________________ | Team Lead: _________________ | Date: __________</div>
+      </div>
+      <div class="tagline-box"><strong>No GitHub Required:</strong> Download a Word (.docx) or Excel (.xlsx) file, replace the [Your ...] blanks, and share.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="step-card" style="--step-color:#1E3A5F">
+        <h2 class="step-title">Step 1: Pick Your First Document</h2>
+        <ul class="list">
+          <li>[ ] <strong>Default first document:</strong> Download the <strong>Scored Vendor Evaluation Rubric</strong> (<code>vendor-evaluation-rubric.docx</code>) to lock local weights (sum = 100) and run the 5-point Deal-Breaker Gate before vendor demos.</li>
+          <li>[ ] Or grab all 7 editable Word templates at once in the <strong>Starter Word Kit (.zip)</strong>, or start with a single need (Data Privacy Checklist, Short Vendor Questionnaire, Pilot Plan Template, Two-Contract AI Guide, or ESSA Evidence Module).</li>
+          <li>[ ] Optional: Preview the fictional <strong>Oak Ridge Public Schools Completed Sample Pilot Plan</strong> to see how a finished document looks.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#0F766E">
+        <h2 class="step-title">Step 2: Download and Edit (Microsoft Word, Google Docs, or Excel)</h2>
+        <ul class="list">
+          <li>[ ] <strong>Microsoft Word:</strong> Click <strong>Download Word (.docx)</strong>, open in Word, replace every highlighted <code>[Your ...]</code> blank, delete the top instruction box, and save your district copy.</li>
+          <li>[ ] <strong>Google Docs:</strong> Click <strong>Download Word (.docx)</strong>, upload to Google Drive, right-click the file, and select <strong>Open with Google Docs</strong>.</li>
+          <li>[ ] <strong>Spreadsheets:</strong> Download the formatted <strong>Excel (.xlsx)</strong> trackers (Rubric Scoring Sheet, Capability Matrix, DPA Term Checklist, AI Payload Table) and open in Excel or Google Sheets.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#9A3412">
+        <h2 class="step-title">Step 3: Check Your State's Student Data Privacy Reference Page</h2>
+        <ul class="list">
+          <li>[ ] Open <strong>50 States + DC Privacy Alignment</strong> (<code>docs/states/index.html</code>) and select your state's tile.</li>
+          <li>[ ] Copy any state-specific vendor obligations, mandatory contract terms, or SDPC NDPA exhibit rules into your local copy of the Data Privacy Checklist and DPA Term Checklist.</li>
+          <li>[ ] Remember: the core editable templates are the same for every state; your state page tells you what local statutory items to add.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#6D28D9">
+        <h2 class="step-title">Step 4: Review with Stakeholders and Legal Counsel</h2>
+        <ul class="list">
+          <li>[ ] Assign sign-off owners by role: Evaluation Lead, Privacy/Legal, IT/InfoSec, Instructional/Operational, Accessibility/Multilingual, and Finance/Procurement.</li>
+          <li>[ ] Hold a working technical debrief (SIS, SSO, security, accessibility) <strong>before</strong> leadership or board review.</li>
+          <li>[ ] Confirm final Data Privacy Agreement (DPA) redlines, state statutory duties, and multi-year purchasing thresholds with district legal counsel before moving any student data.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#166534">
+        <h2 class="step-title">Step 5: Publish Approved Tools and Set an Annual Review</h2>
+        <ul class="list">
+          <li>[ ] Add approved software, executed DPA dates, SOC 2 / ISO 27001 expiration dates, and renewal notice deadlines to your public district approved-tools inventory.</li>
+          <li>[ ] Schedule an annual check at least <strong>90 days before contract renewal notice cutoffs</strong> to re-verify security audits, AI feature changes, WCAG 2.1 AA progress, and price caps.</li>
+        </ul>
+      </section>
+
+      <section class="strip">
+        <strong>Optional AI Helper (5 Minutes):</strong> You do not need AI to use this kit. If your district uses an approved AI assistant, download the <strong>AI Prompt Bundle (.zip)</strong> and follow the Quick-Start Prompt Pack in <code>docs/using-with-ai-tools.html</code>. Never upload student PII or confidential contracts/pricing to consumer AI tools.
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full 15-minute guide: start-here.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>

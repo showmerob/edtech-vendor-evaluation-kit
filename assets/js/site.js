@@ -133,4 +133,77 @@
       }
     })(sortableContainers[s]);
   }
+
+  /* 5. Copy-to-clipboard helper with textarea fallback */
+  function copyTextToClipboard(text, onSuccess) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(onSuccess, function () {
+        fallbackCopy(text, onSuccess);
+      });
+    } else {
+      fallbackCopy(text, onSuccess);
+    }
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      onSuccess();
+    } catch (_err) {
+      /* ignore */
+    }
+    document.body.removeChild(ta);
+  }
+
+  function flashButtonLabel(btn, copiedText) {
+    var original = btn.getAttribute("data-orig-label") || btn.textContent;
+    btn.setAttribute("data-orig-label", original);
+    btn.textContent = copiedText;
+    btn.classList.add("is-copied");
+    window.clearTimeout(btn._copyTimer);
+    btn._copyTimer = window.setTimeout(function () {
+      btn.textContent = original;
+      btn.classList.remove("is-copied");
+    }, 2200);
+  }
+
+  /* 6. "Copy text" buttons in template action bars */
+  var copyTemplateBtns = document.querySelectorAll("[data-copy-template]");
+  for (var ct = 0; ct < copyTemplateBtns.length; ct++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var bar = btn.closest(".editable-action-bar");
+        if (!bar) return;
+        var src = bar.querySelector(".copy-template-source");
+        if (!src) return;
+        copyTextToClipboard(src.textContent || "", function () {
+          flashButtonLabel(btn, "Copied!");
+        });
+      });
+    })(copyTemplateBtns[ct]);
+  }
+
+  /* 7. "Copy prompt" buttons on AI prompt blocks */
+  var copyPromptBtns = document.querySelectorAll("[data-copy-prompt]");
+  for (var cp = 0; cp < copyPromptBtns.length; cp++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".prompt-code-block");
+        if (!block) return;
+        var code = block.querySelector("pre code");
+        if (!code) return;
+        copyTextToClipboard((code.textContent || "").trim(), function () {
+          flashButtonLabel(btn, "Copied!");
+        });
+      });
+    })(copyPromptBtns[cp]);
+  }
 })();

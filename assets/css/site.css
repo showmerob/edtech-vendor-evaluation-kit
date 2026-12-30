@@ -3480,3 +3480,145 @@ th[aria-sort="descending"] .sort-indicator {
     margin-bottom: 4px;
   }
 }
+
+/* ============================================================================
+ * Editable Template Action Bar & AI Prompt Copy Blocks
+ * ========================================================================== */
+
+.editable-action-bar {
+  margin: 0 0 1.4rem;
+  padding: 1rem 1.15rem;
+  background: var(--color-primary-bg);
+  border: 1.5px solid var(--color-primary-border);
+  border-left: 5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.editable-action-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.editable-action-bar-head strong {
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.editable-action-bar-hint {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.editable-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.editable-action-buttons .btn {
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.editable-action-buttons .btn.is-copied,
+.btn-copy-prompt.is-copied {
+  background: var(--color-adoption);
+  border-color: var(--color-adoption);
+  color: #FFFFFF;
+}
+
+.gdocs-disclosure {
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.8rem;
+}
+
+.gdocs-summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.gdocs-steps {
+  margin: 0.5rem 0 0.25rem;
+  padding-left: 1.35rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.gdocs-steps li {
+  margin-bottom: 0.25rem;
+}
+
+.prompt-code-block {
+  margin: 0.75rem 0 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.prompt-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.prompt-code-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-muted);
+}
+
+.btn-copy-prompt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-copy-prompt:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.prompt-code-block pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+@media print {
+  .editable-action-bar,
+  .prompt-code-bar {
+    display: none !important;
+  }
+}

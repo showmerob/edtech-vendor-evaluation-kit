@@ -31,12 +31,12 @@ The [Scored Vendor Evaluation Rubric](docs/vendor-evaluation-rubric.md) includes
 - Implementation, support, and vendor viability: **5**
 - Exit, data return, and portability: **5**
 
-Adjust these weights in [docs/vendor-evaluation-rubric.md](docs/vendor-evaluation-rubric.md) and [templates/vendor-rubric-scoring-sheet.csv](templates/vendor-rubric-scoring-sheet.csv) so they reflect the specific category you are buying (for example, an operational security tool may weight privacy/security and integration higher, while a curriculum tool may weight instructional fit and accessibility higher). Confirm the weights sum to **100** and lock them in writing **before** demos begin.
+Adjust these weights in [docs/vendor-evaluation-rubric.md](docs/vendor-evaluation-rubric.md) and the Rubric Scoring Sheet ([Excel .xlsx](downloads/excel/vendor-rubric-scoring-sheet.xlsx) | [CSV](templates/vendor-rubric-scoring-sheet.csv)) so they reflect the specific category you are buying (for example, an operational security tool may weight privacy/security and integration higher, while a curriculum tool may weight instructional fit and accessibility higher). Confirm the weights sum to **100** and lock them in writing **before** demos begin.
 
 ## Step 3: Add Your State's Privacy Requirements
 
 1. Open your jurisdiction's page in [State Student Data Privacy Alignment](docs/states/index.md).
-2. Copy the state-specific checklist additions into your local copy of the [Data Privacy Checklist](docs/data-privacy-checklist.md) and [DPA Term Checklist](templates/dpa-term-checklist.csv).
+2. Copy the state-specific checklist additions into your local copy of the [Data Privacy Checklist](docs/data-privacy-checklist.md) and DPA Term Checklist ([Excel .xlsx](downloads/excel/dpa-term-checklist.xlsx) | [CSV](templates/dpa-term-checklist.csv)).
 3. Verify the official statutory links with your district's legal counsel and attach your state's SDPC National Data Privacy Agreement (NDPA) exhibit if your state participates in SDPC.
 
 ## Step 4: Align to Your Local Approval Calendar
@@ -49,12 +49,14 @@ Update Section 10 of the [Pilot Plan Template](docs/pilot-plan-template.md) with
 - School board agenda submission cutoffs and meeting dates
 - Existing vendor contract renewal notice deadlines
 
-## Step 5: Rebuild the Static Site and Printables (Optional)
+## Advanced: For Technical Teams and GitHub Users (Optional Rebuild)
 
-If you edit Markdown files or `data/states-privacy.json` and host an internal copy of the kit, rebuild all HTML pages and printables from the repository root:
+Most district leaders only need the editable Word (`.docx`), PDF, and Excel (`.xlsx`) downloads in [Start Here in 15 Minutes](start-here.md). If your IT team edits Markdown files or `data/states-privacy.json` and hosts an internal copy of the kit, rebuild all downloads, HTML pages, and printables from the repository root:
 
 ```bash
 cd tools && npm install && cd ..
+node tools/build-states.mjs
+uv run --with python-docx --with openpyxl python3 tools/build_downloads.py
 node tools/build-site.mjs
 node tools/render-printables.mjs
 node tools/check-site.mjs

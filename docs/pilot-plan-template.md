@@ -189,7 +189,8 @@ Complete this table at the decision meeting before entering final contract signa
 | **Board of Education** | Problem of practice, pilot results with district data, privacy clearance, full-term cost, approval action | Board packet & presentation | Per board calendar | `[Sponsor / Pilot Owner]` |
 | **Vendor(s)** | Clear decision notice, next steps for contracting or formal pilot closeout and deletion request | Written notice from Procurement | After internal team alignment | `[Procurement Lead]` |
 
-## Printable One-Pager
+## Printable One-Pager and Completed Sample
 
+- **Completed Sample (Fictional District):** [Oak Ridge Public Schools Math Pilot Plan](sample-pilot-plan.md) | [PDF](../downloads/pdf/sample-pilot-plan.pdf)
 - **Printable Pilot Plan One-Pager:** [HTML](../printables/pilot-plan-one-pager.html) | [PDF](../printables/pilot-plan-one-pager.pdf)
 - **Related tools:** [Scored Vendor Evaluation Rubric](vendor-evaluation-rubric.md) | [Data Privacy Checklist](data-privacy-checklist.md) | [Step-by-Step Evaluation Process](evaluation-process.md)

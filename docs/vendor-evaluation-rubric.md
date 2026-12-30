@@ -103,13 +103,13 @@ Every criterion is scored from **0 to 5** based on the **strength of verified ev
 
 When evaluating an AI-enabled product under **Criterion C2 (Data privacy and security)**, do not award top scores based solely on a vendor's promise that it "does not train on student data." Apply the [Two-Contract AI Verification and PII Minimization](two-contract-ai-verification.md) tiers without changing the criterion weight (still summing to 100):
 
-- **Higher credit (Score 4 to 5):** Award **5** (after district acceptance test) or **4** (live verification) when student PII **never leaves the district environment** (**Tier A - "less to trust"**: inputs are de-identified, pseudonymized, tokenized, or redacted before AI processing, or AI runs in district-controlled infrastructure) OR when limited PII leaves under **both verified contracts** (**Tier B**: executed Contract 1 district DPA/AI addendum AND verified Contract 2 vendor-to-upstream enterprise/API no-training and ZDR/limited-retention terms, plus a completed [Data Payload and Field-Disclosure Table](../templates/ai-data-payload-field-disclosure.csv)). Prefer Tier A over Tier B when comparing finalists.
+- **Higher credit (Score 4 to 5):** Award **5** (after district acceptance test) or **4** (live verification) when student PII **never leaves the district environment** (**Tier A - "less to trust"**: inputs are de-identified, pseudonymized, tokenized, or redacted before AI processing, or AI runs in district-controlled infrastructure) OR when limited PII leaves under **both verified contracts** (**Tier B**: executed Contract 1 district DPA/AI addendum AND verified Contract 2 vendor-to-upstream enterprise/API no-training and ZDR/limited-retention terms, plus a completed Data Payload and Field-Disclosure Table ([Download Excel .xlsx](../downloads/excel/ai-data-payload-field-disclosure.xlsx) | [CSV](../templates/ai-data-payload-field-disclosure.csv))). Prefer Tier A over Tier B when comparing finalists.
 - **Moderate credit (Score 3):** Live demo of AI admin controls and written Contract 1 terms are in place, with Contract 2 upstream terms partially documented and scheduled for written confirmation before pilot.
 - **Lower credit (Score 0 to 2, and flag Step 1 Gate G2 / G5):** Cap C2 at **2 or below** when the only assurance is a downstream vendor contractual promise without upstream model-provider verification, or when upstream AI providers, API vs. consumer terms, ZDR/retention windows, or abuse-logging exceptions are undisclosed (**Tier C**). Do not move real student data into an AI feature until Contract 2 is verified or student PII is removed before processing.
 
 ## Step 3: Shared Capability Matrix Method
 
-Before scoring Criterion C1, build **one shared capability list** grounded in your current-tool gap analysis and evaluate every candidate against that exact list. Download the starter spreadsheet at [templates/capability-matrix.csv](../templates/capability-matrix.csv).
+Before scoring Criterion C1, build **one shared capability list** grounded in your current-tool gap analysis and evaluate every candidate against that exact list. Download the starter spreadsheet: [Download Excel (.xlsx)](../downloads/excel/capability-matrix.xlsx) | [CSV](../templates/capability-matrix.csv).
 
 ### Standard Labels
 
@@ -172,7 +172,7 @@ For high-stakes or district-wide purchases, require finalists to pass a scripted
 
 ## Step 5: Scoring Worksheet (Up to 4 Vendors)
 
-Use this table or the downloadable CSV ([templates/vendor-rubric-scoring-sheet.csv](../templates/vendor-rubric-scoring-sheet.csv)) to compute weighted totals. Every weighted score equals `Local Weight x (Score / 5)`.
+Use this table or the downloadable spreadsheet ([Download Excel .xlsx](../downloads/excel/vendor-rubric-scoring-sheet.xlsx) | [CSV](../templates/vendor-rubric-scoring-sheet.csv)) to compute weighted totals. Every weighted score equals `Local Weight x (Score / 5)`.
 
 | ID | Criterion | Locked Weight | Vendor A Score (0-5) | Vendor A Weighted | Vendor B Score (0-5) | Vendor B Weighted | Vendor C Score (0-5) | Vendor C Weighted | Vendor D Score (0-5) | Vendor D Weighted |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -210,7 +210,7 @@ Agree internally as a team before responding to any vendor's "best and final" of
 
 ## Downloadable Templates and Printable One-Pager
 
-- **Scoring worksheet (CSV):** [templates/vendor-rubric-scoring-sheet.csv](../templates/vendor-rubric-scoring-sheet.csv)
-- **Capability matrix (CSV):** [templates/capability-matrix.csv](../templates/capability-matrix.csv)
+- **Scoring worksheet:** [Download Excel (.xlsx)](../downloads/excel/vendor-rubric-scoring-sheet.xlsx) | [CSV](../templates/vendor-rubric-scoring-sheet.csv)
+- **Capability matrix:** [Download Excel (.xlsx)](../downloads/excel/capability-matrix.xlsx) | [CSV](../templates/capability-matrix.csv)
 - **Printable one-page rubric sheet:** [HTML](../printables/rubric-score-sheet.html) | [PDF](../printables/rubric-score-sheet.pdf)
 - **Next step:** Run the [Data Privacy Checklist](data-privacy-checklist.md) and set up your [Pilot Plan Template](pilot-plan-template.md).

@@ -18,7 +18,7 @@
         <span>Edtech Vendor Evaluation Kit</span>
       </a>
       <div class="header-nav">
-        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link header-link-primary" href="../start-here.html">Start here in 15 min</a>
         <a class="header-link" href="../docs/vendor-evaluation-rubric.html">Rubric</a>
         <a class="header-link" href="../docs/data-privacy-checklist.html">Privacy</a>
         <a class="header-link" href="../docs/states/index.html">States</a>
@@ -37,6 +37,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../docs/evaluation-process.html">Evaluation process</a></li>
@@ -52,6 +53,7 @@
 <li><a class="nav-link" href="../docs/two-contract-ai-verification.html">Two-contract AI verification</a></li>
 <li><a class="nav-link" href="../docs/essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="../docs/pilot-plan-template.html">Pilot plan template</a></li>
+<li><a class="nav-link" href="../docs/sample-pilot-plan.html">Completed sample pilot plan</a></li>
 <li><a class="nav-link" href="../docs/vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
 </div>
@@ -89,6 +91,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../docs/evaluation-process.html">Evaluation process</a></li>
@@ -104,6 +107,7 @@
 <li><a class="nav-link" href="../docs/two-contract-ai-verification.html">Two-contract AI verification</a></li>
 <li><a class="nav-link" href="../docs/essa-evidence-of-effectiveness.html">ESSA evidence of effectiveness</a></li>
 <li><a class="nav-link" href="../docs/pilot-plan-template.html">Pilot plan template</a></li>
+<li><a class="nav-link" href="../docs/sample-pilot-plan.html">Completed sample pilot plan</a></li>
 <li><a class="nav-link" href="../docs/vendor-risk-scorer.html">Vendor privacy &amp; risk scorer</a></li>
 </ul>
 </div>
@@ -145,19 +149,23 @@
         </div>
         
         
+        
         <div class="doc-content">
 <p>These scripts generate the static HTML site, the 51-jurisdiction state privacy alignment pages, and the print-ready one-pagers from Markdown and JSON sources.</p>
 <h2 id="commands">Commands<a class="heading-anchor" href="#commands" aria-label="Link to section: Commands">#</a></h2>
 <p>Run from the repository root:</p>
 <pre><code class="language-bash">cd tools &amp;&amp; npm install &amp;&amp; cd ..
+node tools/build-states.mjs
+uv run --with python-docx --with openpyxl python3 tools/build_downloads.py
 node tools/build-site.mjs
 node tools/render-printables.mjs
 node tools/check-site.mjs
 </code></pre>
 <h2 id="scripts">Scripts<a class="heading-anchor" href="#scripts" aria-label="Link to section: Scripts">#</a></h2>
 <ul>
-<li><code>tools/build-states.mjs</code>: Reads <code>data/states-privacy.json</code> and generates <code>docs/states/index.md</code>, <code>docs/states/VERIFICATION.md</code>, and 51 per-jurisdiction Markdown pages (<code>docs/states/al.md</code> through <code>wy.md</code> plus <code>dc.md</code>).</li>
-<li><code>tools/build-site.mjs</code>: Runs <code>build-states.mjs</code>, builds the three print-ready HTML one-pagers in <code>printables/</code>, and converts every Markdown file into a sibling HTML page with navigation, breadcrumbs, callouts, accessible tables, and Mermaid diagrams.</li>
+<li><code>tools/build-states.mjs</code>: Reads <code>data/states-privacy.json</code> and generates <code>docs/states/index.md</code>, <code>docs/states/VERIFICATION.md</code>, and 51 per-jurisdiction Markdown pages (<code>docs/states/al.md</code> through <code>wy.md</code> plus <code>dc.md</code>) with state reference callout banners.</li>
+<li><code>tools/build_downloads.py</code>: Generates plain-language editable Word (<code>.docx</code>) files in <code>downloads/word/</code>, clean PDFs in <code>downloads/pdf/</code>, formatted Excel (<code>.xlsx</code>) trackers in <code>downloads/excel/</code>, the Starter Word Kit ZIP, and the AI Prompt Bundle ZIP.</li>
+<li><code>tools/build-site.mjs</code>: Runs <code>build-states.mjs</code>, builds all print-ready HTML one-pagers in <code>printables/</code>, and converts every Markdown file into a sibling HTML page with navigation, breadcrumbs, editable download action bars, copy buttons, callouts, accessible tables, and Mermaid diagrams.</li>
 <li><code>tools/render-printables.mjs</code>: Uses headless Microsoft Edge to export US Letter PDFs and PNG previews for every file in <code>printables/*.html</code>.</li>
 <li><code>tools/check-site.mjs</code>: Verifies Markdown-to-HTML parity, 51 state pages, printable PDF/PNG outputs, relative links, Mermaid diagrams, and content hygiene rules.</li>
 </ul>

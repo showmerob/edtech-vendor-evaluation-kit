@@ -6,6 +6,8 @@
   <span class="state-badge state-badge--muted">Checked: 2026-12-14</span>
 </div>
 
+> **Reference page for your state:** This page shows how this kit connects to your state's standards and laws. The editable district templates are the same for every state. Start with [Start here in 15 minutes](../../start-here.md) or download the [Starter Word Kit (.zip)](../../downloads/edtech-vendor-evaluation-kit-starter-word-kit.zip), then use this page to add your state's specific requirements.
+
 [Back to all 50 states and DC](index.md) | [Data Privacy Checklist](../data-privacy-checklist.md) | [Verification Log](VERIFICATION.md)
 
 > **Not legal advice:** This summary is for district operational planning and vendor screening. Confirm current statutory text, agency rules, and contract language with your district's legal counsel.

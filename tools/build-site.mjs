@@ -27,6 +27,7 @@ const JOURNEY_STEPS = [
 ];
 
 const JOURNEY_MAP = {
+  "start-here.md": { steps: [1, 2, 3], pill: "Start Here (15 Min)", tone: "primary" },
   "docs/evaluation-process.md": { steps: [1, 2, 3, 4, 5, 6, 7], pill: "Stages 1 to 7", tone: "primary" },
   "docs/index.md": { steps: [1, 2, 3], pill: "Kit Hub", tone: "primary" },
   "docs/vendor-evaluation-rubric.md": { steps: [1, 3, 4, 6], pill: "Stages 1, 3, 4 & 6", tone: "guidelines" },
@@ -36,22 +37,40 @@ const JOURNEY_MAP = {
   "docs/states/index.md": { steps: [2], pill: "Stage 2: State Law", tone: "kansas" },
   "docs/states/VERIFICATION.md": { steps: [2], pill: "Audit Log", tone: "kansas" },
   "docs/pilot-plan-template.md": { steps: [5, 6], pill: "Stages 5 & 6 of 7", tone: "standards" },
+  "docs/sample-pilot-plan.md": { steps: [5, 6], pill: "Completed Sample", tone: "standards" },
   "templates/vendor-privacy-questionnaire.md": { steps: [2], pill: "Stage 2 Template", tone: "adoption" },
   "CUSTOMIZE.md": { steps: [1, 7], pill: "Customize & Review", tone: "primary" }
 };
 
+const CORE_DOWNLOAD_MAP = {
+  "docs/vendor-evaluation-rubric.md": { slug: "vendor-evaluation-rubric", label: "Scored Vendor Evaluation Rubric" },
+  "docs/data-privacy-checklist.md": { slug: "data-privacy-checklist", label: "Edtech Data Privacy Checklist" },
+  "docs/pilot-plan-template.md": { slug: "pilot-plan-template", label: "Edtech Pilot Plan Template" },
+  "docs/evaluation-process.md": { slug: "evaluation-process", label: "Step-by-Step Evaluation Process" },
+  "docs/essa-evidence-of-effectiveness.md": { slug: "essa-evidence-of-effectiveness", label: "ESSA Evidence of Effectiveness Module" },
+  "docs/two-contract-ai-verification.md": { slug: "two-contract-ai-verification", label: "Two-Contract AI Verification Guide" },
+  "templates/vendor-privacy-questionnaire.md": { slug: "vendor-privacy-questionnaire", label: "Short Vendor Privacy Questionnaire" }
+};
+
 const WIDE_PAGES = new Set([
+  "start-here.md",
   "docs/vendor-evaluation-rubric.md",
   "docs/data-privacy-checklist.md",
   "docs/two-contract-ai-verification.md",
   "docs/essa-evidence-of-effectiveness.md",
   "docs/pilot-plan-template.md",
+  "docs/sample-pilot-plan.md",
   "docs/sources.md",
   "docs/states/index.md",
   "docs/states/VERIFICATION.md"
 ]);
 
 const PRINTABLE_MAP = {
+  "start-here.md": {
+    base: "getting-started-checklist",
+    label: "Getting Started Checklist One-Pager",
+    summary: "Print or share a one-page 5-step adoption checklist covering picking your first document, downloading and editing in Word or Google Docs, checking your state reference page, stakeholder and legal review, and annual review."
+  },
   "docs/vendor-evaluation-rubric.md": {
     base: "rubric-score-sheet",
     label: "Rubric Score Sheet One-Pager",
@@ -734,6 +753,106 @@ ${PRINTABLE_BASE_CSS}
   fs.writeFileSync(path.join(dir, "essa-evidence-review-checklist.html"), essaHtml, "utf8");
   generated.push("printables/essa-evidence-review-checklist.html");
 
+  // 6. Getting Started Checklist One-Pager
+  const gettingStartedHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started Checklist One-Pager | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #1E3A5F; --accent-bg: #F0F5FA; --accent-border: #BDD3E8; }
+${PRINTABLE_BASE_CSS}
+    main { gap: 7px; }
+    .step-card {
+      border: 1.4px solid #CBD5E1;
+      border-left: 5px solid var(--step-color, #1E3A5F);
+      border-radius: 7px;
+      padding: 7px 11px;
+      background: #FFFFFF;
+    }
+    .step-title {
+      font-size: 9.6pt;
+      font-weight: 800;
+      color: var(--step-color, #1E3A5F);
+      margin-bottom: 3px;
+    }
+    .step-card ul.list { font-size: 8.6pt; gap: 2.5px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">One-Page Quick-Start Checklist</span>
+        <h1>Getting Started in 15 Minutes</h1>
+        <div class="meta">District: ____________________ | Team Lead: _________________ | Date: __________</div>
+      </div>
+      <div class="tagline-box"><strong>No GitHub Required:</strong> Download a Word (.docx) or Excel (.xlsx) file, replace the [Your ...] blanks, and share.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="step-card" style="--step-color:#1E3A5F">
+        <h2 class="step-title">Step 1: Pick Your First Document</h2>
+        <ul class="list">
+          <li>[ ] <strong>Default first document:</strong> Download the <strong>Scored Vendor Evaluation Rubric</strong> (<code>vendor-evaluation-rubric.docx</code>) to lock local weights (sum = 100) and run the 5-point Deal-Breaker Gate before vendor demos.</li>
+          <li>[ ] Or grab all 7 editable Word templates at once in the <strong>Starter Word Kit (.zip)</strong>, or start with a single need (Data Privacy Checklist, Short Vendor Questionnaire, Pilot Plan Template, Two-Contract AI Guide, or ESSA Evidence Module).</li>
+          <li>[ ] Optional: Preview the fictional <strong>Oak Ridge Public Schools Completed Sample Pilot Plan</strong> to see how a finished document looks.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#0F766E">
+        <h2 class="step-title">Step 2: Download and Edit (Microsoft Word, Google Docs, or Excel)</h2>
+        <ul class="list">
+          <li>[ ] <strong>Microsoft Word:</strong> Click <strong>Download Word (.docx)</strong>, open in Word, replace every highlighted <code>[Your ...]</code> blank, delete the top instruction box, and save your district copy.</li>
+          <li>[ ] <strong>Google Docs:</strong> Click <strong>Download Word (.docx)</strong>, upload to Google Drive, right-click the file, and select <strong>Open with Google Docs</strong>.</li>
+          <li>[ ] <strong>Spreadsheets:</strong> Download the formatted <strong>Excel (.xlsx)</strong> trackers (Rubric Scoring Sheet, Capability Matrix, DPA Term Checklist, AI Payload Table) and open in Excel or Google Sheets.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#9A3412">
+        <h2 class="step-title">Step 3: Check Your State's Student Data Privacy Reference Page</h2>
+        <ul class="list">
+          <li>[ ] Open <strong>50 States + DC Privacy Alignment</strong> (<code>docs/states/index.html</code>) and select your state's tile.</li>
+          <li>[ ] Copy any state-specific vendor obligations, mandatory contract terms, or SDPC NDPA exhibit rules into your local copy of the Data Privacy Checklist and DPA Term Checklist.</li>
+          <li>[ ] Remember: the core editable templates are the same for every state; your state page tells you what local statutory items to add.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#6D28D9">
+        <h2 class="step-title">Step 4: Review with Stakeholders and Legal Counsel</h2>
+        <ul class="list">
+          <li>[ ] Assign sign-off owners by role: Evaluation Lead, Privacy/Legal, IT/InfoSec, Instructional/Operational, Accessibility/Multilingual, and Finance/Procurement.</li>
+          <li>[ ] Hold a working technical debrief (SIS, SSO, security, accessibility) <strong>before</strong> leadership or board review.</li>
+          <li>[ ] Confirm final Data Privacy Agreement (DPA) redlines, state statutory duties, and multi-year purchasing thresholds with district legal counsel before moving any student data.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" style="--step-color:#166534">
+        <h2 class="step-title">Step 5: Publish Approved Tools and Set an Annual Review</h2>
+        <ul class="list">
+          <li>[ ] Add approved software, executed DPA dates, SOC 2 / ISO 27001 expiration dates, and renewal notice deadlines to your public district approved-tools inventory.</li>
+          <li>[ ] Schedule an annual check at least <strong>90 days before contract renewal notice cutoffs</strong> to re-verify security audits, AI feature changes, WCAG 2.1 AA progress, and price caps.</li>
+        </ul>
+      </section>
+
+      <section class="strip">
+        <strong>Optional AI Helper (5 Minutes):</strong> You do not need AI to use this kit. If your district uses an approved AI assistant, download the <strong>AI Prompt Bundle (.zip)</strong> and follow the Quick-Start Prompt Pack in <code>docs/using-with-ai-tools.html</code>. Never upload student PII or confidential contracts/pricing to consumer AI tools.
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Edtech Vendor Evaluation Kit | Full 15-minute guide: start-here.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "getting-started-checklist.html"), gettingStartedHtml, "utf8");
+  generated.push("printables/getting-started-checklist.html");
+
   return generated;
 }
 
@@ -742,7 +861,7 @@ ${PRINTABLE_BASE_CSS}
  * ========================================================================== */
 
 function listMarkdownFiles() {
-  const rootDocs = ["README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
+  const rootDocs = ["start-here.md", "README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
   const found = [];
   for (const name of rootDocs) {
     if (!fileExists(name)) {
@@ -780,6 +899,7 @@ function buildNavGroups() {
       tone: "primary",
       items: [
         { label: "Home", href: "index.html" },
+        { label: "Start here in 15 minutes", href: "start-here.html" },
         { label: "About this kit", href: "README.html" },
         { label: "Documentation hub", href: "docs/index.html" },
         { label: "Evaluation process", href: "docs/evaluation-process.html" },
@@ -796,6 +916,7 @@ function buildNavGroups() {
         { label: "Two-contract AI verification", href: "docs/two-contract-ai-verification.html" },
         { label: "ESSA evidence of effectiveness", href: "docs/essa-evidence-of-effectiveness.html" },
         { label: "Pilot plan template", href: "docs/pilot-plan-template.html" },
+        { label: "Completed sample pilot plan", href: "docs/sample-pilot-plan.html" },
         { label: "Vendor privacy & risk scorer", href: "docs/vendor-risk-scorer.html" }
       ]
     },
@@ -829,6 +950,7 @@ function buildNavGroups() {
 
 function buildPagerOrder() {
   return [
+    { href: "start-here.html", label: "Start here in 15 minutes" },
     { href: "README.html", label: "About this kit" },
     { href: "docs/index.html", label: "Documentation hub" },
     { href: "docs/evaluation-process.html", label: "Evaluation process" },
@@ -839,6 +961,7 @@ function buildPagerOrder() {
     { href: "docs/states/index.html", label: "State student data privacy alignment" },
     { href: "docs/states/VERIFICATION.html", label: "State verification log" },
     { href: "docs/pilot-plan-template.html", label: "Pilot plan template" },
+    { href: "docs/sample-pilot-plan.html", label: "Completed sample pilot plan" },
     { href: "templates/vendor-privacy-questionnaire.html", label: "Short vendor privacy questionnaire" },
     { href: "docs/sources.html", label: "Sources and attribution" },
     { href: "CUSTOMIZE.html", label: "Customize this kit" },
@@ -1011,13 +1134,100 @@ function renderPageToc(tocItems) {
 </nav>`;
 }
 
+function humanizePlainTextForCopy(rawMd) {
+  const tokenMap = {
+    DISTRICT_NAME: "[Your district name]",
+    DISTRICT_SHORT_NAME: "[Short district name]",
+    SCHOOL_YEAR: "[School year]",
+    EFFECTIVE_DATE: "[Effective date]",
+    ANNUAL_REVIEW_DATE: "[Annual review date]",
+    CONTACT_EMAIL: "[Contact email]",
+    PRIVACY_CONTACT_EMAIL: "[Privacy contact email]",
+    PROCUREMENT_CONTACT_EMAIL: "[Procurement contact email]",
+    TECH_APPROVAL_URL: "[Approved tools web address]",
+    APPROVED_TOOLS_URL: "[Approved tools web address]",
+    BOARD_NAME: "[Board name]",
+    POLICY_NUMBER: "[Policy number]",
+    BOARD_MEETING_DATE: "[Board meeting date]",
+    SUPERINTENDENT_NAME: "[Superintendent name]",
+    MEMO_AUTHOR: "[Memo author name and title]",
+    STUDENT_HANDBOOK_REF: "[Student handbook policy reference]",
+    EMPLOYEE_HANDBOOK_REF: "[Employee handbook policy reference]",
+    BOARD_THRESHOLD: "[Board approval dollar threshold]",
+    STATE_NAME: "[Your state]"
+  };
+  let text = String(rawMd || "")
+    .replace(/\s*\u2014\s*/g, " - ")
+    .replace(/\u2013/g, "-")
+    .replace(/```mermaid[\s\S]*?```\n*/gi, "")
+    .replace(/`?\[District name\]`?\s*\(`?\{\{DISTRICT_NAME\}\}`?\)/gi, "[Your district name]")
+    .replace(/`?\{\{([A-Z0-9_]+)\}\}`?/g, (_m, key) => tokenMap[key] || `[Your ${key.replace(/_/g, " ").toLowerCase()}]`)
+    .replace(/`(\[[^\n`]+\])`/g, "$1")
+    .replace(/\[District name\]/g, "[Your district name]")
+    .replace(/\[State\]/g, "[Your state]")
+    .replace(/\[YYYY-MM-DD\]/g, "[Date]")
+    .replace(/\[Product Name\]/g, "[Product name]")
+    .replace(/\[__\]/g, "[Enter value]")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return text;
+}
+
+function renderEditableActionBar(mdRelPath, currentHtmlPath, rawMd) {
+  const info = CORE_DOWNLOAD_MAP[mdRelPath];
+  if (!info) return "";
+  const wordRel = `downloads/word/${info.slug}.docx`;
+  const pdfRel = `downloads/pdf/${info.slug}.pdf`;
+  const hasWord = fileExists(wordRel);
+  const hasPdf = fileExists(pdfRel);
+  const copyPlain = humanizePlainTextForCopy(rawMd).replace(/<\/script/gi, "<\\/script");
+
+  const buttons = [];
+  if (hasWord) {
+    buttons.push(
+      `<a class="btn btn-primary" href="${escapeAttr(relHref(currentHtmlPath, wordRel))}" download>Download Word (.docx)</a>`
+    );
+  }
+  if (hasPdf) {
+    buttons.push(
+      `<a class="btn btn-secondary" href="${escapeAttr(relHref(currentHtmlPath, pdfRel))}" download>Download PDF</a>`
+    );
+  }
+  buttons.push(
+    `<button type="button" class="btn btn-secondary" data-copy-template>Copy text</button>`
+  );
+
+  return `<section class="editable-action-bar" aria-label="Get an editable copy">
+  <div class="editable-action-bar-head">
+    <strong>Get an editable copy</strong>
+    <span class="editable-action-bar-hint">Plain-language [Your ...] blanks, ready for Word or Google Docs.</span>
+  </div>
+  <div class="editable-action-buttons">
+    ${buttons.join("\n    ")}
+  </div>
+  <details class="gdocs-disclosure">
+    <summary class="gdocs-summary">Open in Google Docs</summary>
+    <ol class="gdocs-steps">
+      <li>Click <strong>Download Word (.docx)</strong> above.</li>
+      <li>Upload the downloaded file to Google Drive.</li>
+      <li>Right-click the file in Google Drive and choose <strong>Open with Google Docs</strong> to get your own editable copy.</li>
+    </ol>
+  </details>
+  <script type="text/plain" class="copy-template-source">${copyPlain}</script>
+</section>`;
+}
+
 function classifyCallout(blockquoteInnerHtml) {
   const match = blockquoteInnerHtml.match(/^\s*<p>\s*<strong>([^<]+)<\/strong>/i);
   if (!match) return null;
   const lead = match[1].trim();
-  if (/important|warning|caution|not legal advice|danger|alert|hard rule/i.test(lead)) return "callout-warning";
+  if (/important|warning|caution|not legal advice|danger|alert|hard rule|completed sample/i.test(lead)) return "callout-warning";
   if (/attribution|copyright|independence|credit/i.test(lead)) return "callout-attribution";
-  if (/^(?:note|summary|key|tip|why|reminder)\b/i.test(lead)) return "callout-note";
+  if (/^(?:note|summary|key|tip|why|reminder|reference|start here|new to|how this)/i.test(lead)) return "callout-note";
   return null;
 }
 
@@ -1156,6 +1366,9 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
         }
         const safeCode = escaped ? code : escapeHtml(code.replace(/\n$/, "") + "\n");
         const cls = lang ? ` class="language-${escapeAttr(lang)}"` : "";
+        if (mdRelPath === "docs/using-with-ai-tools.md") {
+          return `<div class="prompt-code-block">\n<div class="prompt-code-bar"><span class="prompt-code-label">Copy-paste prompt</span><button type="button" class="btn-copy-prompt" data-copy-prompt>Copy prompt</button></div>\n<pre><code${cls}>${safeCode}</code></pre>\n</div>\n`;
+        }
         return `<pre><code${cls}>${safeCode}</code></pre>\n`;
       },
 
@@ -1239,6 +1452,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
   const navHtml = renderNavHtml(navGroups, outHtmlPath);
   const breadcrumbsHtml = renderBreadcrumbs(outHtmlPath, navCtx, pageTitlePlain);
   const journeyHtml = renderJourneyBlock(mdRelPath, navCtx);
+  const editableActionBarHtml = renderEditableActionBar(mdRelPath, outHtmlPath, rawMd);
   const printablePanelHtml = renderPrintablePanel(mdRelPath, outHtmlPath);
   const pageTocHtml = renderPageToc(tocItems);
   const pagerHtml = renderPager(outHtmlPath, pagerOrder);
@@ -1268,7 +1482,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
         <span>${escapeHtml(KIT_NAME)}</span>
       </a>
       <div class="header-nav">
-        <a class="header-link" href="${escapeAttr(homeHref)}">Home</a>
+        <a class="header-link header-link-primary" href="${escapeAttr(relHref(outHtmlPath, "start-here.html"))}">Start here in 15 min</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/vendor-evaluation-rubric.html"))}">Rubric</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/data-privacy-checklist.html"))}">Privacy</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/states/index.html"))}">States</a>
@@ -1303,6 +1517,7 @@ ${navHtml}
           ${journeyHtml}
           <h1 class="page-title">${pageTitleHtml}</h1>
         </div>
+        ${editableActionBarHtml}
         ${printablePanelHtml}
         ${pageTocHtml}
         <div class="doc-content">
